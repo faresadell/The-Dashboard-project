@@ -1,5 +1,5 @@
 ---
-title: FYP — Orchestration Security Center
+title: Orchestration Security Center
 description: Consolidated FYP documentation, figures, and references — updated 2026-05-24
 ---
 
