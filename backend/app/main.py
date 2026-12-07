@@ -21,6 +21,7 @@ from app.api.v1.endpoints import lab as lab_endpoints
 from app.services.ws_manager import manager
 from app.core.request_id import RequestIdMiddleware, current_request_id, install_request_id_logging
 from app.core.middleware import ProcessTimeMiddleware, SecurityHeadersMiddleware
+from app.core.ws_auth import authenticate_ws_token
 
 # ── Structured logging ──────────────────────────────────────────────────────
 logging.basicConfig(
@@ -465,6 +466,10 @@ async def health_check():
 # ── WebSocket endpoint ────────────────────────────────────────────────────────
 @app.websocket("/ws/logs")
 async def websocket_endpoint(websocket: WebSocket):
+    # Reject unauthenticated sockets before accepting the handshake.
+    if authenticate_ws_token(websocket.query_params.get("token")) is None:
+        await websocket.close(code=1008)   # policy violation
+        return
     await manager.connect(websocket)
     try:
         while True:

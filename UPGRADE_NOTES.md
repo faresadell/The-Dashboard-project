@@ -32,4 +32,10 @@ encryption key and a Gemini API key. Rotate all of them, then:
     git rm --cached backend/.env
     git commit -m "Stop tracking backend/.env"
 
-Also: `/ws/logs` (WebSocket) accepts unauthenticated connections.
+(`/ws/logs` now requires a valid JWT via `?token=` — fixed in phase 3.)
+
+## 5. Phase 2 & 3
+* Phase 2: shared `.glass-card` / inputs / badges, Tabs, SubTabBar, dashboard header.
+* Phase 3: 404 page, spotlight feature cards, marquee tech strip, **WebSocket JWT auth**
+  (`app/core/ws_auth.py`), Makefile, pre-commit (ruff, gitleaks), Dependabot, PR/issue templates,
+  `SECURITY.md`, `CONTRIBUTING.md`, removed a stray tracked Vite temp file.

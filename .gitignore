@@ -67,3 +67,7 @@ test_reports/
 report.html
 backend/report.html
 .allure/
+
+# Vite temp files
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*

@@ -7,6 +7,7 @@ import LoginPage from './pages/LoginPage';
 import SignUpPage from './pages/SignUpPage';
 import ProfilePage from './pages/ProfilePage';
 import AboutUsPage from './pages/AboutUsPage';
+import NotFoundPage from './pages/NotFoundPage';
 import ProtectedRoute from './components/ui/ProtectedRoute';
 import { fadeInUp } from './lib/motion';
 
@@ -60,8 +61,8 @@ const AnimatedRoutes = () => {
                         </ProtectedRoute>
                     }
                 />
-                {/* Catch-all: unknown paths fall back to the landing page */}
-                <Route path="*" element={<Navigate to="/" replace />} />
+                {/* Catch-all: unknown paths get a proper 404 page */}
+                <Route path="*" element={<RouteShell><NotFoundPage /></RouteShell>} />
             </Routes>
         </AnimatePresence>
     );
