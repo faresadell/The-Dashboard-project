@@ -1,41 +1,24 @@
-import React, { useCallback } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { staggerItem } from '../../lib/motion';
 
 /**
- * SpotlightCard — glass panel whose highlight follows the cursor.
- * Pure CSS custom properties (--mx / --my) are updated on mousemove, so there
- * is no React re-render per pixel. Pass `accent` as "r,g,b" to tint the glow.
+ * Card surface used by KPI tiles and landing feature cards.
+ * Border brightens on hover; no movement, glow or cursor effects.
+ * `accent`, `lift` are accepted for backwards compatibility but unused.
  */
 const SpotlightCard = ({
     children,
     className = '',
-    accent = '0,240,255',
-    lift = true,
     as: Tag = motion.div,
     variants = staggerItem,
-    style,
+    accent, // eslint-disable-line no-unused-vars
+    lift,   // eslint-disable-line no-unused-vars
     ...rest
-}) => {
-    const onMove = useCallback((e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
-        e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
-    }, []);
-
-    return (
-        <Tag
-            variants={variants}
-            onMouseMove={onMove}
-            whileHover={lift ? { y: -3 } : undefined}
-            transition={{ type: 'spring', stiffness: 300, damping: 24 }}
-            className={`glass-pro spotlight ${className}`}
-            style={{ '--spot': accent, ...style }}
-            {...rest}
-        >
-            {children}
-        </Tag>
-    );
-};
+}) => (
+    <Tag variants={variants} className={`glass-pro hover:border-white/20 ${className}`} {...rest}>
+        {children}
+    </Tag>
+);
 
 export default SpotlightCard;

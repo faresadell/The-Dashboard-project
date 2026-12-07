@@ -431,8 +431,7 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                                 <motion.div key={sev} className={`h-full ${SEV_COLORS_BAR[sev]}`}
                                     initial={{ width: 0 }}
                                     animate={{ width: `${pct}%` }}
-                                    transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: i * 0.06 }}
-                                    style={{ boxShadow: `0 0 12px rgba(${SEV_GLOW[sev]},0.55)` }}
+                                    transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1], delay: i * 0.04 }}
                                     title={`${sev}: ${sevCounts[sev] || 0}`} />
                             );
                         })}
@@ -663,7 +662,7 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
             {/* ── Bulk action toolbar ──────────────────────────────────── */}
             {selectedIds.size > 0 && (
                 <div className="sticky top-0 z-20 flex items-center gap-2 flex-wrap px-4 py-2.5 rounded-xl border border-cyan-400/20 backdrop-blur-md"
-                    style={{ background: 'rgba(0,255,255,0.05)' }}>
+                    style={{ background: 'rgba(34,211,238,0.05)' }}>
                     <span className="text-xs font-black text-cyan-400 tabular-nums shrink-0">
                         {selectedIds.size} selected
                     </span>
@@ -741,9 +740,9 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                     return (
                     <motion.div
                         key={vuln.id}
-                        initial={{ opacity: 0, y: 14 }}
+                        initial={{ opacity: 0, y: 6 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1], delay: Math.min(rowIndex, 12) * 0.035 }}
+                        transition={{ duration: 0.25, ease: [0.2, 0.8, 0.2, 1], delay: Math.min(rowIndex, 10) * 0.02 }}
                         onClick={() => handleOpenDrawer(vuln)}
                         className={`glass-card-interactive p-5 relative group border-l-4 ${SEV_BORDER[sevKey] || 'border-l-gray-700'} cursor-pointer`}
                     >

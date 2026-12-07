@@ -13,9 +13,9 @@ const TEXT_DIM  = '#4a5a6a';
 const TEXT_MID  = '#6a7a8a';
 
 const SEV_COLOR = {
-    critical: '#ff0055',
-    high:     '#ff6a00',
-    medium:   '#ffaa00',
+    critical: '#f43f5e',
+    high:     '#fb923c',
+    medium:   '#fbbf24',
     low:      '#00aaff',
     info:     '#94a3b8',
 };
@@ -108,7 +108,7 @@ export default function NotificationsBell() {
                             exit={{ scale: 0, opacity: 0 }}
                             transition={{ type: 'spring', stiffness: 480, damping: 18 }}
                             className="absolute -top-0.5 -right-0.5 text-[8px] font-black rounded-full leading-tight flex items-center justify-center"
-                            style={{ background: '#ff0055', color: '#fff', minWidth: 14, height: 14, padding: '0 3px' }}
+                            style={{ background: '#f43f5e', color: '#fff', minWidth: 14, height: 14, padding: '0 3px' }}
                         >
                             {unreadCount > 99 ? '99+' : unreadCount}
                         </motion.span>

@@ -40,22 +40,17 @@ const NavItem = ({ icon, label, collapsed, active, onClick, badge }) => (
         tabIndex={0}
         aria-current={active ? 'page' : undefined}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick?.(); } }}
-        whileHover={{ x: collapsed ? 0 : 3 }}
-        whileTap={{ scale: 0.97 }}
+        whileTap={{ scale: 0.98 }}
         transition={{ type: 'spring', stiffness: 380, damping: 26 }}
-        className={`relative flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer transition-colors duration-200 flex-shrink-0 group mb-1 hover:bg-white/[0.04] ${collapsed ? 'justify-center' : ''}`}
+        className={`relative flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer transition-colors duration-150 flex-shrink-0 group mb-0.5 hover:bg-white/[0.05] ${collapsed ? 'justify-center' : ''}`}
         title={collapsed ? label : undefined}
     >
         {/* Sliding active pill — shared layoutId makes it glide between items */}
         {active && (
             <motion.div
                 layoutId="sidebar-active-pill"
-                className="absolute inset-0 rounded-xl"
-                style={{
-                    background: 'linear-gradient(135deg, rgba(0,240,255,0.16), rgba(77,189,177,0.06))',
-                    border: '1px solid rgba(0,240,255,0.28)',
-                    boxShadow: '0 0 24px -4px rgba(0,240,255,0.35), inset 0 1px 0 rgba(255,255,255,0.06)',
-                }}
+                className="absolute inset-0 rounded-lg"
+                style={{ background: 'rgba(34,211,238,0.10)', border: '1px solid rgba(34,211,238,0.22)' }}
                 transition={{ type: 'spring', stiffness: 380, damping: 32 }}
             />
         )}
@@ -64,7 +59,7 @@ const NavItem = ({ icon, label, collapsed, active, onClick, badge }) => (
             <motion.div
                 layoutId="sidebar-active-indicator"
                 className="absolute -left-3 top-1/2 w-1 h-6 rounded-full"
-                style={{ background: 'linear-gradient(180deg,#00f0ff,#4dbdb1)', boxShadow: '0 0 12px #00f0ff', y: '-50%' }}
+                style={{ background: '#22d3ee', y: '-50%' }}
                 transition={{ type: 'spring', stiffness: 380, damping: 30 }}
             />
         )}
@@ -72,7 +67,7 @@ const NavItem = ({ icon, label, collapsed, active, onClick, badge }) => (
         {/* Icon */}
         <div className="relative z-10">
             {icon && (
-                <span style={{ color: active ? '#00ffff' : 'rgba(148,163,184,0.6)' }}>
+                <span style={{ color: active ? '#22d3ee' : 'rgba(148,163,184,0.6)' }}>
                     {typeof icon === 'object'
                         ? { ...icon, props: { ...icon.props, className: 'h-3.5 w-3.5 shrink-0' } }
                         : icon
@@ -83,14 +78,14 @@ const NavItem = ({ icon, label, collapsed, active, onClick, badge }) => (
             {badge === true && (
                 <span
                     className="absolute -top-1 -right-1 h-2 w-2 rounded-full animate-pulse"
-                    style={{ background: '#00ffff', boxShadow: '0 0 6px #00ffff' }}
+                    style={{ background: '#22d3ee' }}
                 />
             )}
             {/* Collapsed numeric badge — small dot with no count to avoid overlap */}
             {collapsed && typeof badge === 'number' && badge > 0 && (
                 <span
                     className="absolute -top-1 -right-1 h-2 w-2 rounded-full animate-pulse"
-                    style={{ background: '#ff0055', boxShadow: '0 0 6px #ff0055' }}
+                    style={{ background: '#f43f5e' }}
                 />
             )}
         </div>
@@ -113,8 +108,8 @@ const NavItem = ({ icon, label, collapsed, active, onClick, badge }) => (
                 transition={{ type: 'spring', stiffness: 480, damping: 18 }}
                 className="relative z-10 text-[8px] font-black px-1.5 py-0.5 rounded-full leading-none"
                 style={{
-                    background: 'rgba(255,0,85,0.15)',
-                    border: '1px solid rgba(255,0,85,0.3)',
+                    background: 'rgba(244,63,94,0.15)',
+                    border: '1px solid rgba(244,63,94,0.3)',
                     color: '#ff4d7d',
                     minWidth: '16px',
                     textAlign: 'center',
@@ -183,11 +178,8 @@ const Sidebar = ({ activeTab, onTabChange }) => {
         <aside
             className={`relative h-screen z-50 transition-all duration-300 flex flex-col shrink-0 ${collapsed ? 'w-16' : 'w-64'}`}
             style={{
-                background: 'linear-gradient(180deg, rgba(12,28,38,0.78), rgba(6,14,20,0.88))',
-                borderRight: '1px solid rgba(255,255,255,0.06)',
-                backdropFilter: 'blur(24px) saturate(1.5)',
-                WebkitBackdropFilter: 'blur(24px) saturate(1.5)',
-                boxShadow: '20px 0 60px -30px rgba(0,0,0,0.8)',
+                background: 'rgba(10,22,29,0.92)',
+                borderRight: '1px solid rgba(255,255,255,0.07)',
             }}
         >
             {/* ── Logo / Header ─────────────────────────────────────────── */}
@@ -199,23 +191,17 @@ const Sidebar = ({ activeTab, onTabChange }) => {
                     <>
                         <div className="flex items-center gap-3">
                             <motion.div
-                                whileHover={{ rotate: -8, scale: 1.08 }}
-                                transition={{ type: 'spring', stiffness: 360, damping: 16 }}
-                                className="relative p-2 rounded-xl"
-                                style={{
-                                    background: 'linear-gradient(135deg, rgba(0,240,255,0.22), rgba(77,189,177,0.08))',
-                                    border: '1px solid rgba(0,240,255,0.35)',
-                                    boxShadow: '0 0 22px rgba(0,240,255,0.28), inset 0 1px 0 rgba(255,255,255,0.12)',
-                                }}
+                                className="relative p-2 rounded-lg"
+                                style={{ background: 'rgba(34,211,238,0.12)', border: '1px solid rgba(34,211,238,0.3)' }}
                             >
-                                <ShieldCheck className="h-5 w-5" style={{ color: '#00f0ff' }} />
+                                <ShieldCheck className="h-5 w-5" style={{ color: '#22d3ee' }} />
                             </motion.div>
                             <div className="leading-none">
                                 <h1
                                     className="text-lg font-extrabold tracking-wide text-white"
-                                    style={{ fontFamily: 'Syne, sans-serif', fontSize: 18 }}
+                                    style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: 18 }}
                                 >
-                                    O<span className="text-gradient">SC</span>
+                                    OSC
                                 </h1>
                                 <p className="text-[9px] uppercase tracking-[0.28em] text-gray-500 mt-1 font-semibold">Security Center</p>
                             </div>
@@ -239,7 +225,7 @@ const Sidebar = ({ activeTab, onTabChange }) => {
                         title="Expand sidebar"
                         onKeyDown={(e) => e.key === 'Enter' && toggleCollapse()}
                     >
-                        <ShieldCheck className="h-5 w-5" style={{ color: '#00ffff' }} />
+                        <ShieldCheck className="h-5 w-5" style={{ color: '#22d3ee' }} />
                     </div>
                 )}
             </div>
@@ -257,8 +243,8 @@ const Sidebar = ({ activeTab, onTabChange }) => {
                             <React.Fragment key={item.id}>
                                 <NavItem
                                     icon={item.id === 'ai-brain'
-                                        ? <Brain className="h-5 w-5 shrink-0" style={{ color: activeTab === item.id ? '#00ffff' : 'rgba(203,213,225,0.85)' }} />
-                                        : { ...item.icon, props: { ...item.icon.props, className: 'h-5 w-5 shrink-0', style: { color: activeTab === item.id ? '#00ffff' : 'rgba(203,213,225,0.85)' } } }
+                                        ? <Brain className="h-5 w-5 shrink-0" style={{ color: activeTab === item.id ? '#22d3ee' : 'rgba(203,213,225,0.85)' }} />
+                                        : { ...item.icon, props: { ...item.icon.props, className: 'h-5 w-5 shrink-0', style: { color: activeTab === item.id ? '#22d3ee' : 'rgba(203,213,225,0.85)' } } }
                                     }
                                     label={item.label}
                                     collapsed={collapsed}
@@ -311,13 +297,13 @@ const Sidebar = ({ activeTab, onTabChange }) => {
                     onClick={() => navigate('/')}
                     className={`flex items-center gap-2.5 w-full p-2.5 rounded-lg transition-all duration-200 group ${collapsed ? 'justify-center' : ''}`}
                     style={{ background: 'transparent', border: '1px solid transparent' }}
-                    onMouseEnter={e => { e.currentTarget.style.background = 'rgba(0,255,255,0.06)'; e.currentTarget.style.border = '1px solid rgba(0,255,255,0.2)'; }}
+                    onMouseEnter={e => { e.currentTarget.style.background = 'rgba(34,211,238,0.06)'; e.currentTarget.style.border = '1px solid rgba(34,211,238,0.2)'; }}
                     onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.border = '1px solid transparent'; }}
                     title="OSC — landing page"
                 >
-                    <ShieldCheck className="h-4 w-4 flex-shrink-0" style={{ color: '#00ffff' }} />
+                    <ShieldCheck className="h-4 w-4 flex-shrink-0" style={{ color: '#22d3ee' }} />
                     {!collapsed && (
-                        <span className="text-[11px] font-black uppercase tracking-widest" style={{ color: '#00ffff' }}>
+                        <span className="text-[11px] font-black uppercase tracking-widest" style={{ color: '#22d3ee' }}>
                             OSC
                         </span>
                     )}
@@ -329,13 +315,13 @@ const Sidebar = ({ activeTab, onTabChange }) => {
                     onClick={() => navigate('/about')}
                     className={`flex items-center gap-2.5 w-full p-2.5 rounded-lg transition-all duration-200 group ${collapsed ? 'justify-center' : ''}`}
                     style={{ background: 'transparent', border: '1px solid transparent' }}
-                    onMouseEnter={e => { e.currentTarget.style.background = 'rgba(0,255,255,0.06)'; e.currentTarget.style.border = '1px solid rgba(0,255,255,0.2)'; }}
+                    onMouseEnter={e => { e.currentTarget.style.background = 'rgba(34,211,238,0.06)'; e.currentTarget.style.border = '1px solid rgba(34,211,238,0.2)'; }}
                     onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.border = '1px solid transparent'; }}
                     title="About us"
                 >
-                    <Info className="h-4 w-4 flex-shrink-0" style={{ color: 'rgba(0,255,255,0.7)' }} />
+                    <Info className="h-4 w-4 flex-shrink-0" style={{ color: 'rgba(34,211,238,0.7)' }} />
                     {!collapsed && (
-                        <span className="text-[11px] font-bold uppercase tracking-widest" style={{ color: 'rgba(0,255,255,0.7)' }}>
+                        <span className="text-[11px] font-bold uppercase tracking-widest" style={{ color: 'rgba(34,211,238,0.7)' }}>
                             About us
                         </span>
                     )}
@@ -354,12 +340,12 @@ const Sidebar = ({ activeTab, onTabChange }) => {
                                 src={avatarUrl}
                                 alt=""
                                 className="h-7 w-7 rounded-full object-cover flex-shrink-0"
-                                style={{ border: '1px solid rgba(0,255,255,0.3)' }}
+                                style={{ border: '1px solid rgba(34,211,238,0.3)' }}
                             />
                         ) : (
                             <div
                                 className="h-7 w-7 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-black"
-                                style={{ background: 'rgba(0,255,255,0.15)', color: '#00ffff', border: '1px solid rgba(0,255,255,0.3)' }}
+                                style={{ background: 'rgba(34,211,238,0.15)', color: '#22d3ee', border: '1px solid rgba(34,211,238,0.3)' }}
                             >
                                 {(displayName || 'A')[0].toUpperCase()}
                             </div>
@@ -378,13 +364,13 @@ const Sidebar = ({ activeTab, onTabChange }) => {
                     onClick={() => { logout(); navigate('/login', { replace: true }); }}
                     className={`flex items-center gap-2.5 w-full p-2.5 rounded-lg transition-all duration-200 group ${collapsed ? 'justify-center' : ''}`}
                     style={{ background: 'transparent', border: '1px solid transparent' }}
-                    onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,0,85,0.08)'; e.currentTarget.style.border = '1px solid rgba(255,0,85,0.2)'; }}
+                    onMouseEnter={e => { e.currentTarget.style.background = 'rgba(244,63,94,0.08)'; e.currentTarget.style.border = '1px solid rgba(244,63,94,0.2)'; }}
                     onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.border = '1px solid transparent'; }}
                     title="Logout"
                 >
-                    <LogOut className="h-4 w-4 flex-shrink-0" style={{ color: 'rgba(255,0,85,0.7)' }} />
+                    <LogOut className="h-4 w-4 flex-shrink-0" style={{ color: 'rgba(244,63,94,0.7)' }} />
                     {!collapsed && (
-                        <span className="text-[11px] font-bold uppercase tracking-widest" style={{ color: 'rgba(255,0,85,0.7)' }}>
+                        <span className="text-[11px] font-bold uppercase tracking-widest" style={{ color: 'rgba(244,63,94,0.7)' }}>
                             Logout
                         </span>
                     )}
@@ -396,7 +382,7 @@ const Sidebar = ({ activeTab, onTabChange }) => {
                     {!collapsed && (
                         <span
                             className="text-[10px] font-bold uppercase tracking-widest"
-                            style={{ color: isConnected ? '#5dffb8' : '#ff6f9c' }}
+                            style={{ color: isConnected ? '#6ee7b7' : '#fb7185' }}
                         >
                             {isConnected ? 'Live feed' : 'Offline'}
                         </span>

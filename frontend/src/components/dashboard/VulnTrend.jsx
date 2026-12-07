@@ -9,11 +9,11 @@ const CustomTooltip = ({ active, payload, label }) => {
     return (
         <div style={{
             background: 'rgba(2,9,15,0.95)',
-            border: '1px solid rgba(0,255,255,0.2)',
+            border: '1px solid rgba(34,211,238,0.2)',
             borderRadius: 6,
             padding: '8px 12px',
         }}>
-            <p style={{ color: '#00ffff', fontSize: 10, fontWeight: 'bold', margin: 0 }}>{label}</p>
+            <p style={{ color: '#22d3ee', fontSize: 10, fontWeight: 'bold', margin: 0 }}>{label}</p>
             <p style={{ color: '#9ca3af', fontSize: 11, margin: 0 }}>{payload[0].value} vulns</p>
         </div>
     );
@@ -41,8 +41,8 @@ const VulnTrend = ({ data = [] }) => {
                         <AreaChart data={chartData} margin={{ top: 4, right: 4, left: -28, bottom: 0 }}>
                             <defs>
                                 <linearGradient id="vulnGrad" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stopColor="#00ffff" stopOpacity={0.18} />
-                                    <stop offset="100%" stopColor="#00ffff" stopOpacity={0} />
+                                    <stop offset="0%" stopColor="#22d3ee" stopOpacity={0.18} />
+                                    <stop offset="100%" stopColor="#22d3ee" stopOpacity={0} />
                                 </linearGradient>
                             </defs>
                             <XAxis
@@ -63,10 +63,10 @@ const VulnTrend = ({ data = [] }) => {
                             <Area
                                 type="monotone"
                                 dataKey="count"
-                                stroke="#00ffff"
+                                stroke="#22d3ee"
                                 strokeWidth={2}
                                 fill="url(#vulnGrad)"
-                                dot={{ r: 3, fill: '#00ffff', strokeWidth: 0 }}
+                                dot={{ r: 3, fill: '#22d3ee', strokeWidth: 0 }}
                                 activeDot={{ r: 5 }}
                                 isAnimationActive
                                 animationDuration={900}

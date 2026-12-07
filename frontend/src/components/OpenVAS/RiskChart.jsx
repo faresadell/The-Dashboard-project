@@ -1,10 +1,10 @@
 import React from 'react';
 
 const SEVERITIES = [
-    { key: ['CRITICAL', 'critical'], label: 'Critical', color: '#ff0055', bg: 'rgba(255,0,85,0.12)',  border: 'rgba(255,0,85,0.3)'  },
-    { key: ['HIGH',     'high'    ], label: 'High',     color: '#ff6a00', bg: 'rgba(255,106,0,0.12)', border: 'rgba(255,106,0,0.3)' },
-    { key: ['MEDIUM',   'medium'  ], label: 'Medium',   color: '#ffaa00', bg: 'rgba(255,170,0,0.12)', border: 'rgba(255,170,0,0.3)' },
-    { key: ['LOW',      'low'     ], label: 'Low',      color: '#00ccff', bg: 'rgba(0,204,255,0.10)', border: 'rgba(0,204,255,0.28)' },
+    { key: ['CRITICAL', 'critical'], label: 'Critical', color: '#f43f5e', bg: 'rgba(244,63,94,0.12)',  border: 'rgba(244,63,94,0.3)'  },
+    { key: ['HIGH',     'high'    ], label: 'High',     color: '#fb923c', bg: 'rgba(251,146,60,0.12)', border: 'rgba(251,146,60,0.3)' },
+    { key: ['MEDIUM',   'medium'  ], label: 'Medium',   color: '#fbbf24', bg: 'rgba(251,191,36,0.12)', border: 'rgba(251,191,36,0.3)' },
+    { key: ['LOW',      'low'     ], label: 'Low',      color: '#38bdf8', bg: 'rgba(56,189,248,0.10)', border: 'rgba(56,189,248,0.28)' },
 ];
 
 const RiskChart = ({ data }) => {
@@ -77,7 +77,7 @@ const RiskChart = ({ data }) => {
             {/* Bottom summary pills */}
             {total === 0 ? (
                 <div className="mt-5 flex items-center justify-center gap-2 text-xs text-emerald-400">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400" style={{ boxShadow: '0 0 6px #00ff88' }} />
+                    <span className="w-2 h-2 rounded-full bg-emerald-400" style={{ boxShadow: '0 0 6px #34d399' }} />
                     No vulnerabilities detected
                 </div>
             ) : (

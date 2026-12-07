@@ -12,12 +12,10 @@ const SeverityBadge = ({ count, label, color }) => {
     const n = useCountUp(count ?? 0, { duration: 900 });
     return (
         <motion.div
-            whileHover={{ y: -3 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-            className={`flex flex-col items-center p-4 rounded-xl border backdrop-blur-sm ${color}`}
+            className={`flex flex-col items-center p-4 rounded-lg border ${color}`}
         >
-            <span className="text-3xl font-extrabold tabular-nums font-display">{n}</span>
-            <span className="text-[11px] mt-1 uppercase tracking-widest opacity-75 font-semibold">{label}</span>
+            <span className="text-3xl font-semibold tabular-nums">{n}</span>
+            <span className="text-[11px] mt-1 uppercase tracking-wider opacity-80 font-medium">{label}</span>
         </motion.div>
     );
 };
@@ -211,7 +209,7 @@ const Reports = ({ refresh }) => {
                             onClick={() => selectScan(scan)}
                             className={`p-3 rounded-xl cursor-pointer transition-all duration-200 border ${
                                 selectedScan?.id === scan.id
-                                    ? 'bg-gradient-to-r from-cyber-accent/15 to-transparent border-cyber-accent/60 text-white shadow-[0_0_24px_-8px_rgba(0,240,255,0.5)]'
+                                    ? 'bg-gradient-to-r from-cyber-accent/15 to-transparent border-cyber-accent/60 text-white '
                                     : 'bg-white/[0.03] border-white/[0.06] text-gray-400 hover:bg-white/[0.07] hover:border-white/15'
                             }`}
                         >
@@ -263,7 +261,7 @@ const Reports = ({ refresh }) => {
                                 <button
                                     onClick={generateReport}
                                     disabled={generating || generatingFull || !isAnalyst}
-                                    className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-violet-600 to-purple-500 hover:brightness-110 hover:-translate-y-px disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-xl font-bold text-sm transition-all shadow-[0_8px_22px_-8px_rgba(139,123,255,0.6)]"
+                                    className="flex items-center gap-2 px-4 py-2 bg-violet-600 hover:bg-violet-500 disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-lg font-semibold text-sm transition-colors"
                                     title={!isAnalyst
                                         ? 'admin / analyst only — viewers may only export the Full Report'
                                         : 'Generate a signed PDF report for the currently selected scan'}
@@ -275,7 +273,7 @@ const Reports = ({ refresh }) => {
                                 <button
                                     onClick={generateFullReport}
                                     disabled={generating || generatingFull}
-                                    className="flex items-center gap-2 px-4 py-2 bg-white/[0.06] border border-white/15 hover:border-indigo-400/60 hover:bg-indigo-500/15 hover:-translate-y-px disabled:opacity-50 text-white rounded-xl font-bold text-sm transition-all"
+                                    className="flex items-center gap-2 px-4 py-2 bg-white/[0.05] border border-white/15 hover:bg-white/10 disabled:opacity-50 text-white rounded-lg font-semibold text-sm transition-colors"
                                     title="Generate a report combining findings from all scans (available to all roles)"
                                 >
                                     {generatingFull

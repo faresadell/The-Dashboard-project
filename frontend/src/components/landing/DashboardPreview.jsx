@@ -64,7 +64,7 @@ export default function DashboardPreview() {
 
                 {/* Outer glow */}
                 <div className="pointer-events-none absolute -inset-px rounded-2xl"
-                     style={{ boxShadow: '0 0 80px -10px rgba(0,255,255,0.18)' }} />
+                     style={{ boxShadow: '0 0 80px -10px rgba(34,211,238,0.18)' }} />
             </motion.div>
 
             {/* Callouts row */}
@@ -263,7 +263,7 @@ function MockTabs() {
                 <div key={t} className={`relative py-2 text-[9px] font-bold uppercase tracking-widest ${i === 0 ? 'text-cyber-accent' : 'text-white/40'}`}>
                     {t}
                     {i === 0 && (
-                        <span className="absolute bottom-0 left-0 right-0 h-px bg-cyber-accent shadow-[0_0_6px_#00ffff]" />
+                        <span className="absolute bottom-0 left-0 right-0 h-px bg-cyber-accent shadow-[0_0_6px_#22d3ee]" />
                     )}
                 </div>
             ))}
@@ -293,8 +293,8 @@ function MockHealth() {
                         />
                         <defs>
                             <linearGradient id="hgrad" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stopColor="#ff0055" />
-                                <stop offset="100%" stopColor="#ffaa00" />
+                                <stop offset="0%" stopColor="#f43f5e" />
+                                <stop offset="100%" stopColor="#fbbf24" />
                             </linearGradient>
                         </defs>
                     </svg>
@@ -310,10 +310,10 @@ function MockHealth() {
 
 // ── Severity distribution ───────────────────────────────────────────────────
 const SEVERITY = [
-    { label: 'Critical', n: 6,  pct: 13, color: '#ff0055' },
+    { label: 'Critical', n: 6,  pct: 13, color: '#f43f5e' },
     { label: 'High',     n: 8,  pct: 18, color: '#ff7700' },
-    { label: 'Medium',   n: 4,  pct: 9,  color: '#ffaa00' },
-    { label: 'Low',      n: 1,  pct: 2,  color: '#00ffff' },
+    { label: 'Medium',   n: 4,  pct: 9,  color: '#fbbf24' },
+    { label: 'Low',      n: 1,  pct: 2,  color: '#22d3ee' },
     { label: 'Info',     n: 26, pct: 58, color: '#7a8d99' },
 ];
 

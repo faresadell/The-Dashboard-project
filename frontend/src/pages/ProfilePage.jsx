@@ -162,8 +162,8 @@ export default function ProfilePage() {
                     >
                         <ArrowLeft className="h-4 w-4 text-gray-400" />
                     </button>
-                    <h1 className="text-xl font-black text-white uppercase tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
-                        My <span style={{ color: '#00ffff' }}>Profile</span>
+                    <h1 className="text-xl font-black text-white uppercase tracking-tight" style={{ fontFamily: 'Inter, system-ui, sans-serif' }}>
+                        My <span style={{ color: '#22d3ee' }}>Profile</span>
                     </h1>
                 </div>
 
@@ -182,7 +182,7 @@ export default function ProfilePage() {
                         )}
                         {okMsg && (
                             <div className="flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-mono"
-                                 style={{ background: 'rgba(0,255,136,0.08)', border: '1px solid rgba(0,255,136,0.25)', color: '#00ff88' }}>
+                                 style={{ background: 'rgba(52,211,153,0.08)', border: '1px solid rgba(52,211,153,0.25)', color: '#34d399' }}>
                                 <CheckCircle2 className="w-3.5 h-3.5 shrink-0" /> {okMsg}
                             </div>
                         )}
@@ -196,12 +196,12 @@ export default function ProfilePage() {
                                             src={avatarUrl}
                                             alt="Avatar"
                                             className="w-20 h-20 rounded-full object-cover"
-                                            style={{ border: '2px solid rgba(0,255,255,0.3)' }}
+                                            style={{ border: '2px solid rgba(34,211,238,0.3)' }}
                                         />
                                     ) : (
                                         <div
                                             className="w-20 h-20 rounded-full flex items-center justify-center text-2xl font-black"
-                                            style={{ background: 'rgba(0,255,255,0.15)', color: '#00ffff', border: '2px solid rgba(0,255,255,0.3)' }}
+                                            style={{ background: 'rgba(34,211,238,0.15)', color: '#22d3ee', border: '2px solid rgba(34,211,238,0.3)' }}
                                         >
                                             {initial}
                                         </div>
@@ -211,7 +211,7 @@ export default function ProfilePage() {
                                         onClick={() => fileInputRef.current?.click()}
                                         disabled={uploading}
                                         className="absolute -bottom-1 -right-1 p-1.5 rounded-full transition"
-                                        style={{ background: '#0a1a22', border: '1px solid rgba(0,255,255,0.4)' }}
+                                        style={{ background: '#0a1a22', border: '1px solid rgba(34,211,238,0.4)' }}
                                         title="Change avatar"
                                     >
                                         {uploading
@@ -233,7 +233,7 @@ export default function ProfilePage() {
                                     <p className="text-xs text-gray-500 font-mono truncate">{profile?.email}</p>
                                     <span
                                         className="inline-block mt-1.5 px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-widest"
-                                        style={{ background: 'rgba(0,255,255,0.1)', color: '#00ffff', border: '1px solid rgba(0,255,255,0.25)' }}
+                                        style={{ background: 'rgba(34,211,238,0.1)', color: '#22d3ee', border: '1px solid rgba(34,211,238,0.25)' }}
                                     >
                                         {profile?.role}
                                     </span>
@@ -254,7 +254,7 @@ export default function ProfilePage() {
                                     type="email" value={email} onChange={e => setEmail(e.target.value)} maxLength={255}
                                     autoComplete="email" placeholder="you@example.com"
                                     className="w-full px-3 py-2 rounded-lg text-sm font-mono text-white placeholder-gray-700 outline-none"
-                                    style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(0,255,255,0.15)' }}
+                                    style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(34,211,238,0.15)' }}
                                 />
                                 {profile && email.trim().toLowerCase() !== profile.email && (
                                     <p className="text-[10px] text-orange-400 mt-1">
@@ -269,7 +269,7 @@ export default function ProfilePage() {
                                     type="text" value={fullName} onChange={e => setFullName(e.target.value)} maxLength={120}
                                     placeholder="Jane Doe"
                                     className="w-full px-3 py-2 rounded-lg text-sm font-mono text-white placeholder-gray-700 outline-none"
-                                    style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(0,255,255,0.15)' }}
+                                    style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(34,211,238,0.15)' }}
                                 />
                             </div>
 
@@ -279,7 +279,7 @@ export default function ProfilePage() {
                                     type="tel" value={phone} onChange={e => setPhone(e.target.value)} maxLength={40}
                                     placeholder="+1 555 555 5555"
                                     className="w-full px-3 py-2 rounded-lg text-sm font-mono text-white placeholder-gray-700 outline-none"
-                                    style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(0,255,255,0.15)' }}
+                                    style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(34,211,238,0.15)' }}
                                 />
                             </div>
 
@@ -289,7 +289,7 @@ export default function ProfilePage() {
                                     value={bio} onChange={e => setBio(e.target.value)} maxLength={2000} rows={4}
                                     placeholder="Tell your team a bit about yourself…"
                                     className="w-full px-3 py-2 rounded-lg text-sm font-mono text-white placeholder-gray-700 outline-none resize-y"
-                                    style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(0,255,255,0.15)' }}
+                                    style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(34,211,238,0.15)' }}
                                 />
                             </div>
 
@@ -298,9 +298,9 @@ export default function ProfilePage() {
                                     type="submit" disabled={saving}
                                     className="px-5 py-2 rounded-lg text-xs font-black uppercase tracking-[0.2em] transition"
                                     style={{
-                                        background: saving ? 'rgba(0,255,255,0.08)' : 'linear-gradient(135deg, rgba(0,255,255,0.2), rgba(26,69,102,0.25))',
-                                        border: '1px solid rgba(0,255,255,0.4)',
-                                        color: '#00ffff',
+                                        background: saving ? 'rgba(34,211,238,0.08)' : 'linear-gradient(135deg, rgba(34,211,238,0.2), rgba(26,69,102,0.25))',
+                                        border: '1px solid rgba(34,211,238,0.4)',
+                                        color: '#22d3ee',
                                     }}
                                 >
                                     {saving ? 'Saving…' : 'Save Changes'}
@@ -322,7 +322,7 @@ export default function ProfilePage() {
                             )}
                             {pwdOk && (
                                 <div className="flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-mono"
-                                     style={{ background: 'rgba(0,255,136,0.08)', border: '1px solid rgba(0,255,136,0.25)', color: '#00ff88' }}>
+                                     style={{ background: 'rgba(52,211,153,0.08)', border: '1px solid rgba(52,211,153,0.25)', color: '#34d399' }}>
                                     <CheckCircle2 className="w-3.5 h-3.5 shrink-0" /> {pwdOk}
                                 </div>
                             )}
@@ -331,19 +331,19 @@ export default function ProfilePage() {
                                 <label className="block text-[9px] uppercase tracking-[0.25em] font-black text-gray-500 mb-1.5">Current Password</label>
                                 <input type="password" value={currentPwd} onChange={e => setCurrentPwd(e.target.value)} autoComplete="current-password"
                                        className="w-full px-3 py-2 rounded-lg text-sm font-mono text-white outline-none"
-                                       style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(0,255,255,0.15)' }} />
+                                       style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(34,211,238,0.15)' }} />
                             </div>
                             <div>
                                 <label className="block text-[9px] uppercase tracking-[0.25em] font-black text-gray-500 mb-1.5">New Password</label>
                                 <input type="password" value={newPwd} onChange={e => setNewPwd(e.target.value)} autoComplete="new-password"
                                        className="w-full px-3 py-2 rounded-lg text-sm font-mono text-white outline-none"
-                                       style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(0,255,255,0.15)' }} />
+                                       style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(34,211,238,0.15)' }} />
                             </div>
                             <div>
                                 <label className="block text-[9px] uppercase tracking-[0.25em] font-black text-gray-500 mb-1.5">Confirm New Password</label>
                                 <input type="password" value={confirmPwd} onChange={e => setConfirmPwd(e.target.value)} autoComplete="new-password"
                                        className="w-full px-3 py-2 rounded-lg text-sm font-mono text-white outline-none"
-                                       style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(0,255,255,0.15)' }} />
+                                       style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(34,211,238,0.15)' }} />
                             </div>
 
                             <div className="flex justify-end">
@@ -351,9 +351,9 @@ export default function ProfilePage() {
                                     type="submit" disabled={pwdSaving || !currentPwd || !newPwd}
                                     className="px-5 py-2 rounded-lg text-xs font-black uppercase tracking-[0.2em] transition disabled:opacity-50"
                                     style={{
-                                        background: 'linear-gradient(135deg, rgba(0,255,255,0.2), rgba(26,69,102,0.25))',
-                                        border: '1px solid rgba(0,255,255,0.4)',
-                                        color: '#00ffff',
+                                        background: 'linear-gradient(135deg, rgba(34,211,238,0.2), rgba(26,69,102,0.25))',
+                                        border: '1px solid rgba(34,211,238,0.4)',
+                                        color: '#22d3ee',
                                     }}
                                 >
                                     {pwdSaving ? 'Updating…' : 'Update Password'}

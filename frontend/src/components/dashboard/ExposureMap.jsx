@@ -9,10 +9,10 @@ import EmptyState from '../ui/EmptyState';
  * Assets are grouped under their /24 subnet for at-a-glance comparison.
  */
 function colorFor(score) {
-    if (score >= 80) return '#ff0055';
-    if (score >= 60) return '#ff6a00';
-    if (score >= 30) return '#ffaa00';
-    if (score > 0)   return '#00ffff';
+    if (score >= 80) return '#f43f5e';
+    if (score >= 60) return '#fb923c';
+    if (score >= 30) return '#fbbf24';
+    if (score > 0)   return '#22d3ee';
     return '#2a3947';
 }
 

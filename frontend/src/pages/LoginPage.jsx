@@ -56,10 +56,10 @@ export default function LoginPage() {
 
             <Link
                 to="/"
-                className="absolute top-6 left-6 z-30 flex items-center gap-2 px-3.5 py-2 rounded-xl text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-200/90 glass-pro hover:text-white hover:-translate-x-0.5 transition-all"
+                className="absolute top-6 left-6 z-30 flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 glass-pro hover:text-white transition-colors"
             >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                Back to home
+                Home
             </Link>
 
             <div className="relative z-10 min-h-screen grid lg:grid-cols-2">
@@ -73,19 +73,19 @@ export default function LoginPage() {
                     <motion.div variants={staggerItem} className="eyebrow mb-5">Orchestration Security Center</motion.div>
                     <motion.h1
                         variants={staggerItem}
-                        className="font-display font-extrabold leading-[1.05] tracking-tight"
-                        style={{ fontSize: 'clamp(40px, 4.4vw, 64px)' }}
+                        className="font-semibold leading-[1.1] tracking-tight"
+                        style={{ fontSize: 'clamp(36px, 3.8vw, 52px)' }}
                     >
-                        Your SOC,<br /><span className="text-gradient">without the SOC.</span>
+                        See your exposure.<br />Fix what matters first.
                     </motion.h1>
-                    <motion.p variants={staggerItem} className="mt-6 text-lg text-white/65 max-w-md leading-relaxed">
+                    <motion.p variants={staggerItem} className="mt-5 text-lg text-slate-300 max-w-md leading-relaxed">
                         Sign in to see what your network is really exposing — prioritised, explained and ready to fix.
                     </motion.p>
 
                     <ul className="mt-12 space-y-5 max-w-md">
                         {HIGHLIGHTS.map(({ icon: Icon, title, text }) => (
                             <motion.li key={title} variants={staggerItem} className="flex items-start gap-4">
-                                <span className="grid place-items-center h-11 w-11 shrink-0 rounded-xl glass-pro">
+                                <span className="grid place-items-center h-10 w-10 shrink-0 rounded-lg glass-pro">
                                     <Icon className="h-5 w-5 text-cyber-accent" />
                                 </span>
                                 <span>
@@ -107,27 +107,19 @@ export default function LoginPage() {
                     >
                         <motion.div
                             variants={staggerItem}
-                            {...(error ? { animate: { x: [0, -9, 9, -6, 6, 0], opacity: 1, y: 0, scale: 1 }, transition: { duration: 0.45 } } : {})}
-                            className="glass-pro border-spin p-8 sm:p-10"
-                            style={{ boxShadow: '0 40px 100px -30px rgba(0,0,0,0.8), 0 0 80px -30px rgba(0,240,255,0.35)' }}
+                            {...(error ? { animate: { x: [0, -6, 6, -4, 4, 0], opacity: 1, y: 0, scale: 1 }, transition: { duration: 0.35 } } : {})}
+                            className="glass-pro p-8 sm:p-10"
+                            style={{ boxShadow: '0 20px 60px -20px rgba(0,0,0,0.6)' }}
                         >
                             <div className="flex flex-col items-center mb-8">
-                                <motion.div
-                                    initial={{ scale: 0.5, rotate: -40, opacity: 0 }}
-                                    animate={{ scale: 1, rotate: 0, opacity: 1 }}
-                                    transition={{ type: 'spring', stiffness: 260, damping: 16, delay: 0.15 }}
-                                    whileHover={{ rotate: 8, scale: 1.08 }}
-                                    className="grid place-items-center w-16 h-16 rounded-2xl mb-5"
-                                    style={{
-                                        background: 'linear-gradient(135deg, rgba(0,240,255,0.25), rgba(77,189,177,0.08))',
-                                        border: '1px solid rgba(0,240,255,0.4)',
-                                        boxShadow: '0 0 40px rgba(0,240,255,0.35), inset 0 1px 0 rgba(255,255,255,0.15)',
-                                    }}
+                                <div
+                                    className="grid place-items-center w-12 h-12 rounded-lg mb-5"
+                                    style={{ background: 'rgba(34,211,238,0.12)', border: '1px solid rgba(34,211,238,0.3)' }}
                                 >
-                                    <Shield className="w-8 h-8 text-cyber-accent" />
-                                </motion.div>
-                                <h2 className="font-display text-3xl font-extrabold tracking-tight">Welcome back</h2>
-                                <p className="mt-1.5 text-sm text-white/55">Sign in to the control center</p>
+                                    <Shield className="w-6 h-6 text-cyan-300" />
+                                </div>
+                                <h2 className="text-2xl font-semibold tracking-tight">Sign in</h2>
+                                <p className="mt-1.5 text-sm text-white/55">Use your OSC account to continue</p>
                             </div>
 
                             <AnimatePresence>
@@ -139,7 +131,7 @@ export default function LoginPage() {
                                         exit={{ opacity: 0, y: -6, height: 0 }}
                                         transition={{ duration: 0.25 }}
                                         className="flex items-center gap-2.5 rounded-xl px-4 py-3 mb-5 text-sm overflow-hidden"
-                                        style={{ background: 'rgba(255,45,111,0.1)', border: '1px solid rgba(255,45,111,0.35)', color: '#ff8fb0' }}
+                                        style={{ background: 'rgba(255,45,111,0.1)', border: '1px solid rgba(255,45,111,0.35)', color: '#fda4af' }}
                                     >
                                         <AlertTriangle className="w-4 h-4 shrink-0" />
                                         {error}
@@ -217,11 +209,11 @@ export default function LoginPage() {
                                     <AnimatePresence mode="wait" initial={false}>
                                         {loading ? (
                                             <motion.span key="loading" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="flex items-center gap-2">
-                                                <Loader2 className="w-4 h-4 animate-spin" /> Authenticating…
+                                                <Loader2 className="w-4 h-4 animate-spin" /> Signing in…
                                             </motion.span>
                                         ) : (
                                             <motion.span key="idle" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="flex items-center gap-2">
-                                                Access system <ArrowRight className="w-4 h-4" />
+                                                Sign in <ArrowRight className="w-4 h-4" />
                                             </motion.span>
                                         )}
                                     </AnimatePresence>

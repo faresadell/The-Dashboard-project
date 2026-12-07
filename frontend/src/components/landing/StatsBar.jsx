@@ -12,7 +12,7 @@ export default function StatsBar() {
     return (
         <section className="relative py-14 border-y border-white/5"
                  style={{
-                     background: 'linear-gradient(90deg, rgba(0,255,255,0.04), rgba(77,189,177,0.06), rgba(0,255,255,0.04))',
+                     background: 'rgba(255,255,255,0.02)',
                  }}>
             <div className="mx-auto max-w-7xl px-6 md:px-10">
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
@@ -25,7 +25,7 @@ export default function StatsBar() {
                             transition={{ duration: 0.4, delay: i * 0.08 }}
                             className="text-center"
                         >
-                            <div className="font-display text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyber-accent to-cyber-teal">
+                            <div className="font-display text-3xl md:text-4xl font-bold text-cyan-400">
                                 {s.value}
                             </div>
                             <div className="text-white/55 text-sm mt-2 uppercase tracking-wider">{s.label}</div>

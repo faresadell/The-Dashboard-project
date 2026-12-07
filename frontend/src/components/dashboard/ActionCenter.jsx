@@ -3,10 +3,10 @@ import { dashboardService } from '../../services/api';
 import { AlertTriangle, Shield, ShieldAlert } from 'lucide-react';
 
 const PRIORITY_STYLES = {
-    CRITICAL: { border: 'border-l-red-500',    bg: 'bg-red-500/5',    color: '#ff0055' },
-    HIGH:     { border: 'border-l-orange-500', bg: 'bg-orange-500/5', color: '#ff6a00' },
-    MEDIUM:   { border: 'border-l-yellow-500', bg: 'bg-yellow-500/5', color: '#ffaa00' },
-    LOW:      { border: 'border-l-blue-400',   bg: 'bg-blue-500/5',   color: '#00ffff' },
+    CRITICAL: { border: 'border-l-red-500',    bg: 'bg-red-500/5',    color: '#f43f5e' },
+    HIGH:     { border: 'border-l-orange-500', bg: 'bg-orange-500/5', color: '#fb923c' },
+    MEDIUM:   { border: 'border-l-yellow-500', bg: 'bg-yellow-500/5', color: '#fbbf24' },
+    LOW:      { border: 'border-l-blue-400',   bg: 'bg-blue-500/5',   color: '#22d3ee' },
 };
 
 function formatRelativeTime(ts) {

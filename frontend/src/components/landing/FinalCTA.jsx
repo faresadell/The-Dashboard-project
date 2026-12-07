@@ -14,15 +14,12 @@ export default function FinalCTA() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.3 }}
                     transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                    className="relative rounded-3xl border border-cyber-accent/30 overflow-hidden p-10 md:p-16 text-center"
+                    className="relative rounded-2xl border border-white/10 overflow-hidden p-10 md:p-16 text-center"
                     style={{
                         background:
-                            'radial-gradient(ellipse at top, rgba(0,255,255,0.15), transparent 60%), linear-gradient(180deg, #15303a 0%, #10222b 100%)',
+                            '#10222b',
                     }}
                 >
-                    {/* Glow */}
-                    <div className="pointer-events-none absolute -top-1/2 left-1/2 -translate-x-1/2 w-[700px] h-[400px] rounded-full opacity-30"
-                         style={{ background: '#00ffff', filter: 'blur(140px)' }} />
 
                     <div className="relative">
                         <div className="inline-flex items-center justify-center h-14 w-14 rounded-2xl bg-cyber-accent/10 ring-1 ring-cyber-accent/40 mb-6">
@@ -33,7 +30,7 @@ export default function FinalCTA() {
                                 <>
                                     Welcome back.
                                     <br />
-                                    <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyber-accent via-cyber-teal to-cyber-accent">
+                                    <span className="text-cyan-400">
                                         Ready to keep watching?
                                     </span>
                                 </>
@@ -41,7 +38,7 @@ export default function FinalCTA() {
                                 <>
                                     Ready to see your network's
                                     <br />
-                                    <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyber-accent via-cyber-teal to-cyber-accent">
+                                    <span className="text-cyan-400">
                                         hidden risks?
                                     </span>
                                 </>

@@ -215,7 +215,7 @@ powershell -ExecutionPolicy Bypass -File .\stop-all.ps1
 
 ## Configuration
 
-Configuration is loaded from a project-root `.env` file. **Do not commit real secrets.** Variable names (values redacted):
+Configuration is loaded from a project-root `.env` file — run `make setup` to create one with generated secrets (template: `.env.example`). **Do not commit real secrets.** Variable names (values redacted):
 
 | Variable                       | Purpose                                            |
 |--------------------------------|----------------------------------------------------|
@@ -224,6 +224,8 @@ Configuration is loaded from a project-root `.env` file. **Do not commit real se
 | `JWT_SECRET`                   | HS256 token signing secret (≥ 32 bytes)            |
 | `CREDENTIAL_ENCRYPTION_KEY`    | Fernet key for stored credentials                  |
 | `GEMINI_API_KEY`               | *Optional* Google Gemini key for AI advisor        |
+| `DEFAULT_ADMIN_PASSWORD`       | First-boot password for `admin@local` (forced change on first login) |
+| `LOGIN_MAX_ATTEMPTS` / `LOGIN_WINDOW_SECONDS` | Login brute-force limiter (default 10 failures / 900 s; `0` disables) |
 | `OPENVAS_HOST` / `OPENVAS_PORT` / `OPENVAS_ENABLED` | OpenVAS server + feature flag |
 | `ELASTICSEARCH_URL`            | Elasticsearch endpoint                             |
 | `SIEM_ENABLED`                 | Toggle Wazuh + Elasticsearch features              |

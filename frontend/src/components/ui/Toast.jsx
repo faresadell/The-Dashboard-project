@@ -10,10 +10,10 @@ const ICONS = {
     info:    <Info className="h-4 w-4" />,
 };
 const COLORS = {
-    success: { bg:'rgba(0,255,136,0.1)',  border:'rgba(0,255,136,0.4)',  color:'#00ff88' },
-    warning: { bg:'rgba(255,170,0,0.1)',  border:'rgba(255,170,0,0.4)',  color:'#ffaa00' },
-    error:   { bg:'rgba(255,0,85,0.12)',  border:'rgba(255,0,85,0.45)',  color:'#ff0055' },
-    info:    { bg:'rgba(0,255,255,0.08)', border:'rgba(0,255,255,0.35)', color:'#00ffff' },
+    success: { bg:'rgba(52,211,153,0.1)',  border:'rgba(52,211,153,0.4)',  color:'#34d399' },
+    warning: { bg:'rgba(251,191,36,0.1)',  border:'rgba(251,191,36,0.4)',  color:'#fbbf24' },
+    error:   { bg:'rgba(244,63,94,0.12)',  border:'rgba(244,63,94,0.45)',  color:'#f43f5e' },
+    info:    { bg:'rgba(34,211,238,0.08)', border:'rgba(34,211,238,0.35)', color:'#22d3ee' },
 };
 
 /**

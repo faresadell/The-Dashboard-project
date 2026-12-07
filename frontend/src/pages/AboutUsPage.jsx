@@ -154,7 +154,7 @@ export default function AboutUsPage() {
                         />
                         <div
                             className="absolute bottom-[-25%] left-[-12%] w-[500px] h-[500px] rounded-full opacity-[0.06]"
-                            style={{ background: '#00ffff', filter: 'blur(140px)' }}
+                            style={{ background: '#22d3ee', filter: 'blur(140px)' }}
                         />
                     </div>
 
