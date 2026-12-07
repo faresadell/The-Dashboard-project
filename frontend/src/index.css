@@ -532,12 +532,10 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
   transition: transform .3s var(--osc-ease), border-color .3s, box-shadow .3s;
 }
 .glass-card:hover {
-  transform: translateY(-2px);
   border-color: rgba(0,240,255,.28);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 22px 56px -22px rgba(0,0,0,.8), 0 0 36px -10px rgba(0,240,255,.22);
 }
-/* Big data panels (tables, topology, consoles) should not "jump" under the cursor */
-.glass-card.overflow-y-auto:hover, .glass-card.no-lift:hover { transform: none; }
+/* Only .glass-card-interactive (clickable cards) lifts; large panels stay put so canvases keep accurate hit-testing. */
 
 .cyber-input {
   background: rgba(2,10,14,.55);
@@ -634,3 +632,14 @@ select:hover:not(:disabled) { border-color: rgba(255,255,255,.22); }
 select:focus-visible { border-color: rgba(0,240,255,.6) !important; box-shadow: 0 0 0 3px rgba(0,240,255,.12); outline: none; }
 input[type="checkbox"] { accent-color: #00f0ff; }
 input[type="checkbox"]:focus-visible { outline: 2px solid rgba(0,240,255,.6); outline-offset: 2px; }
+
+
+/* ── Phase 6: network topology ─────────────────────────────────────────────── */
+.topology-stage {
+  background-image: radial-gradient(rgba(0,240,255,.16) 1px, transparent 1.2px);
+  background-size: 26px 26px;
+  background-color: rgba(4, 12, 18, .55);
+  box-shadow: inset 0 0 120px rgba(0,0,0,.55);
+}
+.topology-legend { animation: revealUp .6s var(--osc-ease) both; }
+.force-graph-tooltip-fix .graph-tooltip { box-shadow: 0 14px 36px rgba(0,0,0,.6); }

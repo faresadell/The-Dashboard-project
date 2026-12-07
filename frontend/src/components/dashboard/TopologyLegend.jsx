@@ -45,20 +45,20 @@ const TopologyLegend = ({ className = '', counts = null }) => {
 
     return (
         <div
-            className={className}
+            className={`topology-legend ${className}`}
             style={{
                 position: 'relative',
-                background: 'rgba(4,14,22,0.97)',
-                border: '1px solid rgba(0,255,255,0.22)',
-                borderRadius: 10,
-                backdropFilter: 'blur(14px)',
-                padding: '10px 14px',
-                width: 216,
-                boxShadow: '0 8px 32px rgba(0,0,0,0.75), 0 0 0 1px rgba(0,255,255,0.06)',
+                background: 'linear-gradient(145deg, rgba(255,255,255,0.05), rgba(4,14,22,0.9) 45%)',
+                border: '1px solid rgba(255,255,255,0.1)',
+                borderRadius: 14,
+                backdropFilter: 'blur(16px) saturate(1.4)',
+                padding: '12px 16px',
+                width: 228,
+                boxShadow: '0 12px 36px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.06)',
             }}
         >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-                <span style={{ fontSize: 9, fontWeight: 900, color: '#00ffff', textTransform: 'uppercase', letterSpacing: '0.22em' }}>
+                <span style={{ fontSize: 10.5, fontWeight: 900, color: '#00f0ff', textTransform: 'uppercase', letterSpacing: '0.22em' }}>
                     Legend
                 </span>
                 <button
@@ -104,12 +104,12 @@ const TopologyLegend = ({ className = '', counts = null }) => {
                                     animation: pulse ? 'pulse 1.2s infinite' : undefined,
                                 }} />
                             )}
-                            <span style={{ fontSize: 10, fontWeight: 700, color: '#d0dae8', textTransform: 'uppercase', letterSpacing: '0.05em', flex: 1 }}>
+                            <span style={{ fontSize: 11.5, fontWeight: 700, color: '#dbe5f2', textTransform: 'uppercase', letterSpacing: '0.05em', flex: 1 }}>
                                 {label}
                             </span>
                             {count != null && count > 0 && (
                                 <span style={{
-                                    fontSize: 9, fontWeight: 900, color,
+                                    fontSize: 10.5, fontWeight: 900, color,
                                     background: `${color}1a`, border: `1px solid ${color}44`,
                                     padding: '1px 6px', borderRadius: 10, minWidth: 18, textAlign: 'center',
                                 }}>
@@ -122,7 +122,7 @@ const TopologyLegend = ({ className = '', counts = null }) => {
             </div>
 
             <div style={{ marginTop: 10, paddingTop: 8, borderTop: '1px solid rgba(0,255,255,0.12)' }}>
-                <p style={{ fontSize: 8.5, color: '#5a6a7a', lineHeight: 1.6, margin: 0 }}>
+                <p style={{ fontSize: 10, color: '#8696aa', lineHeight: 1.6, margin: 0 }}>
                     Hover nodes for details<br />
                     Scroll to zoom · Drag to pan
                 </p>

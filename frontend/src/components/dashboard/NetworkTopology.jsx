@@ -1334,7 +1334,7 @@ const NetworkTopology = ({ refresh, compact = false }) => {
     }, [graphData.nodes, kpiCounts.critical, kpiCounts.high, kpiCounts.medium, kpiCounts.low]);
 
     const graphContainerStyle = isFullscreen
-        ? { position: 'fixed', top: '48px', right: 0, bottom: 0, left: 'var(--sidebar-width, 208px)', zIndex: 9999, background: '#0c1c25' }
+        ? { position: 'fixed', top: '56px', right: 0, bottom: 0, left: 'var(--sidebar-width, 208px)', zIndex: 9999, background: '#0c1c25' }
         : { height: compact ? 320 : 460 };
 
     return (
@@ -1361,7 +1361,7 @@ const NetworkTopology = ({ refresh, compact = false }) => {
                                 <Move className="h-8 w-8" style={{ color:'rgba(0,255,255,0.3)' }} />
                             </div>
                             <h3 className="text-white font-black text-base uppercase tracking-tight mb-3">Infrastructure Insight</h3>
-                            <p className="text-gray-600 text-xs leading-relaxed max-w-xs">
+                            <p className="text-gray-400 text-xs leading-relaxed max-w-xs">
                                 Click any <span style={{ color:'#00ffff' }}>node</span> or <span style={{ color:'#00ffff' }}>subnet</span> on the topology map to view details.
                             </p>
                         </div>
@@ -1377,11 +1377,11 @@ const NetworkTopology = ({ refresh, compact = false }) => {
                 {/* Title Bar */}
                 <div
                     className="flex items-center justify-between px-4 py-2.5 shrink-0 rounded-t-[18px]"
-                    style={{ borderBottom: '1px solid rgba(0,255,255,0.06)', background:'rgba(2,9,15,0.6)', backdropFilter:'blur(10px)' }}
+                    style={{ borderBottom: '1px solid rgba(255,255,255,0.07)', background:'linear-gradient(180deg, rgba(255,255,255,0.04), rgba(2,9,15,0.55))', backdropFilter:'blur(12px)' }}
                 >
                     <div className="flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shrink-0" style={{ boxShadow:'0 0 6px #00ffff' }} />
-                        <span className="text-[10px] font-black text-white uppercase tracking-[0.25em] whitespace-nowrap">Live Network Topology</span>
+                        <span className="live-dot shrink-0" style={{ background: '#00f0ff' }} />
+                        <span className="text-[11px] font-black text-white uppercase tracking-[0.25em] whitespace-nowrap">Live Network Topology</span>
                         {isSyncing ? (
                             <span
                                 className="flex items-center gap-1 text-[9px] font-bold uppercase tracking-widest whitespace-nowrap ml-2"
@@ -1429,7 +1429,7 @@ const NetworkTopology = ({ refresh, compact = false }) => {
                 {/* Graph area */}
                 <div
                     ref={graphAreaRef}
-                    className="relative overflow-hidden"
+                    className="relative overflow-hidden topology-stage"
                     style={{ flex: '1 1 0', minHeight: compact ? 260 : 400 }}
                 >
                     <div className="absolute z-30" style={{ top: 10, left: 12 }}>
@@ -1439,9 +1439,9 @@ const NetworkTopology = ({ refresh, compact = false }) => {
                     {/* Loading overlay — shown while first fetch is in-flight */}
                     {dataLoading && (
                         <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3"
-                             style={{ background: 'rgba(12,28,37,0.85)', backdropFilter: 'blur(4px)' }}>
-                            <div className="w-8 h-8 rounded-full border-2 border-transparent border-t-cyan-400 animate-spin" />
-                            <span className="text-[9px] font-black uppercase tracking-[0.3em] text-gray-500">
+                             style={{ background: 'rgba(6,16,22,0.8)', backdropFilter: 'blur(8px)' }}>
+                            <div className="w-10 h-10 rounded-full border-2 border-cyan-400/15 border-t-cyan-400 animate-spin" style={{ boxShadow: '0 0 24px rgba(0,240,255,0.35)' }} />
+                            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-cyan-200/70">
                                 Loading topology…
                             </span>
                         </div>
@@ -1454,12 +1454,12 @@ const NetworkTopology = ({ refresh, compact = false }) => {
                         graphData={graphData}
                         width={dims.w}
                         height={dims.h}
-                        backgroundColor="#0c1c25"
+                        backgroundColor="rgba(0,0,0,0)"
                         nodeCanvasObject={drawNode}
                         nodeCanvasObjectMode={() => 'replace'}
                         nodeLabel={(node) => {
-                            if (node.id === 'hub') return `<div style="padding:10px;background:rgba(2,9,15,0.95);border:1px solid rgba(0,255,255,0.2);border-radius:10px;font-family:Outfit,sans-serif"><div style="font-size:11px;font-weight:800;color:#00ffff;text-transform:uppercase">Gateway Hub</div><div style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:4px">Central network node</div></div>`;
-                            if (node.isSubnet) return `<div style="padding:10px;background:rgba(2,9,15,0.95);border:1px solid rgba(0,255,255,0.25);border-radius:10px;font-family:Outfit,sans-serif"><div style="font-size:13px;font-weight:800;color:#00ffff;text-transform:uppercase">${node.icon || ''} ${node.name}</div><div style="font-size:10px;color:rgba(0,255,255,0.55);margin-top:3px;font-family:monospace">${node.cidr || ''}</div></div>`;
+                            if (node.id === 'hub') return `<div style="padding:10px 12px;background:rgba(2,9,15,0.92);backdrop-filter:blur(10px);box-shadow:0 14px 36px rgba(0,0,0,0.6);border:1px solid rgba(0,255,255,0.2);border-radius:10px;font-family:Outfit,sans-serif"><div style="font-size:11px;font-weight:800;color:#00ffff;text-transform:uppercase">Gateway Hub</div><div style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:4px">Central network node</div></div>`;
+                            if (node.isSubnet) return `<div style="padding:10px 12px;background:rgba(2,9,15,0.92);backdrop-filter:blur(10px);box-shadow:0 14px 36px rgba(0,0,0,0.6);border:1px solid rgba(0,255,255,0.25);border-radius:10px;font-family:Outfit,sans-serif"><div style="font-size:13px;font-weight:800;color:#00ffff;text-transform:uppercase">${node.icon || ''} ${node.name}</div><div style="font-size:10px;color:rgba(0,255,255,0.55);margin-top:3px;font-family:monospace">${node.cidr || ''}</div></div>`;
                             const sev = classifySeverity(node);
                             const rc  = sev.color;
                             const lbl = sev.label.toUpperCase();
@@ -1470,7 +1470,7 @@ const NetworkTopology = ({ refresh, compact = false }) => {
                                          : sev.tier === 'offline' ? `<div style="margin-top:8px;font-size:10px;color:${rc};font-weight:700">⏻ Host did not respond to last scan</div>`
                                          : sev.tier === 'unknown' ? `<div style="margin-top:8px;font-size:10px;color:${rc};font-weight:600">No scan data yet — run a scan to populate risk</div>`
                                          : '';
-                            return `<div style="padding:12px;background:rgba(2,9,15,0.97);border:1px solid ${rc}44;border-radius:10px;font-family:Outfit,sans-serif;min-width:180px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><div style="font-size:11px;font-weight:800;color:#fff;text-transform:uppercase">${node.name}</div><div style="font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;background:${rc}22;border:1px solid ${rc}66;color:${rc}">${prefix}${lbl}</div></div><div style="font-size:10px;color:rgba(255,255,255,0.4);margin-bottom:8px">${node.ip || 'INTERNAL'}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:10px;color:rgba(255,255,255,0.5)">Risk</span><span style="font-size:11px;font-weight:800;color:${rc}">${eff}%</span></div><div style="height:3px;border-radius:2px;background:rgba(255,255,255,0.08);overflow:hidden"><div style="height:100%;width:${eff}%;background:${rc};border-radius:2px"></div></div>${v > 0 ? `<div style="margin-top:8px;font-size:10px;color:${rc}">⚠ ${v} vuln${v === 1 ? '' : 's'}</div>` : ''}${footer}</div>`;
+                            return `<div style="padding:12px 14px;background:rgba(2,9,15,0.94);backdrop-filter:blur(10px);box-shadow:0 14px 36px rgba(0,0,0,0.6);border:1px solid ${rc}44;border-radius:10px;font-family:Outfit,sans-serif;min-width:180px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><div style="font-size:11px;font-weight:800;color:#fff;text-transform:uppercase">${node.name}</div><div style="font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;background:${rc}22;border:1px solid ${rc}66;color:${rc}">${prefix}${lbl}</div></div><div style="font-size:10px;color:rgba(255,255,255,0.4);margin-bottom:8px">${node.ip || 'INTERNAL'}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span style="font-size:10px;color:rgba(255,255,255,0.5)">Risk</span><span style="font-size:11px;font-weight:800;color:${rc}">${eff}%</span></div><div style="height:3px;border-radius:2px;background:rgba(255,255,255,0.08);overflow:hidden"><div style="height:100%;width:${eff}%;background:${rc};border-radius:2px"></div></div>${v > 0 ? `<div style="margin-top:8px;font-size:10px;color:${rc}">⚠ ${v} vuln${v === 1 ? '' : 's'}</div>` : ''}${footer}</div>`;
                         }}
                         linkColor={(link) => link.value >= 3 ? 'rgba(0,255,255,0.45)' : 'rgba(0,255,255,0.14)'}
                         linkWidth={(link) => link.value >= 3 ? 2.5 : 1.2}
