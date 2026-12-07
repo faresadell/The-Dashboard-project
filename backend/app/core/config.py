@@ -77,6 +77,16 @@ class Settings(BaseSettings):
     NMAP_ENABLED: bool = True
     NUCLEI_ENABLED: bool = True
 
+    # ── Login brute-force protection (see app/core/rate_limit.py) ────────────
+    # Failed attempts allowed per (client IP, e-mail) inside the window.
+    # Set LOGIN_MAX_ATTEMPTS=0 to disable.
+    LOGIN_MAX_ATTEMPTS: int = 10
+    LOGIN_WINDOW_SECONDS: int = 900
+
+    # Password for the first-boot admin account (admin@local). The account is
+    # flagged force_password_change, so this is only ever a bootstrap value.
+    DEFAULT_ADMIN_PASSWORD: str = "Admin#159"
+
     # Version string exposed by GET /api/v1/config/public
     APP_VERSION: str = "0.2.0-hardening"
 

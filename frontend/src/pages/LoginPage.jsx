@@ -1,13 +1,22 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useAuth } from '../hooks/useAuth';
-import { Shield, Lock, User, Loader2, AlertTriangle, ArrowLeft } from 'lucide-react';
+import { Shield, Lock, User, Loader2, AlertTriangle, ArrowLeft, Eye, EyeOff, ArrowRight, Radar, Network, FileCheck2 } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
 import { stagger, staggerItem } from '../lib/motion';
+import AuroraBackground from '../components/ui/AuroraBackground';
+
+const HIGHLIGHTS = [
+    { icon: Radar,      title: '4-stage deterministic pipeline', text: 'Recon → Attack → Validation → Risk scoring.' },
+    { icon: Network,    title: 'Live attack-surface topology',   text: 'Every asset, every exposure, in real time.' },
+    { icon: FileCheck2, title: 'Signed, audit-ready reports',    text: 'Cryptographically signed PDF / JSON exports.' },
+];
 
 export default function LoginPage() {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
+    const [showPw, setShowPw]     = useState(false);
+    const [capsOn, setCapsOn]     = useState(false);
     const [error, setError]       = useState('');
     const [loading, setLoading]   = useState(false);
     const { login } = useAuth();
@@ -42,205 +51,204 @@ export default function LoginPage() {
     };
 
     return (
-        <div className="relative min-h-screen flex items-center justify-center overflow-hidden"
-             style={{ background: 'radial-gradient(ellipse at 60% 20%, #0d2e3a 0%, #10222b 45%, #0a1a22 100%)' }}>
+        <div className="relative min-h-screen overflow-hidden text-white" style={{ background: '#060d12' }}>
+            <AuroraBackground />
 
-            {/* Back-to-landing — small floating link in the top-left */}
             <Link
                 to="/"
-                className="absolute top-6 left-6 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-[0.18em] transition-colors"
-                style={{
-                    color: '#4dbdb1',
-                    background: 'rgba(77,189,177,0.06)',
-                    border: '1px solid rgba(77,189,177,0.22)',
-                    backdropFilter: 'blur(8px)',
-                }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(77,189,177,0.14)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(77,189,177,0.06)'; }}
+                className="absolute top-6 left-6 z-30 flex items-center gap-2 px-3.5 py-2 rounded-xl text-[11px] font-bold uppercase tracking-[0.18em] text-cyan-200/90 glass-pro hover:text-white hover:-translate-x-0.5 transition-all"
             >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Back to home
             </Link>
 
-            {/* Ambient glows */}
-            <div className="pointer-events-none absolute inset-0">
-                <div className="absolute top-[-15%] right-[-10%] w-[520px] h-[520px] rounded-full opacity-[0.07]"
-                     style={{ background: '#4dbdb1', filter: 'blur(120px)' }} />
-                <div className="absolute bottom-[-10%] left-[-8%] w-[400px] h-[400px] rounded-full opacity-[0.06]"
-                     style={{ background: '#1a4566', filter: 'blur(100px)' }} />
-            </div>
+            <div className="relative z-10 min-h-screen grid lg:grid-cols-2">
+                {/* ── Brand / pitch panel (desktop only) ───────────────────── */}
+                <motion.aside
+                    variants={stagger(0.1, 0.12)}
+                    initial="initial"
+                    animate="animate"
+                    className="hidden lg:flex flex-col justify-center px-16 xl:px-24"
+                >
+                    <motion.div variants={staggerItem} className="eyebrow mb-5">Orchestration Security Center</motion.div>
+                    <motion.h1
+                        variants={staggerItem}
+                        className="font-display font-extrabold leading-[1.05] tracking-tight"
+                        style={{ fontSize: 'clamp(40px, 4.4vw, 64px)' }}
+                    >
+                        Your SOC,<br /><span className="text-gradient">without the SOC.</span>
+                    </motion.h1>
+                    <motion.p variants={staggerItem} className="mt-6 text-lg text-white/65 max-w-md leading-relaxed">
+                        Sign in to see what your network is really exposing — prioritised, explained and ready to fix.
+                    </motion.p>
 
-            {/* Grid overlay */}
-            <div className="pointer-events-none absolute inset-0 opacity-[0.04]"
-                 style={{
-                     backgroundImage: 'linear-gradient(rgba(77,189,177,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(77,189,177,0.6) 1px, transparent 1px)',
-                     backgroundSize: '40px 40px'
-                 }} />
+                    <ul className="mt-12 space-y-5 max-w-md">
+                        {HIGHLIGHTS.map(({ icon: Icon, title, text }) => (
+                            <motion.li key={title} variants={staggerItem} className="flex items-start gap-4">
+                                <span className="grid place-items-center h-11 w-11 shrink-0 rounded-xl glass-pro">
+                                    <Icon className="h-5 w-5 text-cyber-accent" />
+                                </span>
+                                <span>
+                                    <span className="block font-semibold text-white">{title}</span>
+                                    <span className="block text-sm text-white/55">{text}</span>
+                                </span>
+                            </motion.li>
+                        ))}
+                    </ul>
+                </motion.aside>
 
-            {/* Card */}
-            <motion.div
-                variants={stagger(0.08, 0.1)}
-                initial="initial"
-                animate="animate"
-                className="relative z-10 w-full max-w-md mx-4"
-            >
-                {/* Header badge */}
-                <motion.div variants={staggerItem} className="flex flex-col items-center mb-8">
+                {/* ── Form panel ───────────────────────────────────────────── */}
+                <div className="flex items-center justify-center px-5 py-20">
                     <motion.div
-                        initial={{ scale: 0.6, rotate: -30, opacity: 0 }}
-                        animate={{ scale: 1, rotate: 0, opacity: 1 }}
-                        transition={{ type: 'spring', stiffness: 280, damping: 18, delay: 0.1 }}
-                        whileHover={{ rotate: 5, scale: 1.05 }}
-                        className="flex items-center justify-center w-16 h-16 rounded-2xl mb-4"
-                        style={{
-                             background: 'linear-gradient(135deg, rgba(77,189,177,0.15) 0%, rgba(26,69,102,0.2) 100%)',
-                             border: '1px solid rgba(77,189,177,0.3)',
-                             boxShadow: '0 0 32px rgba(77,189,177,0.12)',
-                         }}>
-                        <Shield className="w-8 h-8" style={{ color: '#4dbdb1' }} />
-                    </motion.div>
-                    <h1 className="text-2xl font-black uppercase tracking-[0.25em]"
-                        style={{ color: '#4dbdb1', textShadow: '0 0 24px rgba(77,189,177,0.4)' }}>
-                        OSC
-                    </h1>
-                    <p className="text-[10px] uppercase tracking-[0.3em] text-gray-500 mt-1 font-bold">
-                        Orchestration Security Center
-                    </p>
-                </motion.div>
-
-                {/* Glass card */}
-                <motion.div
-                    variants={staggerItem}
-                    {...(error ? { animate: { x: [0, -8, 8, -6, 6, 0], opacity: 1, y: 0 }, transition: { duration: 0.45 } } : {})}
-                    className="rounded-2xl p-8"
-                     style={{
-                         background: 'linear-gradient(135deg, rgba(77,189,177,0.06) 0%, rgba(16,34,43,0.7) 40%, rgba(10,26,34,0.8) 100%)',
-                         border: '1px solid rgba(77,189,177,0.18)',
-                         boxShadow: '0 8px 48px rgba(0,0,0,0.4), inset 0 1px 0 rgba(77,189,177,0.08)',
-                         backdropFilter: 'blur(24px)',
-                     }}>
-
-                    <h2 className="text-[11px] uppercase tracking-[0.3em] font-black text-gray-400 mb-6 text-center">
-                        Secure Authentication
-                    </h2>
-
-                    <AnimatePresence>
-                    {error && (
+                        variants={stagger(0.08, 0.1)}
+                        initial="initial"
+                        animate="animate"
+                        className="relative w-full max-w-md"
+                    >
                         <motion.div
-                            initial={{ opacity: 0, y: -6, height: 0 }}
-                            animate={{ opacity: 1, y: 0, height: 'auto' }}
-                            exit={{ opacity: 0, y: -6, height: 0 }}
-                            transition={{ duration: 0.25 }}
-                            className="flex items-center gap-2 rounded-lg px-4 py-3 mb-5 text-xs font-mono overflow-hidden"
-                            style={{
-                                 background: 'rgba(255,60,60,0.08)',
-                                 border: '1px solid rgba(255,60,60,0.25)',
-                                 color: '#ff6b6b',
-                             }}>
-                            <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                            {error}
-                        </motion.div>
-                    )}
-                    </AnimatePresence>
-
-                    <form onSubmit={handleSubmit} className="space-y-5">
-                        {/* Username */}
-                        <div>
-                            <label className="block text-[9px] uppercase tracking-[0.25em] font-black text-gray-500 mb-2">
-                                Username / Email
-                            </label>
-                            <div className="relative">
-                                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-600" />
-                                <input
-                                    type="text"
-                                    value={username}
-                                    onChange={e => setUsername(e.target.value)}
-                                    required
-                                    autoComplete="username"
-                                    placeholder="Enter username or email"
-                                    className="w-full pl-9 pr-4 py-3 rounded-lg text-sm font-mono text-white placeholder-gray-700 outline-none transition-all"
-                                    style={{
-                                        background: 'rgba(0,0,0,0.35)',
-                                        border: '1px solid rgba(77,189,177,0.15)',
-                                    }}
-                                    onFocus={e => e.target.style.borderColor = 'rgba(77,189,177,0.5)'}
-                                    onBlur={e => e.target.style.borderColor = 'rgba(77,189,177,0.15)'}
-                                />
-                            </div>
-                        </div>
-
-                        {/* Password */}
-                        <div>
-                            <label className="block text-[9px] uppercase tracking-[0.25em] font-black text-gray-500 mb-2">
-                                Password
-                            </label>
-                            <div className="relative">
-                                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-600" />
-                                <input
-                                    type="password"
-                                    value={password}
-                                    onChange={e => setPassword(e.target.value)}
-                                    required
-                                    autoComplete="current-password"
-                                    placeholder="••••••••••••"
-                                    className="w-full pl-9 pr-4 py-3 rounded-lg text-sm font-mono text-white placeholder-gray-700 outline-none transition-all"
-                                    style={{
-                                        background: 'rgba(0,0,0,0.35)',
-                                        border: '1px solid rgba(77,189,177,0.15)',
-                                    }}
-                                    onFocus={e => e.target.style.borderColor = 'rgba(77,189,177,0.5)'}
-                                    onBlur={e => e.target.style.borderColor = 'rgba(77,189,177,0.15)'}
-                                />
-                            </div>
-                        </div>
-
-                        {/* Submit */}
-                        <motion.button
-                            type="submit"
-                            disabled={loading}
-                            whileHover={!loading ? { y: -1, scale: 1.01 } : undefined}
-                            whileTap={!loading ? { scale: 0.97 } : undefined}
-                            transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-                            className="w-full flex items-center justify-center gap-2 py-3 rounded-lg text-xs font-black uppercase tracking-[0.2em] transition-colors mt-2"
-                            style={{
-                                background: loading
-                                    ? 'rgba(77,189,177,0.08)'
-                                    : 'linear-gradient(135deg, rgba(77,189,177,0.18) 0%, rgba(26,69,102,0.25) 100%)',
-                                border: '1px solid rgba(77,189,177,0.4)',
-                                color: '#4dbdb1',
-                                boxShadow: loading ? 'none' : '0 0 20px rgba(77,189,177,0.1)',
-                            }}
-                            onMouseEnter={e => { if (!loading) e.currentTarget.style.background = 'linear-gradient(135deg, rgba(77,189,177,0.28) 0%, rgba(26,69,102,0.35) 100%)'; }}
-                            onMouseLeave={e => { if (!loading) e.currentTarget.style.background = 'linear-gradient(135deg, rgba(77,189,177,0.18) 0%, rgba(26,69,102,0.25) 100%)'; }}
+                            variants={staggerItem}
+                            {...(error ? { animate: { x: [0, -9, 9, -6, 6, 0], opacity: 1, y: 0, scale: 1 }, transition: { duration: 0.45 } } : {})}
+                            className="glass-pro border-spin p-8 sm:p-10"
+                            style={{ boxShadow: '0 40px 100px -30px rgba(0,0,0,0.8), 0 0 80px -30px rgba(0,240,255,0.35)' }}
                         >
-                            <AnimatePresence mode="wait">
-                                {loading
-                                    ? <motion.span key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex items-center gap-2"><Loader2 className="w-3.5 h-3.5 animate-spin" /> Authenticating…</motion.span>
-                                    : <motion.span key="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>Access System</motion.span>}
+                            <div className="flex flex-col items-center mb-8">
+                                <motion.div
+                                    initial={{ scale: 0.5, rotate: -40, opacity: 0 }}
+                                    animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                                    transition={{ type: 'spring', stiffness: 260, damping: 16, delay: 0.15 }}
+                                    whileHover={{ rotate: 8, scale: 1.08 }}
+                                    className="grid place-items-center w-16 h-16 rounded-2xl mb-5"
+                                    style={{
+                                        background: 'linear-gradient(135deg, rgba(0,240,255,0.25), rgba(77,189,177,0.08))',
+                                        border: '1px solid rgba(0,240,255,0.4)',
+                                        boxShadow: '0 0 40px rgba(0,240,255,0.35), inset 0 1px 0 rgba(255,255,255,0.15)',
+                                    }}
+                                >
+                                    <Shield className="w-8 h-8 text-cyber-accent" />
+                                </motion.div>
+                                <h2 className="font-display text-3xl font-extrabold tracking-tight">Welcome back</h2>
+                                <p className="mt-1.5 text-sm text-white/55">Sign in to the control center</p>
+                            </div>
+
+                            <AnimatePresence>
+                                {error && (
+                                    <motion.div
+                                        role="alert"
+                                        initial={{ opacity: 0, y: -6, height: 0 }}
+                                        animate={{ opacity: 1, y: 0, height: 'auto' }}
+                                        exit={{ opacity: 0, y: -6, height: 0 }}
+                                        transition={{ duration: 0.25 }}
+                                        className="flex items-center gap-2.5 rounded-xl px-4 py-3 mb-5 text-sm overflow-hidden"
+                                        style={{ background: 'rgba(255,45,111,0.1)', border: '1px solid rgba(255,45,111,0.35)', color: '#ff8fb0' }}
+                                    >
+                                        <AlertTriangle className="w-4 h-4 shrink-0" />
+                                        {error}
+                                    </motion.div>
+                                )}
                             </AnimatePresence>
-                        </motion.button>
-                    </form>
 
-                    <div className="mt-6 pt-5 border-t border-white/[0.05] text-center">
-                        <p className="text-[10px] text-gray-500">
-                            Need an account?{' '}
-                            <Link to="/signup" className="font-bold hover:underline" style={{ color: '#4dbdb1' }}>
-                                Create one
-                            </Link>
-                        </p>
-                    </div>
-                </motion.div>
+                            <form onSubmit={handleSubmit} className="space-y-5" noValidate={false}>
+                                <div>
+                                    <label htmlFor="login-user" className="block text-xs font-semibold text-white/70 mb-2">
+                                        Username or email
+                                    </label>
+                                    <div className="relative">
+                                        <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/35 pointer-events-none" />
+                                        <input
+                                            id="login-user"
+                                            type="text"
+                                            value={username}
+                                            onChange={e => setUsername(e.target.value)}
+                                            required
+                                            autoComplete="username"
+                                            autoFocus
+                                            placeholder="you@company.com"
+                                            className="field"
+                                        />
+                                    </div>
+                                </div>
 
-                {/* Footer */}
-                <motion.div variants={staggerItem} className="mt-5 text-center space-y-1">
-                    <p className="text-[9px] uppercase tracking-[0.25em] text-gray-600 font-bold">
-                        Authorized Personnel Only
-                    </p>
-                    <p className="text-[9px] text-gray-700 font-mono">
-                        All actions are logged and monitored
-                    </p>
-                </motion.div>
-            </motion.div>
+                                <div>
+                                    <label htmlFor="login-pass" className="block text-xs font-semibold text-white/70 mb-2">
+                                        Password
+                                    </label>
+                                    <div className="relative">
+                                        <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/35 pointer-events-none" />
+                                        <input
+                                            id="login-pass"
+                                            type={showPw ? 'text' : 'password'}
+                                            value={password}
+                                            onChange={e => setPassword(e.target.value)}
+                                            onKeyUp={e => setCapsOn(e.getModifierState?.('CapsLock') ?? false)}
+                                            required
+                                            autoComplete="current-password"
+                                            placeholder="••••••••••••"
+                                            className="field pr-12"
+                                        />
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowPw(v => !v)}
+                                            aria-label={showPw ? 'Hide password' : 'Show password'}
+                                            className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-white/40 hover:text-cyan-300 hover:bg-white/5 transition-colors"
+                                        >
+                                            {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                                        </button>
+                                    </div>
+                                    <AnimatePresence>
+                                        {capsOn && (
+                                            <motion.p
+                                                initial={{ opacity: 0, height: 0 }}
+                                                animate={{ opacity: 1, height: 'auto' }}
+                                                exit={{ opacity: 0, height: 0 }}
+                                                className="mt-2 text-xs text-amber-300/90 flex items-center gap-1.5 overflow-hidden"
+                                            >
+                                                <AlertTriangle className="w-3 h-3" /> Caps Lock is on
+                                            </motion.p>
+                                        )}
+                                    </AnimatePresence>
+                                </div>
+
+                                <motion.button
+                                    type="submit"
+                                    disabled={loading}
+                                    whileTap={!loading ? { scale: 0.97 } : undefined}
+                                    className="btn-primary w-full mt-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                                >
+                                    <AnimatePresence mode="wait" initial={false}>
+                                        {loading ? (
+                                            <motion.span key="loading" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="flex items-center gap-2">
+                                                <Loader2 className="w-4 h-4 animate-spin" /> Authenticating…
+                                            </motion.span>
+                                        ) : (
+                                            <motion.span key="idle" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="flex items-center gap-2">
+                                                Access system <ArrowRight className="w-4 h-4" />
+                                            </motion.span>
+                                        )}
+                                    </AnimatePresence>
+                                </motion.button>
+                            </form>
+
+                            <div className="mt-7 pt-6 border-t border-white/[0.07] text-center">
+                                <p className="text-sm text-white/55">
+                                    Need an account?{' '}
+                                    <Link to="/signup" className="font-semibold text-cyber-accent hover:text-white transition-colors">
+                                        Create one
+                                    </Link>
+                                </p>
+                            </div>
+                        </motion.div>
+
+                        <motion.div variants={staggerItem} className="mt-6 text-center space-y-1">
+                            <p className="text-[11px] uppercase tracking-[0.25em] text-white/40 font-semibold">
+                                Authorized personnel only
+                            </p>
+                            <p className="text-[11px] text-white/30 font-mono">
+                                All actions are logged and monitored
+                            </p>
+                        </motion.div>
+                    </motion.div>
+                </div>
+            </div>
         </div>
     );
 }

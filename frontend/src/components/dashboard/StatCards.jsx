@@ -3,7 +3,8 @@ import { motion } from 'framer-motion';
 import { ShieldCheck, Bug, Monitor, Zap, AlertTriangle, Wrench } from 'lucide-react';
 import { useRealTime } from '../../context/RealTimeContext';
 import useCountUp from '../../hooks/useCountUp';
-import { stagger, staggerItem } from '../../lib/motion';
+import { stagger } from '../../lib/motion';
+import SpotlightCard from '../ui/SpotlightCard';
 
 const SEV_COLORS = {
     CRITICAL: '#ff0055',
@@ -23,60 +24,74 @@ const SLA_WINDOWS_HOURS = {
     LOW:      336,
 };
 
+// "#rrggbb" -> "r,g,b" so the spotlight can tint itself per-card
+const hexToRgb = (hex = '#00f0ff') => {
+    const h = hex.replace('#', '');
+    const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16);
+    return Number.isNaN(n) ? '0,240,255' : `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
+};
+
 const KPICard = ({ title, value, sub, icon, color, bar, barSegments, pulse, badge, footer, tooltip }) => {
-    const animValue = useCountUp(typeof value === 'number' ? value : 0, { duration: 900 });
+    const animValue = useCountUp(typeof value === 'number' ? value : 0, { duration: 1100 });
+    const rgb = hexToRgb(color);
 
     return (
-        <motion.div
-            variants={staggerItem}
-            whileHover={{ y: -3, scale: 1.02, boxShadow: `0 8px 32px ${color}18, 0 0 24px ${color}14, inset 0 1px 0 rgba(255,255,255,0.04)` }}
-            transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-            className="relative overflow-hidden rounded-lg p-4 flex flex-col gap-2 group cursor-default"
+        <SpotlightCard
+            accent={rgb}
             title={tooltip}
-            style={{
-                background: 'linear-gradient(135deg, rgba(15,25,34,0.7), rgba(10,17,24,0.85))',
-                border:     `1px solid ${color}20`,
-                boxShadow:  `0 0 16px ${color}08, inset 0 1px 0 rgba(255,255,255,0.02)`,
-            }}
+            className="overflow-hidden p-4 flex flex-col gap-3 cursor-default"
+            style={{ boxShadow: `0 1px 0 rgba(255,255,255,0.05) inset, 0 18px 40px -22px rgba(${rgb},0.45)` }}
         >
-            <div className="relative z-10 flex items-center justify-between">
-                <div className="flex items-center gap-1.5">
-                    <span className="text-[8px] font-black uppercase tracking-[0.2em] text-gray-600">{title}</span>
+            {/* soft corner glow in the card's own colour */}
+            <div
+                className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full"
+                style={{ background: `radial-gradient(circle, rgba(${rgb},0.28), transparent 70%)`, filter: 'blur(8px)' }}
+            />
+
+            <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-gray-400 truncate">{title}</span>
                     {badge}
                 </div>
-                <span style={{ color, opacity: 0.4 }}>
-                    {React.cloneElement(icon, { className: 'h-3 w-3' })}
+                <span
+                    className="grid place-items-center h-7 w-7 rounded-lg shrink-0"
+                    style={{ color, background: `rgba(${rgb},0.12)`, border: `1px solid rgba(${rgb},0.28)` }}
+                >
+                    {React.cloneElement(icon, { className: 'h-3.5 w-3.5' })}
                 </span>
             </div>
 
-            <div className="relative z-10 flex items-end gap-1.5">
+            <div className="flex items-baseline gap-2">
                 <span
-                    className={`text-2xl font-black leading-none ${pulse ? 'animate-pulse' : ''}`}
-                    style={{ color: typeof value === 'string' ? color : 'white' }}
+                    className={`font-display text-[28px] font-extrabold leading-none tabular-nums ${pulse ? 'animate-pulse' : ''}`}
+                    style={{
+                        color: typeof value === 'string' ? color : '#fff',
+                        textShadow: `0 0 28px rgba(${rgb},0.45)`,
+                    }}
                 >
                     {typeof value === 'string' ? value : animValue}
                 </span>
                 {sub && (
-                    <span className="text-[8px] text-gray-700 font-mono uppercase mb-0.5">{sub}</span>
+                    <span className="text-[10px] text-gray-500 font-mono uppercase tracking-wider">{sub}</span>
                 )}
             </div>
 
             {bar !== undefined && (
                 <div
-                    className="relative z-10 h-0.5 w-full rounded-full overflow-hidden"
-                    style={{ background: 'rgba(255,255,255,0.04)' }}
+                    className="h-1.5 w-full rounded-full overflow-hidden"
+                    style={{ background: 'rgba(255,255,255,0.06)' }}
                 >
                     {barSegments ? (
-                        <div className="flex h-full">
+                        <div className="flex h-full gap-px">
                             {barSegments.map(({ pct, c }, i) =>
                                 pct > 0 ? (
                                     <motion.div
                                         key={i}
                                         initial={{ width: 0 }}
                                         animate={{ width: `${pct}%` }}
-                                        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: i * 0.05 }}
-                                        className="h-full"
-                                        style={{ background: c }}
+                                        transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.15 + i * 0.07 }}
+                                        className="h-full first:rounded-l-full last:rounded-r-full"
+                                        style={{ background: c, boxShadow: `0 0 10px ${c}80` }}
                                     />
                                 ) : null
                             )}
@@ -85,20 +100,16 @@ const KPICard = ({ title, value, sub, icon, color, bar, barSegments, pulse, badg
                         <motion.div
                             initial={{ width: 0 }}
                             animate={{ width: `${bar}%` }}
-                            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+                            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
                             className="h-full rounded-full"
-                            style={{ background: `linear-gradient(90deg, ${color}40, ${color})` }}
+                            style={{ background: `linear-gradient(90deg, rgba(${rgb},0.35), ${color})`, boxShadow: `0 0 12px rgba(${rgb},0.6)` }}
                         />
                     )}
                 </div>
             )}
 
-            {footer && (
-                <div className="relative z-10 mt-1">
-                    {footer}
-                </div>
-            )}
-        </motion.div>
+            {footer && <div className="mt-1">{footer}</div>}
+        </SpotlightCard>
     );
 };
 
@@ -141,7 +152,7 @@ const StatCards = ({ latestScan, isScanning }) => {
         : undefined;
 
     // Engine status
-    let engineStatus = 'IDLE', engineColor = '#1a2332';
+    let engineStatus = 'IDLE', engineColor = '#64748b';
     if (isScanning)                                { engineStatus = 'RUN';  engineColor = '#00ffff'; }
     else if (latestScan?.status === 'completed')   { engineStatus = 'OK';   engineColor = '#00ff88'; }
     else if (latestScan?.status === 'failed')      { engineStatus = 'FAIL'; engineColor = '#ff0055'; }
@@ -153,7 +164,7 @@ const StatCards = ({ latestScan, isScanning }) => {
             variants={stagger(0.05, 0.06)}
             initial="initial"
             animate="animate"
-            className="grid grid-cols-2 lg:grid-cols-6 gap-3 mb-4"
+            className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 mb-5"
         >
             <KPICard
                 title="Security Health"

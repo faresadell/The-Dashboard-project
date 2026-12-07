@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import AuroraBackground from '../components/ui/AuroraBackground';
 import LandingNavbar from '../components/landing/LandingNavbar';
 import Hero from '../components/landing/Hero';
 import TrustStrip from '../components/landing/TrustStrip';
@@ -20,10 +21,11 @@ export default function LandingPage() {
     }, []);
 
     return (
-        <div className="min-h-screen bg-cyber-bg text-white overflow-x-hidden">
+        <div className="relative min-h-screen bg-cyber-bg text-white overflow-x-hidden">
+            <AuroraBackground />
             <a href="#main" className="skip-link">Skip to content</a>
             <LandingNavbar />
-            <main id="main">
+            <main id="main" className="relative z-10">
                 <Hero />
                 <TrustStrip />
                 <ProblemSection />
@@ -35,7 +37,7 @@ export default function LandingPage() {
                 <FAQAccordion />
                 <FinalCTA />
             </main>
-            <LandingFooter />
+            <div className="relative z-10"><LandingFooter /></div>
         </div>
     );
 }

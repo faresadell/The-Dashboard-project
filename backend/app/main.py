@@ -2,12 +2,15 @@ import asyncio
 import json
 import logging
 import os
+import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 import aioredis
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -16,7 +19,8 @@ from app.api.api import api_router
 from app.api.v1.endpoints import lab as lab_endpoints
 
 from app.services.ws_manager import manager
-from app.core.request_id import RequestIdMiddleware, install_request_id_logging
+from app.core.request_id import RequestIdMiddleware, current_request_id, install_request_id_logging
+from app.core.middleware import ProcessTimeMiddleware, SecurityHeadersMiddleware
 
 # ── Structured logging ──────────────────────────────────────────────────────
 logging.basicConfig(
@@ -26,6 +30,7 @@ logging.basicConfig(
 )
 install_request_id_logging(logging.getLogger())
 logger = logging.getLogger(__name__)
+_STARTED_AT = time.monotonic()
 
 # ── Redis event listener with exponential backoff ───────────────────────────
 _redis_listener_task: asyncio.Task | None = None
@@ -303,13 +308,15 @@ async def lifespan(app: FastAPI):
                 admin = User(
                     id=str(_uuid.uuid4()),
                     email="admin@local",
-                    password_hash=hash_password("Admin#159"),
+                    password_hash=hash_password(settings.DEFAULT_ADMIN_PASSWORD),
                     role=UserRole.ADMIN,
                     force_password_change=True,
                 )
                 seed_db.add(admin)
                 await seed_db.commit()
-                logger.info("Seeded default admin: admin@local / Admin#159")
+                # Never write the password to the logs — it is DEFAULT_ADMIN_PASSWORD
+                # (see .env.example) and the account is forced to change it on first login.
+                logger.info("Seeded default admin account: admin@local (password change required on first login).")
     except Exception as exc:
         logger.warning("Admin seed skipped (non-fatal): %s", exc)
 
@@ -338,7 +345,13 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# ── Request-ID middleware (must wrap before CORS so the header is set) ──────
+# ── Middleware stack ─────────────────────────────────────────────────────────
+# Starlette runs the LAST one added first, so reading bottom-up this is:
+#   CORS → Request-ID → security headers → timing → gzip → app
+app.add_middleware(GZipMiddleware, minimum_size=1024)
+app.add_middleware(ProcessTimeMiddleware)
+app.add_middleware(SecurityHeadersMiddleware)
+# Request-ID must wrap before CORS so the header is set on every response
 app.add_middleware(RequestIdMiddleware)
 
 # ── CORS ─────────────────────────────────────────────────────────────────────
@@ -350,6 +363,18 @@ if settings.BACKEND_CORS_ORIGINS:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+# ── Last-resort error handler: JSON body + correlation id, no stack traces ───
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
+    rid = request.headers.get("x-request-id") or current_request_id()
+    logger.exception("Unhandled error on %s %s", request.method, request.url.path)
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "Internal server error", "request_id": rid},
+        headers={"X-Request-ID": rid},
+    )
+
 
 # ── Static mount for user avatars (uploaded via POST /auth/me/avatar) ────────
 # Mounted under /api/v1 so the same reverse-proxy rule that routes the API
@@ -426,6 +451,9 @@ async def health_check():
 
     return JSONResponse({
         "status": "ok" if redis_ok else "degraded",
+        "version": settings.APP_VERSION,
+        "uptime_seconds": int(_time.monotonic() - _STARTED_AT),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
         "api": True,
         "redis": redis_ok,
         "workers": workers_ok,

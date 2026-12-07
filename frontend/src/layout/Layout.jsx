@@ -8,6 +8,7 @@ import CommandPalette from '../components/CommandPalette';
 import NotificationsBell from '../components/NotificationsBell';
 import { useEnvStore } from '../stores/envStore';
 import { Search } from 'lucide-react';
+import AuroraBackground from '../components/ui/AuroraBackground';
 import api from '../services/api';
 import useGlobalShortcuts from '../hooks/useGlobalShortcuts';
 
@@ -22,8 +23,8 @@ const EnvSwitcher = () => {
     const { activeEnv, setActiveEnv } = useEnvStore();
     return (
         <div
-            className="flex items-center gap-0.5 rounded-lg p-0.5 relative"
-            style={{ background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.08)' }}
+            className="flex items-center gap-0.5 rounded-xl p-0.5 relative"
+            style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(255,255,255,0.08)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.04)' }}
             title="Scope filter — restricts Targets view by environment"
         >
             {ENVS.map(e => {
@@ -34,16 +35,16 @@ const EnvSwitcher = () => {
                         onClick={() => setActiveEnv(e.id)}
                         whileHover={{ y: -1 }}
                         whileTap={{ scale: 0.95 }}
-                        className={`relative px-2.5 py-1 rounded-md text-[9px] font-black uppercase tracking-wider transition-colors ${
-                            isActive ? 'text-cyan-300' : 'text-gray-600 hover:text-gray-300'
+                        className={`relative px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider transition-colors ${
+                            isActive ? 'text-cyan-200' : 'text-gray-500 hover:text-gray-200'
                         }`}
                     >
                         {isActive && (
                             <motion.span
                                 layoutId="env-switcher-active"
                                 transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                                className="absolute inset-0 rounded-md"
-                                style={{ background: 'rgba(0,255,255,0.1)', border: '1px solid rgba(0,255,255,0.2)' }}
+                                className="absolute inset-0 rounded-lg"
+                                style={{ background: 'linear-gradient(135deg, rgba(0,240,255,0.18), rgba(77,189,177,0.10))', border: '1px solid rgba(0,240,255,0.35)', boxShadow: '0 0 16px rgba(0,240,255,0.18)' }}
                             />
                         )}
                         <span className="relative z-10">{e.label}</span>
@@ -59,18 +60,16 @@ const HealthPill = ({ label, healthy }) => (
     <motion.div
         layout
         animate={{
-            backgroundColor: healthy ? 'rgba(34,197,94,0.1)'  : 'rgba(239,68,68,0.1)',
-            borderColor:     healthy ? 'rgba(34,197,94,0.25)' : 'rgba(239,68,68,0.25)',
-            color:           healthy ? '#4ade80' : '#f87171',
+            backgroundColor: healthy ? 'rgba(0,255,157,0.07)' : 'rgba(255,45,111,0.09)',
+            borderColor:     healthy ? 'rgba(0,255,157,0.25)' : 'rgba(255,45,111,0.35)',
+            color:           healthy ? '#5dffb8' : '#ff6f9c',
         }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-        className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[9px] font-black uppercase tracking-wider"
+        className="flex items-center gap-2 pl-2.5 pr-3 py-1.5 rounded-full border text-[10px] font-bold uppercase tracking-wider"
+        role="status"
+        aria-label={`${label} ${healthy ? 'healthy' : 'down'}`}
     >
-        <motion.span
-            animate={{ backgroundColor: healthy ? '#4ade80' : '#f87171' }}
-            transition={{ duration: 0.4 }}
-            className={`h-1.5 w-1.5 rounded-full ${healthy ? 'animate-pulse' : ''}`}
-        />
+        <span className={`live-dot ${healthy ? '' : 'live-dot--off'}`} />
         {label}
     </motion.div>
 );
@@ -103,19 +102,29 @@ const TopBar = ({ onQuickScan, isScanning }) => {
     const openPalette = () => window.dispatchEvent(new CustomEvent('dashboard:open-palette'));
 
     return (
-        <div className="h-12 border-b border-white/5 px-5 flex items-center gap-4 shrink-0 relative z-10" style={{ background: 'rgb(8, 16, 24)' }}>
+        <div
+            className="h-14 px-6 flex items-center gap-4 shrink-0 relative z-10"
+            style={{
+                background: 'linear-gradient(180deg, rgba(8,18,26,0.82), rgba(8,18,26,0.6))',
+                backdropFilter: 'blur(18px) saturate(1.4)',
+                WebkitBackdropFilter: 'blur(18px) saturate(1.4)',
+                borderBottom: '1px solid rgba(255,255,255,0.06)',
+                boxShadow: '0 10px 30px -20px rgba(0,0,0,0.8)',
+            }}
+        >
+            <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-px" style={{ background: 'linear-gradient(90deg, transparent, rgba(0,240,255,0.35), transparent)' }} />
             {/* Command palette trigger — opens the real ⌘K palette */}
             <button
                 type="button"
                 onClick={openPalette}
-                className="flex items-center gap-2 flex-1 max-w-sm bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 hover:border-cyan-400/40 transition-all text-left"
+                className="group flex items-center gap-2.5 flex-1 max-w-md bg-white/[0.04] border border-white/10 rounded-xl px-3.5 py-2 hover:border-cyan-400/50 hover:bg-white/[0.07] hover:shadow-[0_0_24px_-6px_rgba(0,240,255,0.35)] transition-all duration-300 text-left"
                 title="Open command palette"
             >
-                <Search className="h-3.5 w-3.5 text-gray-500 shrink-0" />
+                <Search className="h-4 w-4 text-gray-500 group-hover:text-cyan-300 transition-colors shrink-0" />
                 <span className="text-xs text-gray-500 font-mono flex-1 truncate">
                     Search or jump to…
                 </span>
-                <span className="text-[9px] text-gray-500 font-mono border border-white/10 rounded px-1 shrink-0">
+                <span className="text-[10px] text-gray-400 font-mono border border-white/15 bg-black/20 rounded-md px-1.5 py-0.5 shrink-0">
                     {isMac ? '⌘' : 'Ctrl'} K
                 </span>
             </button>
@@ -147,21 +156,16 @@ const TopBar = ({ onQuickScan, isScanning }) => {
 const Layout = ({ children, activeTab, onTabChange, onQuickScan, isScanning }) => {
     useGlobalShortcuts();
     return (
-    <div className="min-h-screen bg-cyber-dark text-gray-100 font-sans selection:bg-cyan-400 selection:text-gray-900 flex flex-row overflow-hidden">
+    <div className="min-h-screen text-gray-100 font-sans flex flex-row overflow-hidden">
         <a href="#main-content" className="skip-link">Skip to main content</a>
-        {/* Ambient background glows — BlurAdmin teal/turquoise palette */}
-        <div className="fixed top-0 left-0 w-full h-full pointer-events-none z-0">
-            <div className="absolute top-[-15%] right-[-10%] w-[55%] h-[55%] bg-[#4dbdb1]/15 blur-[140px] rounded-full" />
-            <div className="absolute bottom-[-15%] left-[-10%] w-[50%] h-[50%] bg-[#1a4566]/30 blur-[140px] rounded-full" />
-            <div className="absolute top-[35%] left-[40%] w-[35%] h-[35%] bg-[#3a7a8c]/8 blur-[120px] rounded-full" />
-            <div className="absolute inset-0 grid-bg opacity-25" />
-        </div>
+        {/* Living ambient background: aurora blobs + constellation canvas */}
+        <AuroraBackground />
 
         <Sidebar activeTab={activeTab} onTabChange={onTabChange} />
 
         <div className="flex-1 flex flex-col h-screen relative z-10 w-full min-w-0">
             <TopBar onQuickScan={onQuickScan} isScanning={isScanning} />
-            <main id="main-content" className="flex-1 px-8 py-6 pb-20 overflow-y-auto custom-scrollbar w-full">
+            <main id="main-content" className="flex-1 px-4 sm:px-6 lg:px-8 py-6 pb-20 overflow-y-auto custom-scrollbar w-full">
                 {children}
             </main>
         </div>

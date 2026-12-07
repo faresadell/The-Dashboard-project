@@ -12,6 +12,8 @@ export default {
                 ui:      ['Outfit', 'sans-serif'],
             },
             colors: {
+                // WCAG-AA contrast floors on the dark UI (replaces the old !important CSS hack)
+                gray: { 500: '#8b9bb2', 600: '#7586a0', 700: '#6a7b94' },
                 cyber: {
                     // Legacy aliases (backward compat)
                     dark:     "#10222b",
@@ -71,6 +73,11 @@ export default {
                 'float':          'float 4s ease-in-out infinite',
                 'sweep':          'sweep 1.4s cubic-bezier(0.16,1,0.3,1)',
                 'pop-in':         'popIn 0.35s cubic-bezier(0.34,1.56,0.64,1)',
+                // v2 premium layer
+                'gradient-x':     'gradientShift 7s linear infinite',
+                'reveal-up':      'revealUp 0.7s cubic-bezier(0.16,1,0.3,1) both',
+                'spin-slow':      'spin 18s linear infinite',
+                'ping-slow':      'livePing 2.4s cubic-bezier(0,0,.2,1) infinite',
             },
             keyframes: {
                 fadeIn:      { '0%': { opacity:'0', transform:'translateY(6px)' }, '100%': { opacity:'1', transform:'translateY(0)' } },

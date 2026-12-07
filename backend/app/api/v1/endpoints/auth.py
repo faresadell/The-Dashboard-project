@@ -19,13 +19,14 @@ import uuid
 from datetime import datetime
 from pathlib import Path
 
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile, status
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.audit import log_action
 from app.core.database import get_db
+from app.core.rate_limit import login_limiter
 from app.core.security import create_access_token, hash_password, verify_password
 from app.api.deps import get_current_user
 from app.models.user import User, UserRole
@@ -177,13 +178,17 @@ def _ensure_seed_admin(db: Session) -> None:
 # ── Endpoints ─────────────────────────────────────────────────────────────────
 
 @router.post("/login", response_model=TokenResponse)
-def login(body: LoginRequest, db: Session = Depends(get_db)):
+def login(body: LoginRequest, request: Request, db: Session = Depends(get_db)):
     """Issue a JWT on successful credential verification."""
+    # Brute-force guard: 429 once too many failures were recorded for this ip+email
+    login_limiter.check(request, body.email)
+
     # Seed admin on first call if DB is empty
     _ensure_seed_admin(db)
 
     user = db.query(User).filter(User.email == body.email).first()
     if not user or not verify_password(body.password, user.password_hash):
+        login_limiter.record_failure(request, body.email)
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Incorrect email or password",
@@ -191,6 +196,7 @@ def login(body: LoginRequest, db: Session = Depends(get_db)):
     if user.disabled:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Account disabled")
 
+    login_limiter.reset(request, body.email)
     user.last_login_at = datetime.utcnow()
     db.commit()
 

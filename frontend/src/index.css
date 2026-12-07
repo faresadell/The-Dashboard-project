@@ -83,8 +83,8 @@ button:focus-visible, a:focus-visible {
 /* 3. Gray contrast floor — raise text-gray-600/700 so they pass WCAG AA 4.5:1
    on the app's #10222b dark background (#6B7280 ≈ 5.3:1 contrast ratio) */
 @layer utilities {
-  .text-gray-600 { color: rgb(100 116 139) !important; }  /* → slate-500: #64748B, ~5.9:1 */
-  .text-gray-700 { color: rgb(100 116 139) !important; }  /* same floor  */
+  /* gray-500/600/700 contrast floors now live in tailwind.config.js (theme.extend.colors.gray)
+     so hover:text-* variants keep working — the old !important override silently broke them. */
 
   /* GPU-accelerated hint — apply during active animation only. */
   .will-animate { will-change: transform, opacity; }
@@ -327,3 +327,189 @@ button:focus-visible, a:focus-visible {
 @keyframes pulseRed     { 0%,100% { box-shadow:0 0 18px rgba(255,0,85,.5); } 50% { box-shadow:0 0 36px rgba(255,0,85,.8); } }
 @keyframes pulseAmber   { 0%,100% { box-shadow:0 0 18px rgba(255,170,0,.4); } 50% { box-shadow:0 0 28px rgba(255,170,0,.6); } }
 @keyframes pulseGreen   { 0%,100% { box-shadow:0 0 18px rgba(0,255,136,.35); } 50% { box-shadow:0 0 28px rgba(0,255,136,.55); } }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   OSC DESIGN SYSTEM v2 — premium layer
+   Aurora backgrounds · spotlight glass · gradient borders · readable type
+   Everything below is additive: existing classes keep working.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --osc-bg-0:      #060d12;
+  --osc-bg-1:      #0a1820;
+  --osc-bg-2:      #0f2530;
+  --osc-line:      rgba(255, 255, 255, 0.07);
+  --osc-line-hot:  rgba(0, 255, 255, 0.35);
+  --osc-cyan:      #00f0ff;
+  --osc-teal:      #4dbdb1;
+  --osc-mint:      #00ff9d;
+  --osc-violet:    #8b7bff;
+  --osc-ease:      cubic-bezier(0.16, 1, 0.3, 1);
+  --sidebar-width: 256px;
+}
+
+::selection { background: rgba(0, 240, 255, 0.28); color: #fff; }
+html { scroll-behavior: smooth; color-scheme: dark; }
+body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+
+/* ── Readability floor ───────────────────────────────────────────────────────
+   The UI uses arbitrary 8/9/10px sizes in ~200 places. Those are unreadable on
+   most screens, so lift them globally instead of editing every component.   */
+@layer utilities {
+  .text-\[7px\]  { font-size: 9.5px  !important; line-height: 1.35 !important; }
+  .text-\[8px\]  { font-size: 10px   !important; line-height: 1.4  !important; }
+  .text-\[9px\]  { font-size: 10.5px !important; line-height: 1.4  !important; }
+  .text-\[10px\] { font-size: 11.5px !important; line-height: 1.45 !important; }
+  .text-\[11px\] { font-size: 12px   !important; }
+}
+
+/* ── Aurora ambient background ───────────────────────────────────────────── */
+.aurora {
+  position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(1200px 700px at 85% -10%, rgba(0, 240, 255, 0.10), transparent 60%),
+    radial-gradient(900px 600px at -5% 105%, rgba(77, 189, 177, 0.10), transparent 60%),
+    linear-gradient(170deg, var(--osc-bg-2) 0%, var(--osc-bg-1) 45%, var(--osc-bg-0) 100%);
+}
+.aurora__blob {
+  position: absolute; border-radius: 9999px; filter: blur(110px); opacity: 0.7;
+  mix-blend-mode: screen; will-change: transform;
+}
+.aurora__blob--a { width: 46vw; height: 46vw; top: -18%; right: -10%; background: radial-gradient(circle, rgba(0,240,255,.55), transparent 65%); animation: auroraDriftA 26s ease-in-out infinite; }
+.aurora__blob--b { width: 40vw; height: 40vw; bottom: -20%; left: -8%;  background: radial-gradient(circle, rgba(77,189,177,.5),  transparent 65%); animation: auroraDriftB 32s ease-in-out infinite; }
+.aurora__blob--c { width: 30vw; height: 30vw; top: 35%;  left: 38%;     background: radial-gradient(circle, rgba(139,123,255,.28), transparent 65%); animation: auroraDriftC 38s ease-in-out infinite; }
+.aurora__grid {
+  position: absolute; inset: 0; opacity: .5;
+  background-image:
+    linear-gradient(rgba(0,240,255,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,240,255,.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 78%);
+          mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 78%);
+}
+.aurora__noise {
+  position: absolute; inset: 0; opacity: .035; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.aurora__vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%);
+}
+@keyframes auroraDriftA { 0%,100% { transform: translate3d(0,0,0) scale(1); }   50% { transform: translate3d(-6vw, 5vh, 0) scale(1.12); } }
+@keyframes auroraDriftB { 0%,100% { transform: translate3d(0,0,0) scale(1); }   50% { transform: translate3d(7vw, -6vh, 0) scale(1.15); } }
+@keyframes auroraDriftC { 0%,100% { transform: translate3d(0,0,0) scale(1); }   50% { transform: translate3d(-5vw,-4vh, 0) scale(.9); } }
+
+/* ── Premium glass surface ──────────────────────────────────────────────────
+   .glass-pro  : static panel with a hairline gradient border
+   .spotlight  : adds a cursor-following highlight (set --mx/--my from JS)   */
+.glass-pro {
+  position: relative;
+  border-radius: 16px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012) 40%),
+    rgba(10, 24, 32, .72);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow: 0 1px 0 rgba(255,255,255,.05) inset, 0 18px 50px -18px rgba(0,0,0,.65);
+  isolation: isolate;
+}
+.glass-pro::before {            /* gradient hairline border */
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; z-index: -1;
+  background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.03) 38%, rgba(0,240,255,.14) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  pointer-events: none;
+}
+.spotlight { --mx: 50%; --my: 50%; --spot: 0,240,255; }
+.spotlight::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(var(--spot), .13), transparent 45%);
+  opacity: 0; transition: opacity .35s var(--osc-ease);
+}
+.spotlight:hover::after { opacity: 1; }
+.spotlight > * { position: relative; z-index: 1; }
+
+/* ── Animated gradient border (for hero cards / CTAs) ────────────────────── */
+@property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.border-spin { position: relative; border-radius: 16px; }
+.border-spin::after {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; z-index: 2;
+  background: conic-gradient(from var(--angle), transparent 0 60%, rgba(0,240,255,.9) 80%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: borderSpin 5s linear infinite; pointer-events: none;
+}
+@keyframes borderSpin { to { --angle: 360deg; } }
+
+/* ── Text effects ────────────────────────────────────────────────────────── */
+.text-gradient {
+  background: linear-gradient(100deg, #7ffcff 0%, #00f0ff 30%, #4dbdb1 60%, #8b7bff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  animation: gradientShift 7s linear infinite;
+}
+@keyframes gradientShift { to { background-position: 200% center; } }
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--osc-teal);
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+.btn-primary {
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .75rem 1.4rem; border-radius: 12px; font-weight: 700; font-size: 13px; letter-spacing: .04em;
+  color: #031418;
+  background: linear-gradient(120deg, #00f0ff 0%, #4dbdb1 60%, #00ff9d 100%);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.25) inset, 0 10px 30px -8px rgba(0,240,255,.55);
+  transition: transform .25s var(--osc-ease), box-shadow .25s var(--osc-ease), filter .25s;
+}
+.btn-primary:hover  { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255,255,255,.35) inset, 0 16px 40px -8px rgba(0,240,255,.7); filter: brightness(1.06); }
+.btn-primary:active { transform: translateY(0) scale(.98); }
+.btn-primary::after {           /* sweeping shine */
+  content: ''; position: absolute; inset: 0; transform: translateX(-120%);
+  background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%);
+}
+.btn-primary:hover::after { animation: shineSweep .9s var(--osc-ease); }
+@keyframes shineSweep { to { transform: translateX(120%); } }
+.btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .75rem 1.4rem; border-radius: 12px; font-weight: 600; font-size: 13px; color: rgba(255,255,255,.88);
+  background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12);
+  transition: all .25s var(--osc-ease);
+}
+.btn-ghost:hover { border-color: var(--osc-line-hot); background: rgba(0,240,255,.07); transform: translateY(-2px); }
+
+/* ── Inputs ──────────────────────────────────────────────────────────────── */
+.field {
+  width: 100%; padding: .85rem 1rem .85rem 2.75rem; border-radius: 12px; font-size: 14px; color: #fff;
+  background: rgba(2, 10, 14, .55); border: 1px solid rgba(255,255,255,.09);
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.field::placeholder { color: rgba(255,255,255,.28); }
+.field:hover { border-color: rgba(255,255,255,.18); }
+.field:focus { border-color: rgba(0,240,255,.65); background: rgba(2,10,14,.8); box-shadow: 0 0 0 4px rgba(0,240,255,.10), 0 0 24px rgba(0,240,255,.12); }
+
+/* ── Live indicators ─────────────────────────────────────────────────────── */
+.live-dot { position: relative; display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background: var(--osc-mint); }
+.live-dot::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: livePing 1.8s cubic-bezier(0,0,.2,1) infinite; }
+.live-dot--off { background: #ff2d6f; }
+@keyframes livePing { 75%,100% { transform: scale(2.8); opacity: 0; } }
+
+/* ── Reveal on load / scroll ─────────────────────────────────────────────── */
+.reveal { animation: revealUp .7s var(--osc-ease) both; }
+@keyframes revealUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* ── Marquee (ticker strips) ─────────────────────────────────────────────── */
+.marquee { display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.marquee__track { display: flex; flex-shrink: 0; gap: 2.5rem; padding-right: 2.5rem; animation: marquee 38s linear infinite; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-100%); } }
+
+/* ── Scrollbar helper used by <main> ─────────────────────────────────────── */
+.custom-scrollbar { scrollbar-width: thin; scrollbar-color: rgba(77,189,177,.35) transparent; }
+
+/* ── Reduced motion: also freeze the new decorative animations ───────────── */
+@media (prefers-reduced-motion: reduce) {
+  .aurora__blob, .text-gradient, .border-spin::after, .marquee__track, .live-dot::after { animation: none !important; }
+}
