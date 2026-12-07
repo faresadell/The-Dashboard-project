@@ -212,31 +212,36 @@ const Dashboard = () => {
             isScanning={isScanning}
         >
             {/* ── Page header ─────────────────────────────────────────────── */}
-            <div className="flex items-center justify-between mb-4 border-b border-white/[0.03] pb-3">
-                <div className="flex items-center gap-4">
-                    <h1 className="text-xl font-black text-white uppercase tracking-tight" style={{ fontFamily: 'Syne, sans-serif' }}>
-                        Security <span style={{ color: '#00ffff' }}>Ops</span>
+            <motion.div
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                className="flex flex-wrap items-end justify-between gap-3 mb-6"
+            >
+                <div>
+                    <p className="eyebrow mb-1.5">Node // Real-time</p>
+                    <h1 className="page-title text-3xl text-white leading-none">
+                        Security <span className="text-gradient">Ops</span>
                     </h1>
-                    <div className="h-4 w-px bg-white/10 hidden md:block" />
-                    <span className="hidden md:inline text-[9px] font-black uppercase tracking-[0.3em] text-gray-600">
-                        Node // Real-time
-                    </span>
+                    <p className="mt-2 text-sm text-gray-400">
+                        {new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}
+                        {' · '}{isScanning ? 'A scan is running now' : 'All systems being monitored'}
+                    </p>
                 </div>
                 <div
-                    className="px-3 py-1 rounded-md flex items-center gap-1.5 text-[9px] font-bold"
+                    role="status"
+                    className="px-4 py-2 rounded-full flex items-center gap-2.5 text-[11px] font-bold tracking-wider"
                     style={{
-                        background: isScanning ? 'rgba(0,255,255,0.05)' : 'rgba(0,255,136,0.05)',
-                        border:     isScanning ? '1px solid rgba(0,255,255,0.1)' : '1px solid rgba(0,255,136,0.1)',
-                        color:      isScanning ? '#00ffff' : '#00ff88',
+                        background: isScanning ? 'rgba(0,240,255,0.08)' : 'rgba(0,255,157,0.07)',
+                        border:     isScanning ? '1px solid rgba(0,240,255,0.35)' : '1px solid rgba(0,255,157,0.28)',
+                        color:      isScanning ? '#7ffcff' : '#5dffb8',
+                        boxShadow:  isScanning ? '0 0 28px -8px rgba(0,240,255,0.6)' : 'none',
                     }}
                 >
-                    <div
-                        className={`h-1 w-1 rounded-full ${isScanning ? 'animate-pulse' : ''}`}
-                        style={{ background: isScanning ? '#00ffff' : '#00ff88' }}
-                    />
+                    <span className="live-dot" style={isScanning ? { background: '#00f0ff' } : undefined} />
                     {isScanning ? 'ACTIVE ORCHESTRATION' : 'MONITORING'}
                 </div>
-            </div>
+            </motion.div>
 
             {/* ── KPI cards (always visible) ───────────────────────────────── */}
             <StatCards latestScan={latestScan} isScanning={isScanning} />
