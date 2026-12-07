@@ -12,6 +12,7 @@ setup:           ## Create .env with freshly generated secrets (won't overwrite)
 	  echo "Created .env with new secrets" )
 
 up:              ## Start the full stack (docker compose)
+	@docker network inspect the-dashboard-project-_lab_network >/dev/null 2>&1 || docker network create the-dashboard-project-_lab_network
 	docker compose up -d --build
 
 lite:            ## Start the lightweight stack
