@@ -555,3 +555,70 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 /* Horizontal tab strips scroll instead of wrapping on small screens */
 .tab-strip { display: flex; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .tab-strip::-webkit-scrollbar { display: none; }
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Phase 4 — data surfaces: tables, legacy "primary" buttons, scrollbars
+   Selectors are deliberately more specific than the Tailwind utilities they
+   replace (e.g. `.bg-gray-800`), so no component code has to change.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Tables (ScanHistory, SubnetInventory, AssetDetail, Settings, Users, DeviceDetail) */
+table.w-full { border-collapse: separate; border-spacing: 0; }
+table.w-full thead th,
+table.w-full thead.bg-gray-800 th {
+  background: rgba(255,255,255,.035);
+  color: #9fb0c6;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  position: sticky; top: 0; z-index: 2;
+  backdrop-filter: blur(10px);
+}
+table.w-full thead.bg-gray-800 { background: transparent; }
+table.w-full tbody tr { transition: background-color .2s, box-shadow .2s; }
+table.w-full tbody tr:hover { background: rgba(0,240,255,.05); box-shadow: inset 0 0 0 1px rgba(0,240,255,.08); }
+table.w-full tbody.divide-y > tr + tr,
+table.w-full tbody tr + tr { border-top: 1px solid rgba(255,255,255,.05); }
+table.w-full td { vertical-align: middle; }
+table.w-full tbody tr:nth-child(even):not(:hover) { background: rgba(255,255,255,.012); }
+
+/* Legacy solid-cyan buttons (used across ~15 panels) → gradient + glow */
+button.bg-cyan-400.text-gray-900,
+a.bg-cyan-400.text-gray-900 {
+  background-image: linear-gradient(120deg, #00f0ff, #4dbdb1 70%, #00ff9d);
+  background-color: transparent;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.22) inset, 0 8px 22px -8px rgba(0,240,255,.55);
+  transition: transform .2s var(--osc-ease), box-shadow .2s var(--osc-ease), filter .2s;
+}
+button.bg-cyan-400.text-gray-900:hover:not(:disabled),
+a.bg-cyan-400.text-gray-900:hover {
+  background-color: transparent;
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.35) inset, 0 12px 30px -8px rgba(0,240,255,.7);
+}
+button.bg-cyan-400.text-gray-900:active:not(:disabled) { transform: translateY(0) scale(.98); }
+
+/* Skeleton shimmer: a moving highlight instead of a plain pulse */
+.animate-pulse.bg-white\/5, .skeleton-shimmer {
+  background-image: linear-gradient(100deg, transparent 20%, rgba(255,255,255,.07) 50%, transparent 80%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.6s linear infinite;
+}
+@keyframes skeletonShimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* Custom scrollbars everywhere (thin, teal) */
+* { scrollbar-width: thin; scrollbar-color: rgba(77,189,177,.35) transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: rgba(77,189,177,.3); border-radius: 99px; border: 2px solid transparent; background-clip: padding-box; }
+*::-webkit-scrollbar-thumb:hover { background: rgba(0,240,255,.5); background-clip: padding-box; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* Modal / drawer backdrops get a soft blur */
+.fixed.inset-0.bg-black\/60, .fixed.inset-0.bg-black\/70, .fixed.inset-0.bg-black\/80 { backdrop-filter: blur(6px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse.bg-white\/5, .skeleton-shimmer { animation: none !important; }
+}
