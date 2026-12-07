@@ -1,6 +1,9 @@
 import axios from 'axios';
 
-const API_URL = import.meta.env.VITE_API_URL || 'https://localhost/api/v1';
+// Dev server (npm run dev) talks straight to the backend on :8000;
+// the Docker/nginx build is served over https://localhost.
+const API_URL = import.meta.env.VITE_API_URL
+    || (import.meta.env.DEV ? 'http://localhost:8000/api/v1' : 'https://localhost/api/v1');
 
 // Origin of the backend (strips trailing /api/v1) — used to resolve avatar
 // URLs returned as host-relative paths like "/avatars/abc.png".
