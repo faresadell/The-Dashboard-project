@@ -1,3 +1,4 @@
+import { API_URL } from '../../services/api';
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import useCountUp from '../../hooks/useCountUp';
@@ -6,7 +7,7 @@ import { FileText, Loader, Download, CheckCircle, AlertTriangle, RefreshCw, Shie
 import { usePermission } from '../../hooks/usePermission';
 import { useToast } from '../ToastProvider';
 
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1';
+const API_BASE = API_URL;
 
 const SeverityBadge = ({ count, label, color }) => {
     const n = useCountUp(count ?? 0, { duration: 900 });

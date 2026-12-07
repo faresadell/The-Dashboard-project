@@ -1,3 +1,4 @@
+import { API_URL } from '../services/api';
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useAuth } from '../hooks/useAuth';
@@ -27,7 +28,7 @@ export default function LoginPage() {
         setError('');
         setLoading(true);
         try {
-            const apiUrl = import.meta.env.VITE_API_URL || 'https://localhost/api/v1';
+            const apiUrl = API_URL;
             const response = await fetch(`${apiUrl}/auth/login`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
