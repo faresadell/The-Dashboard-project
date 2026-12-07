@@ -19,6 +19,8 @@ downloads/
 eggs/
 .eggs/
 lib/
+# Frontend source helpers live in frontend/src/lib — must NOT be ignored
+!frontend/src/lib/
 lib64/
 parts/
 sdist/

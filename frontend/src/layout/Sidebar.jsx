@@ -36,32 +36,41 @@ const buildNavSections = (isAdmin) => [
 const NavItem = ({ icon, label, collapsed, active, onClick, badge }) => (
     <motion.div
         onClick={onClick}
+        role="button"
+        tabIndex={0}
+        aria-current={active ? 'page' : undefined}
+        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick?.(); } }}
         whileHover={{ x: collapsed ? 0 : 3 }}
         whileTap={{ scale: 0.97 }}
         transition={{ type: 'spring', stiffness: 380, damping: 26 }}
-        className={`relative flex items-center gap-3 px-3 py-3 rounded-lg cursor-pointer transition-colors duration-200 flex-shrink-0 group mb-1 ${collapsed ? 'justify-center' : ''}`}
-        style={{
-            background: active
-                ? 'linear-gradient(135deg, rgba(0,255,255,0.08), rgba(0,255,255,0.04))'
-                : 'transparent',
-            border: active
-                ? '1px solid rgba(0,255,255,0.15)'
-                : '1px solid transparent',
-        }}
+        className={`relative flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer transition-colors duration-200 flex-shrink-0 group mb-1 hover:bg-white/[0.04] ${collapsed ? 'justify-center' : ''}`}
         title={collapsed ? label : undefined}
     >
-        {/* Active left accent bar — uses layoutId to slide between nav items */}
+        {/* Sliding active pill — shared layoutId makes it glide between items */}
+        {active && (
+            <motion.div
+                layoutId="sidebar-active-pill"
+                className="absolute inset-0 rounded-xl"
+                style={{
+                    background: 'linear-gradient(135deg, rgba(0,240,255,0.16), rgba(77,189,177,0.06))',
+                    border: '1px solid rgba(0,240,255,0.28)',
+                    boxShadow: '0 0 24px -4px rgba(0,240,255,0.35), inset 0 1px 0 rgba(255,255,255,0.06)',
+                }}
+                transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+            />
+        )}
+        {/* Active left accent bar */}
         {active && !collapsed && (
             <motion.div
                 layoutId="sidebar-active-indicator"
-                className="absolute left-0 top-1/2 w-0.5 h-4 rounded-full"
-                style={{ background: '#00ffff', boxShadow: '0 0 6px #00ffff', y: '-50%' }}
+                className="absolute -left-3 top-1/2 w-1 h-6 rounded-full"
+                style={{ background: 'linear-gradient(180deg,#00f0ff,#4dbdb1)', boxShadow: '0 0 12px #00f0ff', y: '-50%' }}
                 transition={{ type: 'spring', stiffness: 380, damping: 30 }}
             />
         )}
 
         {/* Icon */}
-        <div className="relative">
+        <div className="relative z-10">
             {icon && (
                 <span style={{ color: active ? '#00ffff' : 'rgba(148,163,184,0.6)' }}>
                     {typeof icon === 'object'
@@ -89,8 +98,8 @@ const NavItem = ({ icon, label, collapsed, active, onClick, badge }) => (
         {/* Label */}
         {!collapsed && (
             <span
-                className="text-sm font-bold whitespace-nowrap overflow-hidden text-ellipsis transition-colors flex-1"
-                style={{ color: active ? '#00ffff' : 'rgba(203,213,225,0.85)', letterSpacing: '0.01em' }}
+                className="relative z-10 text-sm font-semibold whitespace-nowrap overflow-hidden text-ellipsis transition-colors flex-1 group-hover:text-white"
+                style={{ color: active ? '#e8feff' : 'rgba(203,213,225,0.78)', letterSpacing: '0.01em' }}
             >
                 {label}
             </span>
@@ -102,7 +111,7 @@ const NavItem = ({ icon, label, collapsed, active, onClick, badge }) => (
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ type: 'spring', stiffness: 480, damping: 18 }}
-                className="text-[8px] font-black px-1.5 py-0.5 rounded-full leading-none"
+                className="relative z-10 text-[8px] font-black px-1.5 py-0.5 rounded-full leading-none"
                 style={{
                     background: 'rgba(255,0,85,0.15)',
                     border: '1px solid rgba(255,0,85,0.3)',
@@ -174,31 +183,42 @@ const Sidebar = ({ activeTab, onTabChange }) => {
         <aside
             className={`relative h-screen z-50 transition-all duration-300 flex flex-col shrink-0 ${collapsed ? 'w-16' : 'w-64'}`}
             style={{
-                background: 'linear-gradient(180deg, rgba(18,38,48,0.92), rgba(10,24,32,0.96))',
-                borderRight: '1px solid rgba(255,255,255,0.05)',
-                backdropFilter: 'blur(24px)',
+                background: 'linear-gradient(180deg, rgba(12,28,38,0.78), rgba(6,14,20,0.88))',
+                borderRight: '1px solid rgba(255,255,255,0.06)',
+                backdropFilter: 'blur(24px) saturate(1.5)',
+                WebkitBackdropFilter: 'blur(24px) saturate(1.5)',
+                boxShadow: '20px 0 60px -30px rgba(0,0,0,0.8)',
             }}
         >
             {/* ── Logo / Header ─────────────────────────────────────────── */}
             <div
-                className="h-16 flex items-center justify-between px-3 flex-shrink-0"
-                style={{ borderBottom: '1px solid rgba(0,255,255,0.05)' }}
+                className="h-16 flex items-center justify-between px-4 flex-shrink-0"
+                style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}
             >
                 {!collapsed ? (
                     <>
-                        <div className="flex items-center gap-2.5">
-                            <div
-                                className="p-1.5 rounded-md"
-                                style={{ background: 'rgba(0,255,255,0.1)', border: '1px solid rgba(0,255,255,0.2)' }}
+                        <div className="flex items-center gap-3">
+                            <motion.div
+                                whileHover={{ rotate: -8, scale: 1.08 }}
+                                transition={{ type: 'spring', stiffness: 360, damping: 16 }}
+                                className="relative p-2 rounded-xl"
+                                style={{
+                                    background: 'linear-gradient(135deg, rgba(0,240,255,0.22), rgba(77,189,177,0.08))',
+                                    border: '1px solid rgba(0,240,255,0.35)',
+                                    boxShadow: '0 0 22px rgba(0,240,255,0.28), inset 0 1px 0 rgba(255,255,255,0.12)',
+                                }}
                             >
-                                <ShieldCheck className="h-4 w-4" style={{ color: '#00ffff' }} />
+                                <ShieldCheck className="h-5 w-5" style={{ color: '#00f0ff' }} />
+                            </motion.div>
+                            <div className="leading-none">
+                                <h1
+                                    className="text-lg font-extrabold tracking-wide text-white"
+                                    style={{ fontFamily: 'Syne, sans-serif', fontSize: 18 }}
+                                >
+                                    O<span className="text-gradient">SC</span>
+                                </h1>
+                                <p className="text-[9px] uppercase tracking-[0.28em] text-gray-500 mt-1 font-semibold">Security Center</p>
                             </div>
-                            <h1
-                                className="text-base font-black tracking-tight text-white uppercase"
-                                style={{ fontFamily: 'Syne, sans-serif' }}
-                            >
-                                <span style={{ color: '#00ffff' }}>OSC</span>
-                            </h1>
                         </div>
                         <button
                             onClick={toggleCollapse}
@@ -229,7 +249,7 @@ const Sidebar = ({ activeTab, onTabChange }) => {
                 {NAV_SECTIONS.map(section => (
                     <div key={section.label} className="mb-4">
                         {!collapsed && (
-                            <p className="text-[9px] font-black uppercase tracking-[0.35em] px-2 mb-2 text-gray-500">
+                            <p className="text-[10px] font-bold uppercase tracking-[0.3em] px-3 mb-2 text-gray-500/90">
                                 {section.label}
                             </p>
                         )}
@@ -371,17 +391,14 @@ const Sidebar = ({ activeTab, onTabChange }) => {
                 </button>
 
                 {/* Connection status */}
-                <div className="flex items-center gap-2 px-1">
-                    <div
-                        className={`h-2 w-2 rounded-full flex-shrink-0 ${isConnected ? 'animate-pulse' : ''}`}
-                        style={{ background: isConnected ? '#00ff88' : '#ff0055' }}
-                    />
+                <div className="flex items-center gap-2 px-2 pt-1" role="status" aria-live="polite">
+                    <span className={`live-dot ${isConnected ? '' : 'live-dot--off'}`} />
                     {!collapsed && (
                         <span
                             className="text-[10px] font-bold uppercase tracking-widest"
-                            style={{ color: isConnected ? '#00ff88' : '#ff4444' }}
+                            style={{ color: isConnected ? '#5dffb8' : '#ff6f9c' }}
                         >
-                            {isConnected ? 'Live' : 'Offline'}
+                            {isConnected ? 'Live feed' : 'Offline'}
                         </span>
                     )}
                 </div>
