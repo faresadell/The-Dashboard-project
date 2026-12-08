@@ -622,3 +622,15 @@ button.bg-cyan-400.text-gray-900:active:not(:disabled) { transform: translateY(0
 @media (prefers-reduced-motion: reduce) {
   .animate-pulse.bg-white\/5, .skeleton-shimmer { animation: none !important; }
 }
+
+
+/* ── Phase 5: form controls ─────────────────────────────────────────────── */
+select {
+  color-scheme: dark;
+  cursor: pointer;
+  transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+select:hover:not(:disabled) { border-color: rgba(255,255,255,.22); }
+select:focus-visible { border-color: rgba(0,240,255,.6) !important; box-shadow: 0 0 0 3px rgba(0,240,255,.12); outline: none; }
+input[type="checkbox"] { accent-color: #00f0ff; }
+input[type="checkbox"]:focus-visible { outline: 2px solid rgba(0,240,255,.6); outline-offset: 2px; }
