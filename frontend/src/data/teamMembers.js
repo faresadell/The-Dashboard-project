@@ -60,8 +60,8 @@ export const DEFAULT_TEAM = [
         role: 'Backend & SIEM Monitoring Engineer',
         bio: 'Owns the API, data layer and threat monitoring pipeline.',
         email: '',
-        linkedin: '',
-        photo: '',
+        linkedin: 'https://www.linkedin.com/in/mohamed-mahmoud-248b35285',
+        photo: '/team/mohamed-mahmoud.jpg',
     },
     {
         id: 'fares-adel',
