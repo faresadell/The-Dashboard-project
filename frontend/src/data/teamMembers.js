@@ -69,7 +69,7 @@ export const DEFAULT_TEAM = [
         role: 'Security Scanning, QA & Testing Engineer',
         bio: 'Runs vulnerability scanning and keeps the platform tested end to end.',
         email: '',
-        linkedin: '',
-        photo: '',
+        linkedin: 'https://www.linkedin.com/in/fares-adell2007',
+        photo: '/team/fares-adel.jpg',
     },
 ];
