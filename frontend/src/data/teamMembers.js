@@ -51,8 +51,8 @@ export const DEFAULT_TEAM = [
         role: 'Frontend & Data Visualization Engineer',
         bio: 'Designs the dashboard interface, charts and network topology.',
         email: '',
-        linkedin: '',
-        photo: '',
+        linkedin: 'https://www.linkedin.com/in/ahmed-ayman-004b84252',
+        photo: '/team/ahmed-ayman.jpg',
     },
     {
         id: 'mohamed-mahmoud',
