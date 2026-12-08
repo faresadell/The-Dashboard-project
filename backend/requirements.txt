@@ -1,7 +1,7 @@
 fastapi
 uvicorn[standard]
 sqlalchemy
-alembic>=1.13.0
+alembic>=1.20.1
 aioredis
 pydantic-settings
 python-dotenv
