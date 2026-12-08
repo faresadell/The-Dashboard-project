@@ -24,6 +24,6 @@ passlib[bcrypt]>=1.7.4
 bcrypt==4.0.1
 # Phase 3.2 — credential encryption
 cryptography>=51.0.1
-croniter==3.0.3
+croniter==7.0.0
 # Avatar upload (multipart/form-data) on POST /auth/me/avatar
 python-multipart>=0.0.9
