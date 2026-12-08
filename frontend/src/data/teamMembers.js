@@ -42,8 +42,8 @@ export const DEFAULT_TEAM = [
         role: 'AI, Orchestration & Risk Engineer',
         bio: 'Builds the AI analysis, orchestration flow and risk scoring.',
         email: '',
-        linkedin: '',
-        photo: '',
+        linkedin: 'https://www.linkedin.com/in/amr-shouib',
+        photo: '/team/amr-yasser.jpg',
     },
     {
         id: 'ahmed-ayman',
