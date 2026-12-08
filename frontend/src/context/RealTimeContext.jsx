@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useReducer, useRef, useCallback } from 'react';
+import { useAuth } from './AuthContext';
 
 const RealTimeContext = createContext(null);
 
@@ -70,6 +71,7 @@ function reducer(state, action) {
 // ── Provider ──────────────────────────────────────────────────────────────────
 export const RealTimeProvider = ({ children }) => {
     const [state, dispatch] = useReducer(reducer, initialState);
+    const { token } = useAuth();
     const socketRef = useRef(null);
     const attemptRef = useRef(0);
     const pingTimerRef = useRef(null);
@@ -90,8 +92,13 @@ export const RealTimeProvider = ({ children }) => {
         }
         stopPing();
 
-        const wsUrl = import.meta.env.VITE_WS_URL || 'wss://localhost/ws/logs';
-        const ws = new WebSocket(wsUrl);
+        // The backend requires a valid JWT; no token (logged out) → no socket.
+        if (!token) {
+            dispatch({ type: 'SET_CONNECTED', payload: false });
+            return;
+        }
+        const base = import.meta.env.VITE_WS_URL || 'wss://localhost/ws/logs';
+        const ws = new WebSocket(`${base}${base.includes('?') ? '&' : '?'}token=${encodeURIComponent(token)}`);
         socketRef.current = ws;
 
         ws.onopen = () => {
@@ -164,9 +171,10 @@ export const RealTimeProvider = ({ children }) => {
 
             retryTimerRef.current = setTimeout(connect, delay);
         };
-    }, []);
+    }, [token]);
 
     useEffect(() => {
+        attemptRef.current = 0;
         connect();
         return () => {
             stopPing();

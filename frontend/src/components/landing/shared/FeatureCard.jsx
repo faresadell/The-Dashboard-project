@@ -1,34 +1,32 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import SpotlightCard from '../../ui/SpotlightCard';
+
+const ACCENTS = {
+    teal:  '77,189,177',
+    cyan:  '0,240,255',
+    amber: '255,170,0',
+    red:   '255,0,85',
+    green: '0,255,136',
+};
 
 export default function FeatureCard({ icon: Icon, title, description, accent = 'teal' }) {
-    const accentColor = {
-        teal:   'rgba(77,189,177,0.55)',
-        cyan:   'rgba(0,255,255,0.55)',
-        amber:  'rgba(255,170,0,0.5)',
-        red:    'rgba(255,0,85,0.5)',
-        green:  'rgba(0,255,136,0.5)',
-    }[accent] || 'rgba(77,189,177,0.55)';
-
+    const rgb = ACCENTS[accent] || ACCENTS.teal;
     return (
-        <motion.div
-            whileHover={{ y: -4 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="group relative rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm overflow-hidden"
-        >
+        <SpotlightCard accent={rgb} className="group p-6 h-full overflow-hidden">
             <div
-                className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                style={{ boxShadow: `0 0 0 1px ${accentColor}, 0 0 40px -8px ${accentColor}` }}
+                className="pointer-events-none absolute -top-12 -right-12 h-32 w-32 rounded-full opacity-60 group-hover:opacity-100 transition-opacity duration-500"
+                style={{ background: `radial-gradient(circle, rgba(${rgb},0.22), transparent 70%)` }}
             />
-            <div className="relative z-10">
-                {Icon ? (
-                    <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-cyber-accent/10 ring-1 ring-cyber-accent/30">
-                        <Icon className="h-5 w-5 text-cyber-accent" aria-hidden="true" />
-                    </div>
-                ) : null}
-                <h3 className="text-white font-display text-lg font-semibold mb-2">{title}</h3>
-                <p className="text-white/65 text-sm leading-relaxed">{description}</p>
-            </div>
-        </motion.div>
+            {Icon ? (
+                <div
+                    className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3"
+                    style={{ background: `rgba(${rgb},0.12)`, border: `1px solid rgba(${rgb},0.35)`, boxShadow: `0 0 24px -6px rgba(${rgb},0.55)` }}
+                >
+                    <Icon className="h-5 w-5" style={{ color: `rgb(${rgb})` }} aria-hidden="true" />
+                </div>
+            ) : null}
+            <h3 className="text-white font-display text-lg font-semibold mb-2">{title}</h3>
+            <p className="text-white/65 text-sm leading-relaxed">{description}</p>
+        </SpotlightCard>
     );
 }

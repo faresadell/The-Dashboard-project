@@ -83,3 +83,20 @@ def test_limiter_disabled_when_zero():
     for _ in range(50):
         lim.record_failure(_Req(), "a@b.c")
     lim.check(_Req(), "a@b.c")
+
+
+# ── WebSocket auth ───────────────────────────────────────────────────────────
+def test_ws_auth_rejects_missing_and_garbage_tokens():
+    from app.core.ws_auth import authenticate_ws_token
+    assert authenticate_ws_token(None) is None
+    assert authenticate_ws_token("") is None
+    assert authenticate_ws_token("not.a.jwt") is None
+
+
+def test_ws_auth_accepts_valid_token_and_rejects_tampered():
+    from app.core.security import create_access_token
+    from app.core.ws_auth import authenticate_ws_token
+    token = create_access_token("user-1", "ADMIN")
+    payload = authenticate_ws_token(token)
+    assert payload and payload["sub"] == "user-1"
+    assert authenticate_ws_token(token[:-3] + "abc") is None
