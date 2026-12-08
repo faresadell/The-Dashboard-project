@@ -298,15 +298,15 @@ API reference is auto-generated at runtime: `http://localhost:8000/docs` (Swagge
 
 ## Team
 
-Eleven members across four sub-teams. Full responsibilities, file ownership, and onboarding Q&A are in [TEAM_PLAN.md](TEAM_PLAN.md).
+Five members, one owner per area. Full responsibilities, file ownership, and onboarding Q&A are in [TEAM_PLAN.md](TEAM_PLAN.md).
 
-| Sub-team | Members |
+| Area | Owner |
 |---|---|
-| **Leadership / DevOps** | Omar Kapil (Team Lead) |
-| **Backend & AI Core** | Reem Ameen Mahmoud, Youssef Abdelhady, Mohamed Shaban |
-| **Frontend & Visualization** | Omnia Helmy, Rahma Ibrahim |
-| **Security & Scanning** | Shahd Baher Hussien, Mariz Ehab |
-| **QA & Documentation** | Youssef Ali, Mazen Alaa, Omar Elshafey |
+| **Team Lead / DevOps** | Mohamed Ezzat Ahmed |
+| **Backend & SIEM** | Mohamed Mahmoud Ibrahim |
+| **AI, Orchestration & Risk** | Amr Yasser Mohamed Shouib |
+| **Frontend & Data Visualization** | Ahmed Ayman Mohamed Elhelawy |
+| **Security Scanning, QA & Testing** | Fares Adel Atta Ahmed |
 
 ---
 
@@ -316,7 +316,7 @@ Eleven members across four sub-teams. Full responsibilities, file ownership, and
 2. Run `pytest backend/tests/` and `npm test` (frontend) before opening a PR.
 3. Add or update tests for any new behavior.
 4. Follow existing code conventions — no new top-level Markdown files (use `docs/` for additions).
-5. PRs require review from the sub-team lead listed in [TEAM_PLAN.md](TEAM_PLAN.md).
+5. PRs require review from the area owner listed in [TEAM_PLAN.md](TEAM_PLAN.md).
 
 ---
 
