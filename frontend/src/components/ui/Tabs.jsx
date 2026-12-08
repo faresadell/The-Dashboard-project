@@ -28,11 +28,8 @@ const Tabs = ({ tabs, activeTab, onChange }) => {
                         tabIndex={isActive ? 0 : -1}
                         onClick={() => onChange(tab.id)}
                         onKeyDown={(e) => onKeyDown(e, index)}
-                        whileHover={{ y: -1 }}
-                        whileTap={{ scale: 0.97 }}
-                        transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                        className={`relative shrink-0 px-5 py-3 text-sm font-semibold rounded-t-xl transition-colors ${
-                            isActive ? 'text-white' : 'text-gray-400 hover:text-gray-100 hover:bg-white/[0.03]'
+                        className={`relative shrink-0 px-4 py-3 text-sm font-medium rounded-t-md transition-colors ${
+                            isActive ? 'text-white' : 'text-gray-400 hover:text-gray-100'
                         }`}
                     >
                         <span className="flex items-center gap-2">
@@ -42,16 +39,10 @@ const Tabs = ({ tabs, activeTab, onChange }) => {
                         {isActive && (
                             <>
                                 <motion.span
-                                    layoutId="tabs-glow"
-                                    className="absolute inset-0 rounded-t-xl pointer-events-none"
-                                    style={{ background: 'linear-gradient(180deg, transparent 40%, rgba(0,240,255,0.10))' }}
-                                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                                />
-                                <motion.span
                                     layoutId="tabs-indicator"
-                                    className="absolute left-2 right-2 -bottom-px h-0.5 rounded-full"
-                                    style={{ background: 'linear-gradient(90deg, #00f0ff, #4dbdb1)', boxShadow: '0 0 14px #00f0ff' }}
-                                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                                    className="absolute left-0 right-0 -bottom-px h-0.5"
+                                    style={{ background: '#22d3ee' }}
+                                    transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
                                 />
                             </>
                         )}

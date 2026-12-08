@@ -222,7 +222,7 @@ export default function QuickScanPopover({ isScanning, onScanStarted }) {
                                     </button>
                                 </div>
                                 {readOnly && (
-                                    <p style={{ fontSize: 9, color: '#ffaa00', textTransform: 'uppercase', letterSpacing: '0.15em', marginTop: 8, textAlign: 'center', fontWeight: 700 }}>
+                                    <p style={{ fontSize: 9, color: '#fbbf24', textTransform: 'uppercase', letterSpacing: '0.15em', marginTop: 8, textAlign: 'center', fontWeight: 700 }}>
                                         admin / analyst only
                                     </p>
                                 )}

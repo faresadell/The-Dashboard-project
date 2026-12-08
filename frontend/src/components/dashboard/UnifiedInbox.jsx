@@ -283,7 +283,7 @@ const UnifiedInbox = () => {
             {/* ── Header ── */}
             <div className="flex flex-wrap justify-between items-center gap-3 px-5 py-4 border-b border-gray-800/70">
                 <div className="flex items-center gap-3">
-                    <h2 className="text-xl font-bold bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">
+                    <h2 className="text-xl font-bold text-white">
                         Unified SIEM Inbox
                     </h2>
                     <span className="flex items-center gap-1.5 text-[11px] text-gray-400">

@@ -32,6 +32,9 @@ services:
       - GEMINI_API_KEY=${GEMINI_API_KEY}
       - JWT_SECRET=${JWT_SECRET}
       - CREDENTIAL_ENCRYPTION_KEY=${CREDENTIAL_ENCRYPTION_KEY}
+      - DEFAULT_ADMIN_PASSWORD=${DEFAULT_ADMIN_PASSWORD:-Admin#159}
+      - LOGIN_MAX_ATTEMPTS=${LOGIN_MAX_ATTEMPTS:-10}
+      - LOGIN_WINDOW_SECONDS=${LOGIN_WINDOW_SECONDS:-900}
       - OPENVAS_HOST=openvas
       - OPENVAS_PORT=9390
       - OPENVAS_CONNECTION_TYPE=tls
@@ -103,7 +106,7 @@ services:
       - POSTGRES_PASSWORD=password
       - POSTGRES_DB=sme_cyber_db
     ports:
-      - "5432:5432"
+      - "${POSTGRES_HOST_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -128,7 +131,7 @@ services:
           cpus: '0.15'
           memory: 96M
     ports:
-      - "6379:6379"
+      - "${REDIS_HOST_PORT:-6379}:6379"
 
   celery_worker:
     build: ./backend

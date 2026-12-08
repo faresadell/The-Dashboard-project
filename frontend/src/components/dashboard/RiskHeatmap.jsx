@@ -10,41 +10,41 @@ const SEV_ORDER = ['critical', 'high', 'medium', 'low'];
 // Colors kept in lockstep with TopologyLegend.LEGEND_ITEMS and
 // NetworkTopology.SEVERITY so the two widgets on the same screen never
 // disagree about what "Medium" or "Low" looks like.
-//   critical → magenta-red   #ff0055
-//   high     → orange        #ff6a00
-//   medium   → amber/yellow  #ffaa00
-//   low      → cyan          #00ccff
+//   critical → magenta-red   #f43f5e
+//   high     → orange        #fb923c
+//   medium   → amber/yellow  #fbbf24
+//   low      → cyan          #38bdf8
 const SEV_META = {
     critical: {
         label: 'Critical',
-        color: '#ff0055',
-        glow:  'rgba(255,0,85,0.25)',
-        bg:    'rgba(255,0,85,0.08)',
-        border:'rgba(255,0,85,0.25)',
+        color: '#f43f5e',
+        glow:  'rgba(244,63,94,0.25)',
+        bg:    'rgba(244,63,94,0.08)',
+        border:'rgba(244,63,94,0.25)',
         text:  '#ff4477',
     },
     high: {
         label: 'High',
-        color: '#ff6a00',
-        glow:  'rgba(255,106,0,0.25)',
-        bg:    'rgba(255,106,0,0.08)',
-        border:'rgba(255,106,0,0.25)',
+        color: '#fb923c',
+        glow:  'rgba(251,146,60,0.25)',
+        bg:    'rgba(251,146,60,0.08)',
+        border:'rgba(251,146,60,0.25)',
         text:  '#ff9544',
     },
     medium: {
         label: 'Medium',
-        color: '#ffaa00',
-        glow:  'rgba(255,170,0,0.25)',
-        bg:    'rgba(255,170,0,0.08)',
-        border:'rgba(255,170,0,0.25)',
+        color: '#fbbf24',
+        glow:  'rgba(251,191,36,0.25)',
+        bg:    'rgba(251,191,36,0.08)',
+        border:'rgba(251,191,36,0.25)',
         text:  '#ffcc44',
     },
     low: {
         label: 'Low',
-        color: '#00ccff',
-        glow:  'rgba(0,204,255,0.20)',
-        bg:    'rgba(0,204,255,0.07)',
-        border:'rgba(0,204,255,0.25)',
+        color: '#38bdf8',
+        glow:  'rgba(56,189,248,0.20)',
+        bg:    'rgba(56,189,248,0.07)',
+        border:'rgba(56,189,248,0.25)',
         text:  '#44ddff',
     },
     info: {

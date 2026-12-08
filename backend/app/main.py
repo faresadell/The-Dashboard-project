@@ -268,8 +268,19 @@ async def lifespan(app: FastAPI):
         from alembic.config import Config as _AlembicConfig
         from alembic import command as _alembic_cmd
         _alembic_cfg = _AlembicConfig("/app/alembic.ini")
-        _alembic_cmd.upgrade(_alembic_cfg, "head")
-        logger.info("DB migrations applied (alembic upgrade head).")
+        # Fresh database: the migration chain starts from ALTERs on existing
+        # tables, so build the schema from the models first, then stamp head.
+        from sqlalchemy import inspect as _sa_inspect
+        from app.core.database import engine as _sync_engine, Base as _Base
+        from app.models import scan as _m1, user as _m2, config as _m3, audit_log as _m4  # noqa: F401
+        _tables = set(_sa_inspect(_sync_engine).get_table_names())
+        if "alembic_version" not in _tables and "users" not in _tables:
+            _Base.metadata.create_all(bind=_sync_engine)
+            _alembic_cmd.stamp(_alembic_cfg, "head")
+            logger.info("Fresh database: created schema from models and stamped alembic head.")
+        else:
+            _alembic_cmd.upgrade(_alembic_cfg, "head")
+            logger.info("DB migrations applied (alembic upgrade head).")
     except Exception as exc:
         logger.warning("Alembic auto-migrate skipped (non-fatal): %s", exc)
 

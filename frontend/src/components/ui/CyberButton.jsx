@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 /**
- * CyberButton — animated border-trace button with neon glow on hover/active.
+ * CyberButton — flat solid button, short functional motion.
  * variants: 'primary' | 'secondary' | 'danger' | 'ghost'
  * sizes:    'sm' | 'md' | 'lg'
  */
@@ -17,9 +17,9 @@ export const CyberButton = ({
     ...props
 }) => {
     const variants = {
-        primary:   'bg-gradient-to-r from-cyan-600 to-blue-700 text-white hover:from-cyan-500 hover:to-blue-600 shadow-neon hover:shadow-neon-lg',
+        primary:   'bg-cyan-400 text-[#04202a] hover:bg-cyan-300',
         secondary: 'border border-cyan-500/50 text-cyan-400 hover:bg-cyan-500/15 hover:border-cyan-400',
-        danger:    'bg-gradient-to-r from-red-700 to-pink-700 text-white hover:from-red-600 hover:to-pink-600 hover:shadow-danger-glow',
+        danger:    'bg-rose-600 text-white hover:bg-rose-500',
         ghost:     'text-gray-400 hover:text-white hover:bg-white/8',
     };
     const sizes = {
@@ -34,27 +34,20 @@ export const CyberButton = ({
         <motion.button
             onClick={isInteractive ? onClick : undefined}
             disabled={disabled || loading}
-            whileHover={isInteractive ? { y: -1, scale: 1.015 } : undefined}
-            whileTap={isInteractive ? { scale: 0.96 } : undefined}
-            transition={{ type: 'spring', stiffness: 380, damping: 22 }}
+            whileHover={undefined}
+            whileTap={isInteractive ? { scale: 0.98 } : undefined}
+            transition={{ duration: 0.12 }}
             className={`
                 relative overflow-hidden group
                 ${variants[variant]} ${sizes[size]}
                 inline-flex items-center justify-center
-                font-bold uppercase tracking-widest
-                rounded-xl transition-colors duration-300
+                font-semibold tracking-wide
+                rounded-lg transition-colors duration-150
                 disabled:opacity-40 disabled:cursor-not-allowed
                 ${className}
             `}
             {...props}
         >
-            {/* Hover sweep shine */}
-            <span
-                aria-hidden
-                className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/15 to-transparent opacity-0 group-hover:opacity-100 group-hover:animate-sweep"
-            />
-            {/* Active border trace */}
-            <span className="absolute inset-0 rounded-xl border border-white opacity-0 group-active:opacity-30 transition-opacity duration-150" />
             {/* Loading spinner */}
             {loading && (
                 <svg className="animate-spin h-3 w-3 mr-2" viewBox="0 0 24 24" fill="none">

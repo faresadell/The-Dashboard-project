@@ -50,9 +50,9 @@ const Kbd = ({ children }) => (
     <span
         className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded text-[10px] font-mono font-bold border"
         style={{
-            background: 'rgba(0,255,255,0.06)',
-            borderColor: 'rgba(0,255,255,0.2)',
-            color: '#00ffff',
+            background: 'rgba(34,211,238,0.06)',
+            borderColor: 'rgba(34,211,238,0.2)',
+            color: '#22d3ee',
             boxShadow: 'inset 0 -1px 0 rgba(0,0,0,0.3)',
         }}
     >
@@ -109,8 +109,8 @@ export default function ShortcutCheatsheet() {
                 className="w-full max-w-3xl max-h-[85vh] overflow-y-auto custom-scrollbar rounded-xl p-6"
                 style={{
                     background: 'linear-gradient(135deg, rgba(15,30,40,0.96), rgba(10,20,28,0.98))',
-                    border: '1px solid rgba(0,255,255,0.15)',
-                    boxShadow: '0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(0,255,255,0.05)',
+                    border: '1px solid rgba(34,211,238,0.15)',
+                    boxShadow: '0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(34,211,238,0.05)',
                 }}
             >
                 {/* Header */}
@@ -118,15 +118,15 @@ export default function ShortcutCheatsheet() {
                     <div className="flex items-center gap-2.5">
                         <div
                             className="p-1.5 rounded-md"
-                            style={{ background: 'rgba(0,255,255,0.1)', border: '1px solid rgba(0,255,255,0.2)' }}
+                            style={{ background: 'rgba(34,211,238,0.1)', border: '1px solid rgba(34,211,238,0.2)' }}
                         >
-                            <Keyboard className="h-4 w-4" style={{ color: '#00ffff' }} />
+                            <Keyboard className="h-4 w-4" style={{ color: '#22d3ee' }} />
                         </div>
                         <h2
                             className="text-sm font-black text-white uppercase tracking-wider"
-                            style={{ fontFamily: 'Syne, sans-serif' }}
+                            style={{ fontFamily: 'Inter, system-ui, sans-serif' }}
                         >
-                            Keyboard <span style={{ color: '#00ffff' }}>Shortcuts</span>
+                            Keyboard <span style={{ color: '#22d3ee' }}>Shortcuts</span>
                         </h2>
                     </div>
                     <button

@@ -3,10 +3,10 @@ import { motion } from 'framer-motion';
 import useCountUp from '../../hooks/useCountUp';
 
 const getColor = (v) => {
-    if (v > 80) return '#00ff88';
-    if (v > 50) return '#00ffff';
+    if (v > 80) return '#34d399';
+    if (v > 50) return '#22d3ee';
     if (v > 20) return '#ff9900';
-    return '#ff0055';
+    return '#f43f5e';
 };
 
 const getStatus = (v) => {
@@ -87,7 +87,7 @@ const UptimeGauge = ({ value = 100 }) => {
                     {trend !== 0 && (
                         <span
                             className="text-[8px] font-bold mt-0.5"
-                            style={{ color: trend > 0 ? '#00ff88' : '#ff6a00' }}
+                            style={{ color: trend > 0 ? '#34d399' : '#fb923c' }}
                         >
                             {trend > 0 ? '▲' : '▼'}
                         </span>

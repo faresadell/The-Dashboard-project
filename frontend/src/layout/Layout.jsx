@@ -24,7 +24,7 @@ const EnvSwitcher = () => {
     return (
         <div
             className="flex items-center gap-0.5 rounded-xl p-0.5 relative"
-            style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(255,255,255,0.08)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.04)' }}
+            style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(255,255,255,0.08)', }}
             title="Scope filter — restricts Targets view by environment"
         >
             {ENVS.map(e => {
@@ -33,7 +33,6 @@ const EnvSwitcher = () => {
                     <motion.button
                         key={e.id}
                         onClick={() => setActiveEnv(e.id)}
-                        whileHover={{ y: -1 }}
                         whileTap={{ scale: 0.95 }}
                         className={`relative px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider transition-colors ${
                             isActive ? 'text-cyan-200' : 'text-gray-500 hover:text-gray-200'
@@ -44,7 +43,7 @@ const EnvSwitcher = () => {
                                 layoutId="env-switcher-active"
                                 transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                                 className="absolute inset-0 rounded-lg"
-                                style={{ background: 'linear-gradient(135deg, rgba(0,240,255,0.18), rgba(77,189,177,0.10))', border: '1px solid rgba(0,240,255,0.35)', boxShadow: '0 0 16px rgba(0,240,255,0.18)' }}
+                                style={{ background: 'rgba(34,211,238,0.12)', border: '1px solid rgba(34,211,238,0.3)' }}
                             />
                         )}
                         <span className="relative z-10">{e.label}</span>
@@ -60,9 +59,9 @@ const HealthPill = ({ label, healthy }) => (
     <motion.div
         layout
         animate={{
-            backgroundColor: healthy ? 'rgba(0,255,157,0.07)' : 'rgba(255,45,111,0.09)',
-            borderColor:     healthy ? 'rgba(0,255,157,0.25)' : 'rgba(255,45,111,0.35)',
-            color:           healthy ? '#5dffb8' : '#ff6f9c',
+            backgroundColor: healthy ? 'rgba(52,211,153,0.07)' : 'rgba(255,45,111,0.09)',
+            borderColor:     healthy ? 'rgba(52,211,153,0.25)' : 'rgba(255,45,111,0.35)',
+            color:           healthy ? '#6ee7b7' : '#fb7185',
         }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         className="flex items-center gap-2 pl-2.5 pr-3 py-1.5 rounded-full border text-[10px] font-bold uppercase tracking-wider"
@@ -104,20 +103,13 @@ const TopBar = ({ onQuickScan, isScanning }) => {
     return (
         <div
             className="h-14 px-6 flex items-center gap-4 shrink-0 relative z-10"
-            style={{
-                background: 'linear-gradient(180deg, rgba(8,18,26,0.82), rgba(8,18,26,0.6))',
-                backdropFilter: 'blur(18px) saturate(1.4)',
-                WebkitBackdropFilter: 'blur(18px) saturate(1.4)',
-                borderBottom: '1px solid rgba(255,255,255,0.06)',
-                boxShadow: '0 10px 30px -20px rgba(0,0,0,0.8)',
-            }}
+            style={{ background: 'rgba(10,22,29,0.85)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(255,255,255,0.07)' }}
         >
-            <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-px" style={{ background: 'linear-gradient(90deg, transparent, rgba(0,240,255,0.35), transparent)' }} />
             {/* Command palette trigger — opens the real ⌘K palette */}
             <button
                 type="button"
                 onClick={openPalette}
-                className="group flex items-center gap-2.5 flex-1 max-w-md bg-white/[0.04] border border-white/10 rounded-xl px-3.5 py-2 hover:border-cyan-400/50 hover:bg-white/[0.07] hover:shadow-[0_0_24px_-6px_rgba(0,240,255,0.35)] transition-all duration-300 text-left"
+                className="group flex items-center gap-2.5 flex-1 max-w-md bg-white/[0.04] border border-white/10 rounded-xl px-3.5 py-2 hover:border-cyan-400/50 hover:bg-white/[0.07] transition-all duration-300 text-left"
                 title="Open command palette"
             >
                 <Search className="h-4 w-4 text-gray-500 group-hover:text-cyan-300 transition-colors shrink-0" />

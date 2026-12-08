@@ -1,9 +1,18 @@
-.PHONY: help up down lite logs backend-test frontend-dev frontend-build lint format
+.PHONY: setup help up down lite logs backend-test frontend-dev frontend-build lint format
 
 help:            ## Show this help
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  \033[36m%-16s\033[0m %s\n", $$1, $$2}'
 
+setup:           ## Create .env with freshly generated secrets (won't overwrite)
+	@test -f .env && echo ".env already exists - leaving it alone" || ( \
+	  cp .env.example .env && \
+	  JWT=$$(python3 -c "import secrets;print(secrets.token_urlsafe(48))") && \
+	  KEY=$$(python3 -c "import base64,os;print(base64.urlsafe_b64encode(os.urandom(32)).decode())") && \
+	  sed -i.bak "s|^JWT_SECRET=.*|JWT_SECRET=$$JWT|; s|^CREDENTIAL_ENCRYPTION_KEY=.*|CREDENTIAL_ENCRYPTION_KEY=$$KEY|" .env && rm -f .env.bak && \
+	  echo "Created .env with new secrets" )
+
 up:              ## Start the full stack (docker compose)
+	@docker network inspect the-dashboard-project-_lab_network >/dev/null 2>&1 || docker network create the-dashboard-project-_lab_network
 	docker compose up -d --build
 
 lite:            ## Start the lightweight stack

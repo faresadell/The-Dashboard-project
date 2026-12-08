@@ -6,9 +6,9 @@ import { dashboardService } from '../../services/api';
 import { backdrop as backdropV, drawerRight } from '../../lib/motion';
 
 const SEV_COLOR = {
-    critical: '#ff0055',
-    high:     '#ff6a00',
-    medium:   '#ffaa00',
+    critical: '#f43f5e',
+    high:     '#fb923c',
+    medium:   '#fbbf24',
     low:      '#00aaff',
     info:     '#94a3b8',
 };
@@ -49,7 +49,7 @@ export default function RiskBreakdownDrawer({ scanId, vulnCount = null, onClose 
     // the bars fill 0–100% relative to the largest contributor.
     const maxContribution = Math.max(0.0001, ...breakdown.map(b => b.contribution || 0));
 
-    const scoreColor = score >= 80 ? '#ff0055' : score >= 60 ? '#ff6a00' : score >= 30 ? '#ffaa00' : '#00ff88';
+    const scoreColor = score >= 80 ? '#f43f5e' : score >= 60 ? '#fb923c' : score >= 30 ? '#fbbf24' : '#34d399';
 
     return (
         <AnimatePresence>
@@ -84,7 +84,7 @@ export default function RiskBreakdownDrawer({ scanId, vulnCount = null, onClose 
                 className="fixed right-0 top-0 bottom-0 z-50 flex flex-col w-full max-w-[480px]"
                 style={{
                     background: 'linear-gradient(180deg, rgba(15,30,40,0.98), rgba(10,20,28,0.99))',
-                    borderLeft: '1px solid rgba(0,255,255,0.15)',
+                    borderLeft: '1px solid rgba(34,211,238,0.15)',
                     boxShadow: '-12px 0 40px rgba(0,0,0,0.6)',
                 }}
             >

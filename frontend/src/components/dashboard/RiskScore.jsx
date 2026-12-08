@@ -30,9 +30,9 @@ const RiskScore = ({ score = 0, scanId = null }) => {
     else if (safeScore >= 20) label = 'Poor';
 
     const color =
-        safeScore >= 70 ? '#00ff88' :
-        safeScore >= 40 ? '#ffaa00' :
-        '#ff0055';
+        safeScore >= 70 ? '#34d399' :
+        safeScore >= 40 ? '#fbbf24' :
+        '#f43f5e';
 
     return (
         <div className="glass-card p-5 flex flex-col items-center justify-center relative overflow-hidden animate-fade-in">

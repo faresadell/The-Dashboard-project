@@ -48,7 +48,7 @@ function CreateUserModal({ onClose, onCreated }) {
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
             <div
                 className="w-96 rounded-xl p-6 space-y-4"
-                style={{ background: 'rgba(10,24,32,0.98)', border: '1px solid rgba(0,255,255,0.15)' }}
+                style={{ background: 'rgba(10,24,32,0.98)', border: '1px solid rgba(34,211,238,0.15)' }}
             >
                 <h2 className="text-sm font-black uppercase tracking-widest text-white">New User</h2>
 
@@ -85,7 +85,7 @@ function CreateUserModal({ onClose, onCreated }) {
                     <button
                         onClick={submit} disabled={loading}
                         className="text-xs px-4 py-2 rounded-lg font-bold transition-colors"
-                        style={{ background: 'rgba(0,255,255,0.1)', border: '1px solid rgba(0,255,255,0.3)', color: '#00ffff' }}
+                        style={{ background: 'rgba(34,211,238,0.1)', border: '1px solid rgba(34,211,238,0.3)', color: '#22d3ee' }}
                     >
                         {loading ? 'Creating…' : 'Create'}
                     </button>
@@ -166,7 +166,7 @@ function UserProfileModal({ user, onClose }) {
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 px-4" onClick={onClose}>
             <div
                 className="w-full max-w-lg rounded-xl overflow-hidden"
-                style={{ background: 'rgba(10,24,32,0.98)', border: '1px solid rgba(0,255,255,0.18)' }}
+                style={{ background: 'rgba(10,24,32,0.98)', border: '1px solid rgba(34,211,238,0.18)' }}
                 onClick={e => e.stopPropagation()}
             >
                 {/* Header */}
@@ -184,12 +184,12 @@ function UserProfileModal({ user, onClose }) {
                             src={avatarUrl}
                             alt=""
                             className="h-16 w-16 rounded-full object-cover flex-shrink-0"
-                            style={{ border: '2px solid rgba(0,255,255,0.3)' }}
+                            style={{ border: '2px solid rgba(34,211,238,0.3)' }}
                         />
                     ) : (
                         <div
                             className="h-16 w-16 rounded-full flex items-center justify-center text-xl font-black flex-shrink-0"
-                            style={{ background: 'rgba(0,255,255,0.15)', color: '#00ffff', border: '2px solid rgba(0,255,255,0.3)' }}
+                            style={{ background: 'rgba(34,211,238,0.15)', color: '#22d3ee', border: '2px solid rgba(34,211,238,0.3)' }}
                         >
                             {initial}
                         </div>
@@ -329,12 +329,12 @@ function UserRow({ u, currentUserId, onRefresh, onError, onOpenProfile }) {
                                 src={avatarUrl}
                                 alt=""
                                 className="h-7 w-7 rounded-full object-cover flex-shrink-0"
-                                style={{ border: '1px solid rgba(0,255,255,0.25)' }}
+                                style={{ border: '1px solid rgba(34,211,238,0.25)' }}
                             />
                         ) : (
                             <div
                                 className="h-7 w-7 rounded-full flex items-center justify-center text-[10px] font-black flex-shrink-0"
-                                style={{ background: 'rgba(0,255,255,0.1)', color: '#00ffff', border: '1px solid rgba(0,255,255,0.2)' }}
+                                style={{ background: 'rgba(34,211,238,0.1)', color: '#22d3ee', border: '1px solid rgba(34,211,238,0.2)' }}
                             >
                                 {initial}
                             </div>
@@ -408,7 +408,7 @@ function UserRow({ u, currentUserId, onRefresh, onError, onOpenProfile }) {
                                         right: roleMenuPos.right,
                                         zIndex: 9999,
                                         background: 'rgba(10,24,32,0.98)',
-                                        border: '1px solid rgba(0,255,255,0.25)',
+                                        border: '1px solid rgba(34,211,238,0.25)',
                                         minWidth: 160,
                                         backdropFilter: 'blur(8px)',
                                     }}
@@ -512,7 +512,7 @@ function AuditLogPanel() {
                 <div key={entry.id} className="flex items-start gap-3 px-3 py-2 rounded-lg hover:bg-white/[0.02]">
                     <span
                         className="mt-0.5 text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded flex-shrink-0"
-                        style={{ background: 'rgba(0,255,255,0.08)', color: '#00ffff', border: '1px solid rgba(0,255,255,0.15)' }}
+                        style={{ background: 'rgba(34,211,238,0.08)', color: '#22d3ee', border: '1px solid rgba(34,211,238,0.15)' }}
                     >
                         {entry.action}
                     </span>
@@ -570,7 +570,7 @@ export default function UserManagementPage() {
                     </h2>
                     <span
                         className="text-[9px] font-bold px-2 py-0.5 rounded-full"
-                        style={{ background: 'rgba(0,255,255,0.08)', color: '#00ffff', border: '1px solid rgba(0,255,255,0.15)' }}
+                        style={{ background: 'rgba(34,211,238,0.08)', color: '#22d3ee', border: '1px solid rgba(34,211,238,0.15)' }}
                     >
                         {users.length} users
                     </span>
@@ -586,7 +586,7 @@ export default function UserManagementPage() {
                     <button
                         onClick={() => setShowCreate(true)}
                         className="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg transition-colors"
-                        style={{ background: 'rgba(0,255,255,0.1)', border: '1px solid rgba(0,255,255,0.25)', color: '#00ffff' }}
+                        style={{ background: 'rgba(34,211,238,0.1)', border: '1px solid rgba(34,211,238,0.25)', color: '#22d3ee' }}
                     >
                         <Plus className="h-3.5 w-3.5" />
                         New User
@@ -606,7 +606,7 @@ export default function UserManagementPage() {
                     >
                         {t.label}
                         {activeSubTab === t.id && (
-                            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full" />
+                            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-cyan-400 rounded-full" />
                         )}
                     </button>
                 ))}
@@ -642,7 +642,7 @@ export default function UserManagementPage() {
                     ) : (
                         <table className="w-full text-left">
                             <thead>
-                                <tr style={{ background: 'rgba(0,255,255,0.03)', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+                                <tr style={{ background: 'rgba(34,211,238,0.03)', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
                                     <th className="px-4 py-3 text-[9px] font-black uppercase tracking-widest text-gray-600">User</th>
                                     <th className="px-4 py-3 text-[9px] font-black uppercase tracking-widest text-gray-600">Role</th>
                                     <th className="px-4 py-3 text-[9px] font-black uppercase tracking-widest text-gray-600">Status</th>

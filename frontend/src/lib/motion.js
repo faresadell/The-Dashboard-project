@@ -90,7 +90,7 @@ export const hoverLift = {
     whileTap:   { scale: 0.98 },
 };
 
-export const hoverGlow = (color = '0,255,255') => ({
+export const hoverGlow = (color = '34,211,238') => ({
     whileHover: {
         y: -2,
         boxShadow: `0 12px 40px rgba(${color},0.18), 0 0 0 1px rgba(${color},0.35)`,

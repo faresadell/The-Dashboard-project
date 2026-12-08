@@ -24,6 +24,7 @@ from pydantic import BaseModel, Field, field_validator
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.core.audit import log_action
 from app.core.database import get_db
 from app.core.rate_limit import login_limiter
@@ -154,7 +155,7 @@ def _ensure_seed_admin(db: Session) -> None:
     The random password is printed to stdout so ops can capture it from logs.
     """
     if db.query(User).count() == 0:
-        password = _generate_password()
+        password = settings.DEFAULT_ADMIN_PASSWORD or _generate_password()
         admin = User(
             email="admin@local",
             password_hash=hash_password(password),
@@ -168,7 +169,7 @@ def _ensure_seed_admin(db: Session) -> None:
             f"\n{'='*60}\n"
             f"  FIRST-RUN ADMIN ACCOUNT CREATED\n"
             f"  Email:    admin@local\n"
-            f"  Password: {password}\n"
+            f"  Password: {'(DEFAULT_ADMIN_PASSWORD from .env)' if settings.DEFAULT_ADMIN_PASSWORD else password}\n"
             f"  CHANGE THIS PASSWORD IMMEDIATELY.\n"
             f"{'='*60}\n",
             flush=True,
@@ -181,6 +182,9 @@ def _ensure_seed_admin(db: Session) -> None:
 def login(body: LoginRequest, request: Request, db: Session = Depends(get_db)):
     """Issue a JWT on successful credential verification."""
     # Brute-force guard: 429 once too many failures were recorded for this ip+email
+    # Shorthand: "admin" -> "admin@local"
+    if "@" not in body.email:
+        body.email = f"{body.email.strip()}@local"
     login_limiter.check(request, body.email)
 
     # Seed admin on first call if DB is empty

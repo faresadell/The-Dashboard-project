@@ -253,8 +253,8 @@ export default function CommandPalette() {
                 className="w-full max-w-2xl rounded-xl overflow-hidden flex flex-col"
                 style={{
                     background: 'linear-gradient(135deg, rgba(15,30,40,0.98), rgba(10,20,28,0.99))',
-                    border: '1px solid rgba(0,255,255,0.2)',
-                    boxShadow: '0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(0,255,255,0.05)',
+                    border: '1px solid rgba(34,211,238,0.2)',
+                    boxShadow: '0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(34,211,238,0.05)',
                     maxHeight: '70vh',
                 }}
             >
@@ -323,7 +323,7 @@ export default function CommandPalette() {
                                             className={`w-full flex items-center gap-3 px-4 py-2 text-left transition-colors ${
                                                 isActive ? 'bg-cyan-400/10' : 'hover:bg-white/[0.02]'
                                             }`}
-                                            style={isActive ? { borderLeft: '2px solid #00ffff' } : { borderLeft: '2px solid transparent' }}
+                                            style={isActive ? { borderLeft: '2px solid #22d3ee' } : { borderLeft: '2px solid transparent' }}
                                         >
                                             <span className={`shrink-0 ${isActive ? 'text-cyan-400' : 'text-gray-500'}`}>
                                                 {item.icon}

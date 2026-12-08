@@ -1,3 +1,4 @@
+import { WS_URL } from '../services/api';
 import { createContext, useContext, useEffect, useReducer, useRef, useCallback } from 'react';
 import { useAuth } from './AuthContext';
 
@@ -97,7 +98,7 @@ export const RealTimeProvider = ({ children }) => {
             dispatch({ type: 'SET_CONNECTED', payload: false });
             return;
         }
-        const base = import.meta.env.VITE_WS_URL || 'wss://localhost/ws/logs';
+        const base = WS_URL;
         const ws = new WebSocket(`${base}${base.includes('?') ? '&' : '?'}token=${encodeURIComponent(token)}`);
         socketRef.current = ws;
 
