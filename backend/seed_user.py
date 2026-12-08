@@ -10,6 +10,7 @@ from datetime import datetime
 from sqlalchemy import select as _select
 
 from app.core.database import async_session_maker
+from app.core.config import settings
 from app.core.security import hash_password
 from app.models.user import User, UserRole
 from app.models.scan import (
@@ -23,13 +24,13 @@ async def seed_admin(db):
         admin = User(
             id=str(uuid.uuid4()),
             email='admin@local',
-            password_hash=hash_password('Admin#159'),
+            password_hash=hash_password(settings.DEFAULT_ADMIN_PASSWORD),
             role=UserRole.ADMIN,
             force_password_change=True,
         )
         db.add(admin)
         await db.commit()
-        print("Seeded admin@local / Admin#159")
+        print("Seeded admin@local (password = DEFAULT_ADMIN_PASSWORD; change required on first login)")
     else:
         print("Admin already exists — skipped.")
 

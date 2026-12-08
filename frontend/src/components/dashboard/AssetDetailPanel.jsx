@@ -87,18 +87,18 @@ const AssetDetailPanel = ({ node, onClose }) => {
                     <div
                         className="rounded-lg p-3 flex items-center gap-3"
                         style={{
-                            background: 'rgba(0,255,136,0.08)',
-                            border: '1px solid rgba(0,255,136,0.35)',
-                            boxShadow: '0 0 16px rgba(0,255,136,0.12) inset',
+                            background: 'rgba(52,211,153,0.08)',
+                            border: '1px solid rgba(52,211,153,0.35)',
+                            boxShadow: '0 0 16px rgba(52,211,153,0.12) inset',
                         }}
                     >
                         <span
                             className="flex items-center justify-center rounded-full font-black"
                             style={{
                                 width: 28, height: 28,
-                                background: '#00ff88',
+                                background: '#34d399',
                                 color: '#022e1a',
-                                boxShadow: '0 0 12px rgba(0,255,136,0.6)',
+                                boxShadow: '0 0 12px rgba(52,211,153,0.6)',
                             }}
                             aria-label="Secure device"
                         >✓</span>
@@ -130,16 +130,16 @@ const AssetDetailPanel = ({ node, onClose }) => {
                                 label: 'Risk Score',
                                 value: `${Math.round(details.risk_score)}%`,
                                 mono: false,
-                                color: details.risk_score >= 75 ? '#ff0055' : details.risk_score >= 50 ? '#ff6a00' : '#ffaa00',
+                                color: details.risk_score >= 75 ? '#f43f5e' : details.risk_score >= 50 ? '#fb923c' : '#fbbf24',
                             },
                             details?.criticality && {
                                 label: 'Criticality',
                                 value: details.criticality,
                                 mono: false,
-                                color: details.criticality === 'CRITICAL' ? '#ff0055'
-                                     : details.criticality === 'HIGH'     ? '#ff6a00'
-                                     : details.criticality === 'MEDIUM'   ? '#ffaa00'
-                                     : '#00ff88',
+                                color: details.criticality === 'CRITICAL' ? '#f43f5e'
+                                     : details.criticality === 'HIGH'     ? '#fb923c'
+                                     : details.criticality === 'MEDIUM'   ? '#fbbf24'
+                                     : '#34d399',
                             },
                             details?.status && { label: 'Status', value: details.status, mono: false, capitalize: true },
                             details?.zone   && { label: 'Zone',   value: details.zone,   mono: true  },

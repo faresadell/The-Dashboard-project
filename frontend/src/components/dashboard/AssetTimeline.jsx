@@ -53,7 +53,7 @@ export default function AssetTimeline({ assetId }) {
                     bottom: 0,
                     left: 6,
                     width: 1,
-                    background: 'rgba(0,255,255,0.25)',
+                    background: 'rgba(34,211,238,0.25)',
                 }}
             />
             {events.map((ev, i) => (
@@ -72,8 +72,8 @@ export default function AssetTimeline({ assetId }) {
                             width: 12,
                             height: 12,
                             borderRadius: '50%',
-                            background: '#00ffff',
-                            boxShadow: '0 0 8px rgba(0,255,255,0.6)',
+                            background: '#22d3ee',
+                            boxShadow: '0 0 8px rgba(34,211,238,0.6)',
                         }}
                     />
                     <time style={{ color: '#7e8fa3', fontSize: 11 }}>

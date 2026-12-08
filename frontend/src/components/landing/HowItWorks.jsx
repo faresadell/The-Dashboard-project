@@ -144,7 +144,7 @@ export default function HowItWorks() {
                 </div>
 
                 <div className="pointer-events-none absolute -inset-px rounded-2xl"
-                     style={{ boxShadow: '0 0 80px -10px rgba(0,255,255,0.18)' }} />
+                     style={{ boxShadow: '0 0 80px -10px rgba(34,211,238,0.18)' }} />
             </motion.div>
         </SectionContainer>
     );

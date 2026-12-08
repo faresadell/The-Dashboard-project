@@ -23,20 +23,22 @@ export default function EmptyState({
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="glass-pro"
             style={{
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
                 textAlign: 'center',
-                padding: '2.5rem 1rem',
-                color: '#7e8fa3',
+                padding: '2.75rem 1.25rem',
+                color: '#8b9bb2',
+                borderStyle: 'dashed',
             }}
         >
             <motion.div
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
-                style={{ fontSize: '2.5rem', marginBottom: '0.75rem' }}
+                style={{ fontSize: '2.5rem', marginBottom: '0.75rem', filter: 'drop-shadow(0 0 18px rgba(34,211,238,.35))' }}
             >
                 {icon}
             </motion.div>

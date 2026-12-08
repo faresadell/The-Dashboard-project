@@ -27,8 +27,8 @@ export default function NotFoundPage() {
                 </motion.div>
                 <motion.h1
                     variants={staggerItem}
-                    className="font-display font-extrabold text-gradient leading-none"
-                    style={{ fontSize: 'clamp(96px, 22vw, 180px)' }}
+                    className="font-semibold text-white/15 leading-none tracking-tight"
+                    style={{ fontSize: 'clamp(88px, 20vw, 160px)' }}
                 >
                     404
                 </motion.h1>

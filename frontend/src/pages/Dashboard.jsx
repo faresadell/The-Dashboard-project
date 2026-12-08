@@ -219,9 +219,8 @@ const Dashboard = () => {
                 className="flex flex-wrap items-end justify-between gap-3 mb-6"
             >
                 <div>
-                    <p className="eyebrow mb-1.5">Node // Real-time</p>
-                    <h1 className="page-title text-3xl text-white leading-none">
-                        Security <span className="text-gradient">Ops</span>
+                                        <h1 className="page-title text-2xl text-white leading-tight">
+                        Security Operations
                     </h1>
                     <p className="mt-2 text-sm text-gray-400">
                         {new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}
@@ -232,14 +231,13 @@ const Dashboard = () => {
                     role="status"
                     className="px-4 py-2 rounded-full flex items-center gap-2.5 text-[11px] font-bold tracking-wider"
                     style={{
-                        background: isScanning ? 'rgba(0,240,255,0.08)' : 'rgba(0,255,157,0.07)',
-                        border:     isScanning ? '1px solid rgba(0,240,255,0.35)' : '1px solid rgba(0,255,157,0.28)',
-                        color:      isScanning ? '#7ffcff' : '#5dffb8',
-                        boxShadow:  isScanning ? '0 0 28px -8px rgba(0,240,255,0.6)' : 'none',
+                        background: isScanning ? 'rgba(34,211,238,0.08)' : 'rgba(52,211,153,0.08)',
+                        border:     isScanning ? '1px solid rgba(34,211,238,0.3)' : '1px solid rgba(52,211,153,0.25)',
+                        color:      isScanning ? '#67e8f9' : '#6ee7b7',
                     }}
                 >
-                    <span className="live-dot" style={isScanning ? { background: '#00f0ff' } : undefined} />
-                    {isScanning ? 'ACTIVE ORCHESTRATION' : 'MONITORING'}
+                    <span className="live-dot" style={isScanning ? { background: '#22d3ee' } : undefined} />
+                    {isScanning ? 'Scan in progress' : 'Monitoring'}
                 </div>
             </motion.div>
 

@@ -71,3 +71,8 @@ backend/report.html
 # Vite temp files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Local artifacts
+test.db
+*.db
+coverage/

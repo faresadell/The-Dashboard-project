@@ -7,7 +7,7 @@ Please **do not** open a public issue. Contact the maintainers privately
 (GitHub: open a *Security advisory* on this repository) with steps to reproduce.
 
 ## Secrets
-Never commit `.env` files. Copy `backend/.env.example` to `backend/.env` and
+Never commit `.env` files. Run `make setup` (or copy `.env.example` to `.env`) and
 fill in your own values. If a secret is ever committed, rotate it immediately.
 
 ## Hardening already in place

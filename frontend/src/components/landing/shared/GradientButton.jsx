@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
 const BASE =
-    'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyber-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-cyber-bg';
+    'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyber-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-cyber-bg';
 
 const SIZES = {
     md: 'px-5 py-2.5 text-sm',
@@ -12,9 +12,9 @@ const SIZES = {
 
 const VARIANTS = {
     primary:
-        'text-cyber-bg bg-gradient-to-r from-cyber-accent via-cyber-teal to-cyber-accent bg-[length:200%_100%] hover:bg-[position:100%_0] shadow-neon',
+        'text-[#04202a] bg-cyan-400 hover:bg-cyan-300',
     secondary:
-        'text-white/90 bg-white/[0.04] border border-white/15 hover:border-cyber-accent/60 hover:text-cyber-accent backdrop-blur',
+        'text-white/90 bg-white/[0.04] border border-white/15 hover:border-cyan-400/60 hover:text-cyan-300',
     ghost:
         'text-white/80 hover:text-cyber-accent',
 };

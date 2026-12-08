@@ -16,9 +16,9 @@ export const GaugeRing = ({ score = 0, max = 100, size = 200, label = 'SCORE', c
     const animFrameRef = useRef(0);
 
     const resolvedColor = color || (
-        score >= 70 ? '#00ff88' :
-        score >= 40 ? '#ffaa00' :
-        '#ff0055'
+        score >= 70 ? '#34d399' :
+        score >= 40 ? '#fbbf24' :
+        '#f43f5e'
     );
 
     useEffect(() => {
@@ -79,11 +79,11 @@ export const GaugeRing = ({ score = 0, max = 100, size = 200, label = 'SCORE', c
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
 
-            ctx.font = `900 ${Math.floor(size * 0.22)}px Syne, sans-serif`;
+            ctx.font = `900 ${Math.floor(size * 0.22)}px Inter, system-ui, sans-serif`;
             ctx.fillStyle = resolvedColor;
             ctx.fillText(Math.round(currentScore), cx, cy - 8);
 
-            ctx.font = `600 ${Math.floor(size * 0.07)}px Outfit, sans-serif`;
+            ctx.font = `600 ${Math.floor(size * 0.07)}px Inter, sans-serif`;
             ctx.fillStyle = 'rgba(255,255,255,0.4)';
             ctx.fillText(label, cx, cy + Math.floor(size * 0.14));
         };

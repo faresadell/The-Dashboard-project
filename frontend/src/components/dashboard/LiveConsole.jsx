@@ -1,3 +1,4 @@
+import { API_URL } from '../../services/api';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { TerminalSquare, X, Minimize2, Maximize2, Trash2, ChevronsDown, Copy, Check } from 'lucide-react';
@@ -91,7 +92,7 @@ const LiveConsole = () => {
         // 2) Try to attach a WebSocket for real logs; failures are non-fatal.
         let ws = null;
         try {
-            const apiBase = (import.meta.env.VITE_API_URL || 'https://localhost/api/v1')
+            const apiBase = API_URL
                 .replace(/^http/, 'ws')
                 .replace(/\/api\/v\d+\/?$/, '');
             ws = new WebSocket(`${apiBase}/ws/logs`);

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
 import { Bug, AlertTriangle, Shield, CheckCircle, XCircle, ExternalLink, Code, Loader2, Filter, Search, ChevronUp, ChevronDown, Bookmark, Trash2, Download, X as XIcon } from 'lucide-react';
 import { vulnerabilityService, labService, dashboardService } from '../../services/api';
 import { useRealTime } from '../../context/RealTimeContext';
@@ -23,6 +24,10 @@ const SEV_COLORS_BAR = {
     medium: 'bg-yellow-400',
     low: 'bg-blue-400',
     info: 'bg-gray-500',
+};
+
+const SEV_GLOW = {
+    critical: '239,68,68', high: '249,115,22', medium: '234,179,8', low: '96,165,250', info: '107,114,128',
 };
 
 // Compact labels for framework / compliance tags shown as row chips.
@@ -418,23 +423,41 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                             )}
                         </span>
                     </div>
-                    <div className="flex h-2 rounded-full overflow-hidden gap-0.5">
-                        {SEV_ORDER.map(sev => {
+                    <div className="flex h-2.5 rounded-full overflow-hidden gap-0.5 bg-white/5">
+                        {SEV_ORDER.map((sev, i) => {
                             const pct = ((sevCounts[sev] || 0) / total) * 100;
                             if (pct === 0) return null;
                             return (
-                                <div key={sev} className={`h-full ${SEV_COLORS_BAR[sev]} transition-all duration-700`}
-                                    style={{ width: `${pct}%` }} title={`${sev}: ${sevCounts[sev] || 0}`} />
+                                <motion.div key={sev} className={`h-full ${SEV_COLORS_BAR[sev]}`}
+                                    initial={{ width: 0 }}
+                                    animate={{ width: `${pct}%` }}
+                                    transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1], delay: i * 0.04 }}
+                                    title={`${sev}: ${sevCounts[sev] || 0}`} />
                             );
                         })}
                     </div>
-                    <div className="flex gap-3 flex-wrap">
-                        {SEV_ORDER.filter(s => sevCounts[s]).map(sev => (
-                            <div key={sev} className="flex items-center gap-1">
-                                <div className={`h-2 w-2 rounded-full ${SEV_COLORS_BAR[sev]}`} />
-                                <span className="text-[10px] font-mono text-gray-500 capitalize">{sev} ({sevCounts[sev]})</span>
-                            </div>
-                        ))}
+                    <div className="flex gap-2 flex-wrap pt-1">
+                        {SEV_ORDER.filter(s => sevCounts[s]).map(sev => {
+                            const active = filter.severity === sev;
+                            return (
+                                <button
+                                    key={sev}
+                                    type="button"
+                                    onClick={() => setFilter(f => ({ ...f, severity: f.severity === sev ? '' : sev }))}
+                                    aria-pressed={active}
+                                    title={active ? 'Clear severity filter' : `Show only ${sev}`}
+                                    className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border transition-all hover:-translate-y-px"
+                                    style={{
+                                        borderColor: active ? `rgba(${SEV_GLOW[sev]},0.7)` : 'rgba(255,255,255,0.08)',
+                                        background: active ? `rgba(${SEV_GLOW[sev]},0.15)` : 'rgba(255,255,255,0.03)',
+                                    }}
+                                >
+                                    <span className={`h-2 w-2 rounded-full ${SEV_COLORS_BAR[sev]}`} />
+                                    <span className="text-[11px] font-mono text-gray-300 capitalize">{sev}</span>
+                                    <span className="text-[11px] font-mono font-bold text-white">{sevCounts[sev]}</span>
+                                </button>
+                            );
+                        })}
                     </div>
                 </div>
             )}
@@ -639,7 +662,7 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
             {/* ── Bulk action toolbar ──────────────────────────────────── */}
             {selectedIds.size > 0 && (
                 <div className="sticky top-0 z-20 flex items-center gap-2 flex-wrap px-4 py-2.5 rounded-xl border border-cyan-400/20 backdrop-blur-md"
-                    style={{ background: 'rgba(0,255,255,0.05)' }}>
+                    style={{ background: 'rgba(34,211,238,0.05)' }}>
                     <span className="text-xs font-black text-cyan-400 tabular-nums shrink-0">
                         {selectedIds.size} selected
                     </span>
@@ -700,7 +723,7 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
 
             {/* Vulnerabilities List */}
             <div className="space-y-3">
-                {displayed.map((vuln) => {
+                {displayed.map((vuln, rowIndex) => {
                     const sevKey = (vuln.severity || 'info').toLowerCase();
                     const cveId = vuln.cve_id || vuln.type?.match(/CVE-\d{4}-\d+/)?.[0];
                     // Phase 6.3 row annotations.
@@ -715,8 +738,11 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                     const lowConfidence = (vuln.confidence_score ?? 1) < 0.5;
                     const unconfirmed   = probeOutcome === false || lowConfidence;
                     return (
-                    <div
+                    <motion.div
                         key={vuln.id}
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.25, ease: [0.2, 0.8, 0.2, 1], delay: Math.min(rowIndex, 10) * 0.02 }}
                         onClick={() => handleOpenDrawer(vuln)}
                         className={`glass-card-interactive p-5 relative group border-l-4 ${SEV_BORDER[sevKey] || 'border-l-gray-700'} cursor-pointer`}
                     >
@@ -893,7 +919,7 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                                 </button>
                             </div>
                         </div>
-                    </div>
+                    </motion.div>
                     );
                 })}
             </div>
