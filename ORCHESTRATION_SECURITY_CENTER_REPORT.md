@@ -1915,7 +1915,7 @@ Lab credentials (e.g., "guest:guest") logged in plaintext; logs exposed via WebS
 
 ## References & Attribution
 
-All code paths, ORM models, API routes, and service architectures documented in this report reflect the actual production implementation as of May 24, 2026. The system is actively deployed and maintained by Omar Abdelaziz Kapil.
+All code paths, ORM models, API routes, and service architectures documented in this report reflect the actual production implementation as of May 24, 2026. The system is actively deployed and maintained by Mohamed Ezzat Ahmed.
 
 **Key Source Files**
 - Backend main: `backend/app/main.py`

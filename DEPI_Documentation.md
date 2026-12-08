@@ -31,7 +31,7 @@ description: Consolidated FYP documentation, figures, and references — updated
 | | |
 |---|---|
 | **Project Title** | Orchestration Security Center — An AI-Driven Dynamic Application Security Testing and Orchestration Platform for Small-to-Medium Enterprises |
-| **Student Name** | Omar Abdelaziz Kapil |
+| **Student Name** | Mohamed Ezzat Ahmed |
 | **Institution** | HITU (Higher Institute of Technology and Information) |
 | **Academic Year** | 2025–2026 |
 | **Supervisor** | [Supervisor Name] |
@@ -116,7 +116,7 @@ I hereby declare that this Final Year Project entitled "Orchestration Security C
 
 ## Approval / Certification
 
-This is to certify that the Final Year Project entitled "Orchestration Security Center — An AI-Driven Dynamic Application Security Testing and Orchestration Platform for Small-to-Medium Enterprises" submitted by Omar Abdelaziz Kapil has been examined and approved for the award of the degree.
+This is to certify that the Final Year Project entitled "Orchestration Security Center — An AI-Driven Dynamic Application Security Testing and Orchestration Platform for Small-to-Medium Enterprises" submitted by Mohamed Ezzat Ahmed has been examined and approved for the award of the degree.
 
 **Supervisor Signature:** ________________________
 
@@ -140,7 +140,7 @@ First and foremost, all praise and gratitude are due to God Almighty for grantin
 
 I extend my sincere gratitude to my supervisor, [Supervisor Name], for their invaluable guidance, constructive feedback, and continuous support throughout the development of this project. Their expertise in cybersecurity and software engineering provided the academic rigor this work required.
 
-I also wish to acknowledge the contributions of the entire Orchestration Security Center project team: Reem Amin (Backend/AI Sub-Leader), Rahma Ebrahem (Frontend Sub-Leader), Shahd Paher (Security Sub-Leader), Yousef Abdel Hady, Mohamed Shaban, Omnia Helmy, Mariz Ehap, Omar Tarek, Yosef Ali, and Mazin Alla. Each member played a vital role in bringing this platform to life.
+I also wish to acknowledge the contributions of the entire Orchestration Security Center project team: Amr Yasser Mohamed Shouib, Ahmed Ayman Mohamed Elhelawy, Mohamed Mahmoud Ibrahim, and Fares Adel Atta Ahmed. Each member played a vital role in bringing this platform to life.
 
 Finally, I thank the faculty and staff at HITU for providing a stimulating academic environment and the resources necessary to complete this work.
 
@@ -568,34 +568,35 @@ This chapter describes the development methodology, system architecture, require
 
 ### 3.2.1 Agile SDLC with Learning Integration
 
-The project adopts a modified Agile methodology with an integrated learning model, where each development phase is preceded by a structured learning sprint. This approach was necessitated by the team's diverse technical backgrounds and the project's requirement to integrate multiple unfamiliar technologies across four sub-teams.
+The project adopts a modified Agile methodology with an integrated learning model, where each development phase is preceded by a structured learning sprint. This approach was necessitated by the team's diverse technical backgrounds and the project's requirement to integrate multiple unfamiliar technologies across five work areas.
 
 The development follows four phases:
 
 **Phase 1 — Foundation & Learning (Weeks 1–4):**
-Each team member studied their assigned technologies through structured tutorials, hands-on exercises, and sub-leader-led teaching sessions. The phase concluded with learning demonstrations where each sub-team presented their understanding.
+Each team member studied their assigned technologies through structured tutorials, hands-on exercises, and owner-led teaching sessions. The phase concluded with learning demonstrations where each area presented their understanding.
 
 **Phase 2 — Core Development (Weeks 5–9):**
-Sub-teams developed their modules in isolation: Backend/AI Core (FastAPI, agent orchestrator, risk engine), Frontend/Visualization (React dashboard, D3.js topology), Security Engine (Nmap / Nuclei integration, scan pipeline), and DevOps/QA (Docker, CI/CD, testing).
+Work areas developed their modules in isolation: Backend/AI Core (FastAPI, agent orchestrator, risk engine), Frontend/Visualization (React dashboard, D3.js topology), Security Engine (Nmap / Nuclei integration, scan pipeline), and DevOps/QA (Docker, CI/CD, testing).
 
 **Phase 3 — Integration & Enhancement (Weeks 10–13):**
-All modules were integrated, bugs from cross-team dependencies were resolved, and enhancement features (RBAC + JWT auth, PDF report signing, Caddy TLS proxy, n8n SOAR webhook, ScopeGuard, compliance tagging, finding deduplication, hash-chained audit log, UI polish) were added. User Acceptance Testing was conducted with all eleven team members. *(updated 2026-05-24: enhancement list expanded to match shipped features.)*
+All modules were integrated, bugs from cross-team dependencies were resolved, and enhancement features (RBAC + JWT auth, PDF report signing, Caddy TLS proxy, n8n SOAR webhook, ScopeGuard, compliance tagging, finding deduplication, hash-chained audit log, UI polish) were added. User Acceptance Testing was conducted with all five team members. *(updated 2026-05-24: enhancement list expanded to match shipped features.)*
 
 **Phase 4 — Presentation & Finalization (Weeks 14–16):**
 Final testing, documentation, demo video recording, and university presentation preparation.
 
 ### 3.2.2 Team Structure
 
-The project team of eleven members was organized into four sub-teams:
+The project team of five members was organized into five ownership areas:
 
-| Sub-Team | Members | Responsibilities |
-|----------|:-------:|-----------------|
-| **Sub-Team 1** — Backend & AI Core | 3 | FastAPI, database, Celery, AI agents, LLM guard |
-| **Sub-Team 2** — Frontend & Visualization | 3 | React, Tailwind CSS, D3.js, Recharts |
-| **Sub-Team 3** — Security & Scanning Engine | 2 | Nmap, Nuclei, OpenVAS, Wazuh, ScopeGuard |
-| **Sub-Team 4** — DevOps & Quality Assurance | 3 | Docker (lite + full profiles), Caddy, CI/CD, testing, documentation |
+| Area | Owner | Responsibilities |
+|------|-------|-----------------|
+| **Team Lead / DevOps** | Mohamed Ezzat Ahmed | Schedule, deployment, Docker (lite + full profiles), Caddy, CI/CD, documentation |
+| **Backend & SIEM** | Mohamed Mahmoud Ibrahim | FastAPI, database, Celery, Wazuh SIEM monitoring |
+| **AI, Orchestration & Risk** | Amr Yasser Mohamed Shouib | Agent orchestrator, LLM guard, risk engine, reporting |
+| **Frontend & Data Visualization** | Ahmed Ayman Mohamed Elhelawy | React, Tailwind CSS, D3.js, Recharts, network topology |
+| **Security Scanning, QA & Testing** | Fares Adel Atta Ahmed | Nmap, Nuclei, OpenVAS, ScopeGuard, API and E2E testing |
 
-Weekly rituals included Monday kickoff meetings, daily sub-team standups, Wednesday integration syncs between sub-leaders, and Friday demo/review sessions.
+Weekly rituals included Monday kickoff meetings, daily area standups, Wednesday integration syncs between area owners, and Friday demo/review sessions.
 
 ### 3.2.3 Version Control and Collaboration
 
@@ -1695,7 +1696,7 @@ System tests verify end-to-end workflows:
 
 ### 5.2.4 User Acceptance Testing (UAT)
 
-UAT was conducted with all eleven team members acting as SME administrator personas. Each tester performed a complete workflow (register target, run scan, interpret dashboard, read action items, download signed PDF) and provided feedback on usability, clarity, and actionability of results. ADMIN-only flows (user CRUD, audit verification) were tested by the sub-leads only.
+UAT was conducted with all five team members acting as SME administrator personas. Each tester performed a complete workflow (register target, run scan, interpret dashboard, read action items, download signed PDF) and provided feedback on usability, clarity, and actionability of results. ADMIN-only flows (user CRUD, audit verification) were tested by the area owners only.
 
 ## 5.3 Test Cases & Test Results
 
@@ -1851,7 +1852,7 @@ The Orchestration Security Center project successfully designed, implemented, an
 
 Authentication is JWT-based with three RBAC roles (VIEWER, ANALYST, ADMIN), credential storage uses Fernet symmetric encryption, every outbound HTTP request is checked against a per-target ScopeGuard allowlist, and every agent action is recorded in a tamper-evident SHA-256 hash chain that is verifiable via a dedicated `audit/verify` endpoint. Findings are deduplicated across re-scans via a SHA-256 fingerprint and auto-tagged with the OWASP Top 10, CWE, ISO 27001 Annex A, NIST CSF, and PCI DSS controls they violate. An optional `SOAR_ENABLED` mode posts structured events to an n8n webhook, providing a webhook-driven response-automation tier. The dashboard uses URL-driven routing across seven main tabs (with the Users tab visible only to ADMIN) and renders real-time KPIs, force-directed network topology, severity treemap, vulnerability table with drill-down RemediationPanel, and a live agent log viewer with hash-chain badges. *(added 2026-05-24)*
 
-The project was developed by a team of eleven members over a sixteen-week period using an Agile methodology with integrated learning sprints, demonstrating effective collaboration across four specialized sub-teams.
+The project was developed by a team of five members over a sixteen-week period using an Agile methodology with integrated learning sprints, demonstrating effective collaboration across four specialized sub-teams.
 
 ## 6.2 Achievement of Objectives
 
