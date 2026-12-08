@@ -13,7 +13,7 @@ import {
     driveImage,
 } from '../data/teamMembers';
 
-const STORAGE_KEY = 'osc.about.content.v1';
+const STORAGE_KEY = 'osc.about.content.v2';
 
 const loadStored = () => {
     try {

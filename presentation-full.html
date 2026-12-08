@@ -445,7 +445,7 @@ table.t td.score{color:var(--neon);font-weight:600}
     <p class="lede">Each member presented today owns the part of the system they personally built. Hover any card to see their section.</p>
   </div>
   <div class="teamg" id="teamGrid" style="grid-template-columns:repeat(5,1fr)">
-    <div class="glass tm pop delay-1" data-id="mohamed-ezzat"><div class="pic"><span class="ini">ME</span></div><div class="nm">Mohamed Ezzat Ahmed</div><div class="rl">Team Leader &amp; Developer</div><div class="own">Slides 28–36</div></div>
+    <div class="glass tm pop delay-1" data-id="mohamed-ezzat"><div class="pic"><img src="presentation-assets/team/mohamed-ezzat.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ini',textContent:'ME'}))"></div><div class="nm">Mohamed Ezzat Ahmed</div><div class="rl">Team Leader &amp; Developer</div><div class="own">Slides 28–36</div></div>
     <div class="glass tm pop delay-2" data-id="amr-yasser"><div class="pic"><span class="ini">AY</span></div><div class="nm">Amr Yasser Mohamed Shouib</div><div class="rl">AI, Orchestration &amp; Risk</div><div class="own">Slides 10–18</div></div>
     <div class="glass tm pop delay-3" data-id="ahmed-ayman"><div class="pic"><span class="ini">AA</span></div><div class="nm">Ahmed Ayman Mohamed Elhelawy</div><div class="rl">Frontend &amp; Visualization</div><div class="own">Slides 19–27</div></div>
     <div class="glass tm pop delay-4" data-id="mohamed-mahmoud"><div class="pic"><span class="ini">MM</span></div><div class="nm">Mohamed Mahmoud Ibrahim</div><div class="rl">Backend &amp; SIEM Monitoring</div><div class="own">Slides 1–9</div></div>
@@ -1933,7 +1933,7 @@ SIEM=off · OpenVAS=off</div>
       Five engineers. One year. One platform that turns thousands of raw alerts into a handful of prioritized actions — for the businesses who can least afford a security team.
     </p>
     <div class="teamg anim delay-4" style="grid-template-columns:repeat(5,1fr);gap:8px;margin-top:36px;max-width:700px;width:100%;max-height:none">
-      <div class="glass tm" style="padding:10px 6px"><div class="pic" style="width:54px;height:54px"><span class="ini" style="font-size:16px">ME</span></div><div class="nm" style="font-size:10px;margin-top:6px;line-height:1.15">Mohamed E.</div></div>
+      <div class="glass tm" style="padding:10px 6px"><div class="pic" style="width:54px;height:54px"><img src="presentation-assets/team/mohamed-ezzat.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ini',textContent:'ME'}))"></div><div class="nm" style="font-size:10px;margin-top:6px;line-height:1.15">Mohamed E.</div></div>
       <div class="glass tm" style="padding:10px 6px"><div class="pic" style="width:54px;height:54px"><span class="ini" style="font-size:16px">AY</span></div><div class="nm" style="font-size:10px;margin-top:6px;line-height:1.15">Amr Y.</div></div>
       <div class="glass tm" style="padding:10px 6px"><div class="pic" style="width:54px;height:54px"><span class="ini" style="font-size:16px">AA</span></div><div class="nm" style="font-size:10px;margin-top:6px;line-height:1.15">Ahmed A.</div></div>
       <div class="glass tm" style="padding:10px 6px"><div class="pic" style="width:54px;height:54px"><span class="ini" style="font-size:16px">MM</span></div><div class="nm" style="font-size:10px;margin-top:6px;line-height:1.15">Mohamed M.</div></div>
@@ -1978,7 +1978,7 @@ const SECTIONS = [
 ];
 
 const TEAM = {
-  "mohamed-ezzat": { name:"Mohamed Ezzat Ahmed", role:"Project Team Leader & Developer", photo:"" },
+  "mohamed-ezzat": { name:"Mohamed Ezzat Ahmed", role:"Project Team Leader & Developer", photo:"presentation-assets/team/mohamed-ezzat.jpg" },
   "amr-yasser": { name:"Amr Yasser Mohamed Shouib", role:"AI, Orchestration & Risk Engineer", photo:"" },
   "ahmed-ayman": { name:"Ahmed Ayman Mohamed Elhelawy", role:"Frontend & Data Visualization Engineer", photo:"" },
   "mohamed-mahmoud": { name:"Mohamed Mahmoud Ibrahim", role:"Backend & SIEM Monitoring Engineer", photo:"" },
@@ -2166,7 +2166,7 @@ const SCRIPTS = [
       const chip = document.createElement('div');
       chip.className = 'pres';
       chip.innerHTML = `
-        <div class="ph"><span class="ini">${initials}</span></div>
+        <div class="ph">${t.photo?`<img src="${t.photo}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ini',textContent:'${initials}'}))"/>`:`<span class="ini">${initials}</span>`}</div>
         <div><div class="nm">${t.name}</div><div class="rl">${t.role}</div></div>
       `;
       s.appendChild(chip);
