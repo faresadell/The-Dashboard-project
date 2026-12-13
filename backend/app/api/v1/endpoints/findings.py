@@ -26,6 +26,17 @@ from app.models.scan import Finding, FindingStatus, Vulnerability
 router = APIRouter()
 logger = logging.getLogger(__name__)
 
+
+def _plain_enum(value):
+    """Return an Enum column's stored value instead of its repr.
+
+    ``str(SeverityLevel.HIGH)`` renders as ``"SeverityLevel.HIGH"``; clients
+    expect the plain value the column stores (``"high"``). Non-enum and
+    ``None`` values pass through unchanged.
+    """
+    return getattr(value, "value", value)
+
+
 # Map query param 'framework' to the JSON key used in control_tags
 _FRAMEWORK_KEYS = {
     "owasp_top10": "owasp_top10",
@@ -110,8 +121,8 @@ def list_findings(
                 "id": str(f.id),
                 "title": f.title,
                 "vuln_type": f.vuln_type,
-                "severity": str(f.severity),
-                "status": str(f.status),
+                "severity": _plain_enum(f.severity),
+                "status": _plain_enum(f.status),
                 "control_tags": f.control_tags or {},
                 "first_seen": f.first_seen.isoformat() if f.first_seen else None,
             }
