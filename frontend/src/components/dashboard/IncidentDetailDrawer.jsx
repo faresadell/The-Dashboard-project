@@ -414,7 +414,15 @@ const IncidentDetailDrawer = ({ vuln, onClose, onStatusChange, nav }) => {
 
                     {/* 6. Proof of Concept */}
                     <div className="px-6 py-4 border-b border-white/5">
-                        <button onClick={() => setPocExpanded(v => !v)} className="flex items-center justify-between w-full group mb-3">
+                        {/* A <div> header, not a <button>: the copy button lives
+                            inside it and nesting buttons is invalid HTML. */}
+                        <div
+                            role="button"
+                            tabIndex={0}
+                            onClick={() => setPocExpanded(v => !v)}
+                            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPocExpanded(v => !v); } }}
+                            className="flex items-center justify-between w-full group mb-3 cursor-pointer"
+                        >
                             <div className="flex items-center gap-2">
                                 <Code className="h-4 w-4 text-cyber-accent" />
                                 <span className="text-sm font-black text-white uppercase tracking-wider">Proof of Concept</span>
@@ -429,7 +437,7 @@ const IncidentDetailDrawer = ({ vuln, onClose, onStatusChange, nav }) => {
                                 )}
                                 {pocExpanded ? <ChevronUp className="h-4 w-4 text-gray-500" /> : <ChevronDown className="h-4 w-4 text-gray-500" />}
                             </div>
-                        </button>
+                        </div>
                         {pocExpanded && (
                             pocLoading ? (
                                 <div className="flex items-center gap-3 py-6 text-gray-600">
