@@ -21,6 +21,7 @@ from app.models.scan import Scan, Vulnerability, ScanStatus, ScanAsset, AssetSer
 from app.services.nmap_wrapper import NmapWrapper
 from app.services.event_publisher import publisher
 from sqlalchemy import select
+from sqlalchemy.orm import selectinload
 
 logger = logging.getLogger(__name__)
 
@@ -158,7 +159,14 @@ async def _run_ai_pipeline(scan_id: str) -> None:
     engine, maker = _make_async_session()
     try:
         async with maker() as db:
-            scan_res = await db.execute(select(Scan).filter(Scan.id == scan_id))
+            # Eager-load `target`: the session is async, so touching the lazy
+            # relationship below would raise MissingGreenlet and kill the
+            # pipeline after the scan row was already committed.
+            scan_res = await db.execute(
+                select(Scan)
+                .options(selectinload(Scan.target))
+                .filter(Scan.id == scan_id)
+            )
             scan = scan_res.scalars().first()
             if not scan:
                 logger.error("[AI pipeline] Scan %s not found — aborting.", scan_id)

@@ -190,19 +190,25 @@ def get_exposure_trend(days: int = 14, db: Session = Depends(get_db)):
     reflects real exposure over time rather than filtering by current status.
     """
     from datetime import timedelta, date as date_type
-    from sqlalchemy import func, cast, Date as SADate
+    from sqlalchemy import func
 
     end = datetime.utcnow()
     start = end - timedelta(days=days)
 
+    # func.date() is the portable way to truncate a timestamp to a calendar
+    # day: SQLite renders "YYYY-MM-DD", PostgreSQL returns a date. A
+    # cast(..., Date) instead hands SQLite's NUMERIC cast result to
+    # SQLAlchemy's date processor, which raises TypeError (500) on SQLite.
+    day_col = func.date(Vulnerability.created_at)
+
     rows = (
         db.query(
-            cast(Vulnerability.created_at, SADate).label("day"),
+            day_col.label("day"),
             func.count(Vulnerability.id).label("count"),
         )
         .filter(Vulnerability.created_at >= start)
-        .group_by(cast(Vulnerability.created_at, SADate))
-        .order_by(cast(Vulnerability.created_at, SADate))
+        .group_by(day_col)
+        .order_by(day_col)
         .all()
     )
 

@@ -12,6 +12,21 @@ import json
 logger = logging.getLogger(__name__)
 
 
+def _severity_label(value, default: str = "unknown") -> str:
+    """Plain-English severity label for an enum, a string, or a missing value.
+
+    SQLAlchemy returns SeverityLevel enums here; ``str(enum)`` renders
+    "SeverityLevel.CRITICAL", which used to leak into the AI prose as
+    "the severitylevel.critical-severity nature ...". Always use the member's
+    value instead.
+    """
+    raw = getattr(value, "value", value)
+    if raw is None:
+        return default
+    text = str(raw).strip().lower()
+    return text or default
+
+
 class AIAdvisor:
     def __init__(self):
         self.model = None
@@ -34,7 +49,7 @@ class AIAdvisor:
         try:
             vuln_summary = "\n".join([
                 f"- {getattr(v, 'service', 'unknown')} (Port {getattr(v, 'port', '?')}): "
-                f"{v.severity} - {v.description or 'No description'}"
+                f"{_severity_label(getattr(v, 'severity', None))} - {v.description or 'No description'}"
                 for v in (scan.vulnerabilities or [])
             ])
             prompt = (
@@ -68,7 +83,7 @@ class AIAdvisor:
         try:
             title    = getattr(vuln, 'title',    None) or getattr(vuln, 'type', None) or 'Unknown'
             desc     = getattr(vuln, 'simplified_description', None) or getattr(vuln, 'description', None) or ''
-            severity = str(getattr(vuln, 'severity', 'unknown') or 'unknown')
+            severity = _severity_label(getattr(vuln, 'severity', None))
             cvss     = getattr(vuln, 'cvss_score', None)
             url      = getattr(vuln, 'url',     None) or ''
             host     = getattr(vuln, 'host',    None) or ''
@@ -136,7 +151,7 @@ Be specific, technical, and actionable. No placeholders."""
 
     def _demo_vuln_insight(self, vuln) -> dict:
         title    = getattr(vuln, 'title', None) or getattr(vuln, 'type', None) or 'Unknown Vulnerability'
-        severity = str(getattr(vuln, 'severity', 'unknown') or 'unknown').lower()
+        severity = _severity_label(getattr(vuln, 'severity', None))
         target   = getattr(vuln, 'url', None) or getattr(vuln, 'host', None) or 'the target system'
         return {
             "attack_scenario": (
