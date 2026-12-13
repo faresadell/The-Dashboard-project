@@ -337,6 +337,16 @@ async def lifespan(app: FastAPI):
     # except Exception as exc:
     #     logger.warning("Demo vuln seed skipped (non-fatal): %s", exc)
 
+    # ── 1e. Report signing key ───────────────────────────────────────────────
+    # Reports are only as trustworthy as this key. Warn loudly while it is the
+    # shipped placeholder so a real deployment does not sign with a public value.
+    if settings.REPORT_SIGNING_KEY in ("", "change-this-in-production"):
+        logger.warning(
+            "REPORT_SIGNING_KEY is the shipped placeholder — signed reports can be "
+            "forged by anyone with this repository. Set REPORT_SIGNING_KEY in .env "
+            "(make setup generates one)."
+        )
+
     # ── 2. Start Redis → WebSocket event bridge ───────────────────────────────
     _redis_listener_task = asyncio.create_task(redis_event_listener())
     logger.info("Orchestration Security Center API started.")

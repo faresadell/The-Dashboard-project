@@ -68,7 +68,7 @@ This platform solves the gap by:
 | **SOAR** | n8n webhook workflows (auto-block, ticket, notify) |
 | **Reports** | Cryptographically signed PDF/JSON exports |
 | **Real-Time** | WebSocket event stream (SCAN_STATUS, FINDING_ADDED, RISK_UPDATE …) |
-| **Lab Environment** | 10 vulnerable Docker containers across 4 isolated subnets |
+| **Lab Environment** | 10 lab containers (8 vulnerable targets) across 4 isolated subnets |
 
 ---
 
@@ -192,6 +192,46 @@ docker compose up -d --build
 docker compose -f docker-compose.lab.yml up -d
 ```
 
+### Run without Docker (local development)
+
+Docker is the supported path, but the stack also runs directly for development. It needs Python 3.10+, Node 18+, a Redis server, and — for scans that actually find something — the `nmap` and `nuclei` binaries on `PATH`.
+
+```bash
+# 1. Redis (any local instance works)
+redis-server --port 6379
+
+# 2. Backend environment. The backend reads `.env` from its own working
+#    directory, so this file lives in backend/, not at the repository root.
+#    SQLite is the supported fallback when you have no PostgreSQL:
+#      DATABASE_URL=sqlite:///./osc.db
+#    Set JWT_SECRET and CREDENTIAL_ENCRYPTION_KEY (generate both with
+#    `python3 -c "import secrets; print(secrets.token_hex(32))"` and
+#    `python3 -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`).
+cp backend/.env.example backend/.env    # then edit it
+
+# 3. Backend
+cd backend
+python3 -m venv ../.venv
+../.venv/bin/pip install -r requirements.txt
+../.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+# 4. Celery worker — scans are queued to it, so without it a scan stays "queued"
+cd backend
+../.venv/bin/celery -A app.core.celery_app.celery_app worker --loglevel=info
+
+# 5. Frontend (talks to http://localhost:8000 in dev)
+cd frontend
+npm install
+npm run dev        # http://localhost:5173
+```
+
+Notes:
+
+- Sign in as `admin@local` with `DEFAULT_ADMIN_PASSWORD`; you are forced to change it on first login.
+- **nmap and nuclei are required for real scan results.** Without them the scan ends `failed` with `failure_reason=tool_unavailable:nmap` and the reason is shown on the scan row — it is never reported as a clean scan.
+- `AVATAR_UPLOAD_DIR` is read from the process environment (not from `.env`), so export it before starting the backend if you want a specific location. Outside the container the default falls back to `backend/uploads/avatars`.
+- `REPORT_SIGNING_KEY` signs exported reports. If it is left at the placeholder, reports are signed with a public value and the signature proves nothing; `make setup` generates one.
+
 ### Default Service Ports
 
 | Service        | Port        | URL                                            |
@@ -261,7 +301,7 @@ Postman collection: `postman/OrchestrationSecurityCenter_API.postman_collection.
 
 The platform ships with a self-contained vulnerable lab:
 
-- **10 containers** spread across **4 simulated subnets**: DMZ, Corp, Data, Mgmt.
+- **10 containers** spread across **4 simulated subnets**: DMZ, Corp, Data, Mgmt — eight vulnerable targets plus a traffic generator and a log shipper. The dashboard's Lab tab lists the eight targets.
 - Intentional vulnerabilities: SQLi (Juice Shop), XSS, BOLA, weak SMB credentials, default PostgreSQL password, unauthenticated Redis, DNS zone transfer, Nginx info leak.
 - **Network isolation** is production-grade: lab Docker networks are marked `internal: true`, with host-level firewall rules (`iptables` on Linux, `netsh` on Windows) blocking lab → LAN egress.
 

@@ -8,7 +8,8 @@ setup:           ## Create .env with freshly generated secrets (won't overwrite)
 	  cp .env.example .env && \
 	  JWT=$$(python3 -c "import secrets;print(secrets.token_urlsafe(48))") && \
 	  KEY=$$(python3 -c "import base64,os;print(base64.urlsafe_b64encode(os.urandom(32)).decode())") && \
-	  sed -i.bak "s|^JWT_SECRET=.*|JWT_SECRET=$$JWT|; s|^CREDENTIAL_ENCRYPTION_KEY=.*|CREDENTIAL_ENCRYPTION_KEY=$$KEY|" .env && rm -f .env.bak && \
+	  SIGN=$$(python3 -c "import secrets;print(secrets.token_hex(32))") && \
+	  sed -i.bak "s|^JWT_SECRET=.*|JWT_SECRET=$$JWT|; s|^CREDENTIAL_ENCRYPTION_KEY=.*|CREDENTIAL_ENCRYPTION_KEY=$$KEY|; s|^REPORT_SIGNING_KEY=.*|REPORT_SIGNING_KEY=$$SIGN|" .env && rm -f .env.bak && \
 	  echo "Created .env with new secrets" )
 
 up:              ## Start the full stack (docker compose)

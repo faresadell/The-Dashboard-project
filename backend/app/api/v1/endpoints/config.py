@@ -144,9 +144,13 @@ async def get_integration_health():
         from sqlalchemy import text
         with engine.connect() as conn:
             conn.execute(text("SELECT 1"))
-        results["postgres"] = {"status": "connected", "detail": "SELECT 1 OK"}
+        # Label the database that is actually configured: this used to say
+        # "postgres" even when the app was running on the SQLite fallback.
+        engine_name = engine.url.get_backend_name()
+        results[engine_name] = {"status": "connected", "detail": "SELECT 1 OK"}
     except Exception as exc:
-        results["postgres"] = {"status": "unreachable", "detail": str(exc)[:120]}
+        from app.core.database import engine as _engine
+        results[_engine.url.get_backend_name()] = {"status": "unreachable", "detail": str(exc)[:120]}
 
     # OpenVAS (TCP only — GMP auth is expensive)
     if not settings.OPENVAS_ENABLED:
