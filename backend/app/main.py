@@ -1,10 +1,8 @@
 import asyncio
 import json
 import logging
-import os
 import time
 from datetime import datetime, timezone
-from pathlib import Path
 
 import aioredis
 from contextlib import asynccontextmanager
@@ -20,6 +18,7 @@ from app.api.v1.endpoints import lab as lab_endpoints
 
 from app.services.ws_manager import manager
 from app.core.request_id import RequestIdMiddleware, current_request_id, install_request_id_logging
+from app.core.storage import resolve_avatar_dir
 from app.core.middleware import ProcessTimeMiddleware, SecurityHeadersMiddleware
 from app.core.ws_auth import authenticate_ws_token
 
@@ -391,8 +390,7 @@ async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONR
 # ── Static mount for user avatars (uploaded via POST /auth/me/avatar) ────────
 # Mounted under /api/v1 so the same reverse-proxy rule that routes the API
 # (Caddyfile / nginx) also handles avatar requests — no infra changes needed.
-_AVATAR_DIR = Path(os.environ.get("AVATAR_UPLOAD_DIR", "/app/uploads/avatars"))
-_AVATAR_DIR.mkdir(parents=True, exist_ok=True)
+_AVATAR_DIR = resolve_avatar_dir()
 app.mount(f"{settings.API_V1_STR}/avatars", StaticFiles(directory=str(_AVATAR_DIR)), name="avatars")
 
 # ── API router ────────────────────────────────────────────────────────────────
