@@ -9,7 +9,7 @@ import NotificationsBell from '../components/NotificationsBell';
 import { useEnvStore } from '../stores/envStore';
 import { Search } from 'lucide-react';
 import AuroraBackground from '../components/ui/AuroraBackground';
-import api from '../services/api';
+import api, { API_ORIGIN } from '../services/api';
 import useGlobalShortcuts from '../hooks/useGlobalShortcuts';
 
 // ── Environment switcher ──────────────────────────────────────────────────────
@@ -81,7 +81,10 @@ const TopBar = ({ onQuickScan, isScanning }) => {
 
     const checkHealth = useCallback(async () => {
         try {
-            const { data } = await api.get('/health', { baseURL: '' });  // hits /health directly
+            // /health lives on the API origin, not the page origin: in `npm run dev`
+            // the page is served by Vite on :5173, so a relative /health returns the
+            // SPA's index.html and every pill reads as down. Always address the API.
+            const { data } = await api.get('/health', { baseURL: API_ORIGIN });
             setHealth({
                 api:     data.api     ?? true,
                 redis:   data.redis   ?? false,
