@@ -62,10 +62,14 @@ const LiveConsole = () => {
 
     const clearLogs = useCallback(() => setClearedAt(Date.now()), []);
 
-    const copyLogs = useCallback(() => {
-        navigator.clipboard.writeText(lines.map(l => l.text).join('\n'));
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
+    const copyLogs = useCallback(async () => {
+        try {
+            await navigator.clipboard.writeText(lines.map(l => l.text).join('\n'));
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        } catch {
+            // Clipboard access can be blocked by the browser; nothing to copy.
+        }
     }, [lines]);
 
     const drawerHeight = isMaximized ? 'h-[70vh]' : 'h-[280px]';
@@ -135,7 +139,7 @@ const LiveConsole = () => {
                                 Auto-scroll
                             </label>
                             {/* Copy */}
-                            <button onClick={copyLogs} className="p-1.5 rounded hover:bg-white/10 text-gray-500 hover:text-white transition-colors" title="Copy all logs">
+                            <button onClick={() => { void copyLogs(); }} className="p-1.5 rounded hover:bg-white/10 text-gray-500 hover:text-white transition-colors" title="Copy all logs">
                                 {copied ? <Check className="h-3.5 w-3.5 text-green-400" /> : <Copy className="h-3.5 w-3.5" />}
                             </button>
                             {/* Clear */}
