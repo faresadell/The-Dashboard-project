@@ -59,10 +59,18 @@ class NucleiWrapper:
             "-silent",
         ]
 
-        # Ensure Nuclei has a writable HOME for its config directory
-        # Force override — the celery user's HOME may be /nonexistent
+        # Nuclei keeps its config and its downloaded templates under $HOME.
+        # Overriding HOME unconditionally pointed it at an empty directory, so
+        # template discovery found nothing and every scan reported zero
+        # findings. Only fall back when the real HOME is unusable, and let an
+        # explicit template directory win.
         env = os.environ.copy()
-        env["HOME"] = "/tmp"
+        home = env.get("HOME") or ""
+        if not home or not os.path.isdir(home) or not os.access(home, os.W_OK):
+            env["HOME"] = tempfile.gettempdir()
+        templates_dir = env.get("NUCLEI_TEMPLATES")
+        if templates_dir and os.path.isdir(templates_dir):
+            cmd.extend(["-t", templates_dir])
 
         if scan_type == "quick":
             cmd.extend(["-s", "critical,high", "-as"])
@@ -70,9 +78,29 @@ class NucleiWrapper:
             # Full scan: crit + high + medium, plus auto-detected services
             cmd.extend(["-s", "critical,high,medium", "-as"])
 
+        def _run(command):
+            return subprocess.run(
+                command, timeout=600, env=env,
+                capture_output=True, text=True, errors="replace",
+            )
+
         try:
             logger.info(f"[NucleiWrapper] Starting scan on {target}: {' '.join(cmd)}")
-            subprocess.run(cmd, check=True, timeout=600, env=env)  # 10-minute hard cap
+            proc = _run(cmd)  # 10-minute hard cap
+            # Automatic scan mode (-as) needs the tech-detection templates. When
+            # they are not installed nuclei exits immediately with "could not
+            # find any templates with tech tag" and the whole scan reports zero
+            # findings. Fall back to a normal template run instead of losing
+            # the phase entirely.
+            if proc.returncode != 0 and "tech tag" in (proc.stderr or ""):
+                logger.warning("[NucleiWrapper] Automatic scan unavailable (no tech templates); retrying without -as")
+                cmd = [c for c in cmd if c != "-as"]
+                proc = _run(cmd)
+            if proc.returncode != 0:
+                logger.warning(
+                    "[NucleiWrapper] nuclei exited %s — parsing output anyway: %s",
+                    proc.returncode, (proc.stderr or "")[:200],
+                )
 
             results: List[Dict] = []
             if os.path.exists(output_file):
