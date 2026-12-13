@@ -185,7 +185,12 @@ Be specific, technical, and actionable. No placeholders."""
 
     def _demo_report(self, scan: Scan, rate_limited: bool = False) -> str:
         vulns = scan.vulnerabilities or []
-        high = [v for v in vulns if getattr(v, 'severity', '') in ('HIGH', 'CRITICAL')]
+        # severity is a SeverityLevel enum on ORM rows, so compare the plain
+        # value ("high" / "critical"), not the enum object or "SeverityLevel.HIGH".
+        high = [
+            v for v in vulns
+            if _severity_label(getattr(v, 'severity', None), "") in ('high', 'critical')
+        ]
         footer = (
             "*AI analysis rate-limited — Gemini quota reached. Showing heuristic summary. Retry in ~1 minute.*"
             if rate_limited else
