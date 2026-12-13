@@ -105,6 +105,10 @@ class ScanSummary(BaseModel):
     target_display: Optional[str] = "Unknown"
     vulnerabilities_count: Optional[int] = 0
     assets_count: Optional[int] = 0
+    # Outcome honesty: a scan whose scanner never ran is not a clean scan.
+    partial: bool = False
+    failure_reason: Optional[str] = None
+    tool_errors: List[str] = []
 
     class Config:
         from_attributes = True

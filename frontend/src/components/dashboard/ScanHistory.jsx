@@ -36,7 +36,9 @@ const riskBucket = (score) => {
     if (score >= 7.0) return 'high';
     if (score >= 4.0) return 'medium';
     if (score > 0)   return 'low';
-    return 'info';
+    // A zero risk score is "no findings", not an INFO finding: the row used to
+    // show an INFO chip beside a scan that found nothing at all.
+    return 'none';
 };
 
 // Ensure naive UTC strings from the backend get a "Z" suffix so the browser
@@ -376,6 +378,14 @@ const ScanHistory = ({ refresh }) => {
                                             <div className="flex items-center gap-2">
                                                 <StatusIcon status={scan.status} />
                                                 <span className="text-xs capitalize">{String(scan.status || 'unknown').toLowerCase()}</span>
+                                                {scan.partial && (
+                                                    <span
+                                                        className="px-1.5 py-0.5 rounded border border-amber-500/40 bg-amber-500/10 text-[9px] font-bold uppercase tracking-wider text-amber-300"
+                                                        title={(scan.tool_errors && scan.tool_errors[0]) || 'A tool in this scan did not run'}
+                                                    >
+                                                        Partial
+                                                    </span>
+                                                )}
                                             </div>
                                         </td>
                                         <td className={rowPadding}>
@@ -494,6 +504,19 @@ const RowDetail = ({ scan }) => {
     })();
 
     return (
+        <div className="space-y-3">
+            {(scan.tool_errors?.length > 0 || scan.failure_reason) && (
+                <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+                    <div className="font-bold uppercase tracking-wider text-[10px] text-amber-300">
+                        {String(scan.status).toLowerCase() === 'failed' ? 'Scan did not run' : 'Partial results'}
+                    </div>
+                    <div className="mt-1 text-amber-100/90">
+                        {scan.tool_errors?.length > 0
+                            ? `A scanner could not run, so this scan is not evidence that the target is clean: ${scan.tool_errors.join(' · ')}`
+                            : `Recorded outcome: ${scan.failure_reason}`}
+                    </div>
+                </div>
+            )}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
             <div>
                 <h4 className="text-gray-400 uppercase tracking-widest text-[10px] font-bold mb-2">Scan Summary</h4>
@@ -529,6 +552,7 @@ ${JSON.stringify({
 }, null, 2)}`}
                 </pre>
             </div>
+        </div>
         </div>
     );
 };

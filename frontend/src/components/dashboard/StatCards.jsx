@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ShieldCheck, Bug, Monitor, Zap, AlertTriangle, Wrench } from 'lucide-react';
 import { useRealTime } from '../../context/RealTimeContext';
 import useCountUp from '../../hooks/useCountUp';
+import { engineStatusFor } from '../../lib/engineStatus';
 import { stagger } from '../../lib/motion';
 import SpotlightCard from '../ui/SpotlightCard';
 
@@ -132,11 +133,8 @@ const StatCards = ({ latestScan, isScanning }) => {
           ]
         : undefined;
 
-    // Engine status
-    let engineStatus = 'IDLE', engineColor = '#64748b';
-    if (isScanning)                                { engineStatus = 'RUN';  engineColor = '#22d3ee'; }
-    else if (latestScan?.status === 'completed')   { engineStatus = 'OK';   engineColor = '#34d399'; }
-    else if (latestScan?.status === 'failed')      { engineStatus = 'FAIL'; engineColor = '#f43f5e'; }
+    // Scan-engine status (not security posture — that is Security Health).
+    const engine = engineStatusFor({ isScanning, latestScan });
 
     const slaColor = overdueCount > 0 ? '#f43f5e' : '#34d399';
 
@@ -191,13 +189,14 @@ const StatCards = ({ latestScan, isScanning }) => {
                 bar={Math.min(assetCount * 5, 100)}
             />
             <KPICard
-                title="Status"
-                value={engineStatus}
-                sub="System"
+                title="Scan Engine"
+                value={engine.value}
+                sub="Last run"
                 icon={<Zap />}
-                color={engineColor}
+                color={engine.color}
                 bar={isScanning ? 70 : undefined}
                 pulse={isScanning}
+                tooltip={engine.hint}
             />
         </motion.div>
     );
