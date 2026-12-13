@@ -107,7 +107,21 @@ const Dashboard = () => {
 
     const VALID_TABS = MAIN_TABS.map(t => t.id);
     const activeTab    = VALID_TABS.includes(urlTab) ? urlTab : 'overview';
-    const activeSubTab = urlSubTab || SUB_TAB_DEFAULTS[activeTab] || 'overview';
+
+    // Sub-tabs a tab actually renders. A URL naming one that does not exist
+    // (e.g. /dashboard/operations/vulnerabilities — vulnerabilities live under
+    // Threat Center) used to render an empty content area.
+    const VALID_SUBTABS = useMemo(() => ({
+        operations:      ['scanner', 'history', 'targets', 'lab'],
+        'threat-center': [...(siem_enabled ? ['siem'] : []), 'vulnerabilities', 'network'],
+    }), [siem_enabled]);
+    const activeSubTab = (() => {
+        const fallback = SUB_TAB_DEFAULTS[activeTab] || 'overview';
+        const allowed = VALID_SUBTABS[activeTab];
+        if (!urlSubTab) return fallback;
+        if (allowed && !allowed.includes(urlSubTab)) return fallback;
+        return urlSubTab;
+    })();
 
     // Core navigation helper — updates the URL, everything derives from it.
     const navTo = useCallback((newTab, newSub) => {
