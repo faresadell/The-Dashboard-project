@@ -1,133 +1,72 @@
-import { API_URL } from '../../services/api';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { TerminalSquare, X, Minimize2, Maximize2, Trash2, ChevronsDown, Copy, Check } from 'lucide-react';
+import { useRealTime } from '../../context/RealTimeContext';
 
+// Level colours are tuned for the light console surface the workspace theme
+// gives this drawer, so each stays at or above 4.5:1 contrast on it.
 const LOG_COLORS = {
-    critical: 'text-red-400',
-    high:     'text-orange-400',
-    medium:   'text-yellow-400',
-    info:     'text-cyan-400',
-    success:  'text-green-400',
-    warning:  'text-amber-400',
-    error:    'text-red-500',
-    default:  'text-gray-400',
+    critical: 'text-red-700',
+    high:     'text-orange-700',
+    medium:   'text-amber-700',
+    info:     'text-sky-700',
+    success:  'text-emerald-700',
+    warning:  'text-amber-700',
+    error:    'text-red-700',
+    default:  'text-gray-600',
 };
 
-const getLogClass = (line) => {
-    const l = line.toLowerCase();
-    if (l.includes('critical') || l.includes('exploit')) return LOG_COLORS.critical;
-    if (l.includes('high') || l.includes('vuln')) return LOG_COLORS.high;
-    if (l.includes('warn') || l.includes('medium')) return LOG_COLORS.medium;
-    if (l.includes('success') || l.includes('complete') || l.includes('done')) return LOG_COLORS.success;
-    if (l.includes('info') || l.includes('[recon]') || l.includes('[attack]')) return LOG_COLORS.info;
-    if (l.includes('error') || l.includes('fail')) return LOG_COLORS.error;
-    return LOG_COLORS.default;
-};
+const getLogClass = (level) => LOG_COLORS[String(level || '').toLowerCase()] || LOG_COLORS.default;
 
-const DEMO_LOGS = [
-    '[00:00:01] [SYSTEM] Vigil Core Node initialized.',
-    '[00:00:02] [RECON] Starting Nmap scan on target...',
-    '[00:00:05] [RECON] Discovered 3 open ports: 22, 80, 443',
-    '[00:00:08] [ATTACK] Nuclei template chain loaded: CVE-2024-xxxx group',
-    '[00:00:12] [ATTACK] HIGH - SQL Injection detected at /api/login',
-    '[00:00:15] [VALIDATE] Running AI validation on finding #1...',
-    '[00:00:18] [SUCCESS] Confidence score: 94% — marking as confirmed',
-    '[00:00:20] [REPORT] Gemini AI advisory generated for CVE-2024-xxxx',
-    '[00:00:22] [SYSTEM] Scan cycle complete. 2 vulnerabilities confirmed.',
-];
-
-// Rolling pool of plausible agent messages used when no WebSocket
-// stream is connected — keeps the console alive on demo/dev builds.
-const DEMO_LOG_POOL = [
-    '[RECON] Nmap discovered new service on 10.10.20.40:445 (smb)',
-    '[RECON] OS fingerprint match: Linux kernel 4.15 - 5.19',
-    '[ATTACK] Nuclei matched template: cve-2023-44487 (h2-rapid-reset)',
-    '[ATTACK] CRITICAL - RCE candidate at /api/upload (CVE-2024-1709)',
-    '[ATTACK] MEDIUM - Weak TLS cipher suite negotiated on 10.10.30.10:5432',
-    '[ATTACK] HIGH - Outdated nginx 1.18 detected on lab_webserver',
-    '[VALIDATE] AI scoring finding #7… confidence 88%',
-    '[VALIDATE] Cross-referencing CVE database (NVD feed v2.3)',
-    '[SUCCESS] Finding promoted to confirmed — risk score +12',
-    '[INTELLIGENCE] Gemini AI generated remediation plan in 2.1s',
-    '[REPORT] Audit trail appended (signed with Ed25519)',
-    '[SYSTEM] Celery worker heartbeat OK — queue depth 3',
-    '[INFO] Asset inventory refreshed — 22 hosts tracked',
-    '[INFO] Scheduler armed — next sweep in 14m',
-    '[RISK] Unified Risk Engine recomputed scores for 4 hosts',
-    '[ATTACK] LOW - Verbose Server header leaked on lab_api_gateway',
-    '[VALIDATE] False-positive filter dropped 1 noisy finding',
-];
-
-const pickDemoLine = () => {
-    const ts = new Date().toLocaleTimeString([], { hour12: false });
-    const msg = DEMO_LOG_POOL[Math.floor(Math.random() * DEMO_LOG_POOL.length)];
-    return `[${ts}] ${msg}`;
+const formatTime = (timestamp) => {
+    const d = timestamp ? new Date(timestamp) : new Date();
+    if (Number.isNaN(d.getTime())) return '--:--:--';
+    return d.toLocaleTimeString([], { hour12: false });
 };
 
 /**
  * LiveConsole
- * A retractable bottom-drawer terminal for real-time agent/Celery log streaming.
+ * A retractable bottom-drawer terminal showing the backend event stream.
+ *
+ * Every line here comes from the real WebSocket feed held in RealTimeContext
+ * (Redis → FastAPI → /ws/logs → LOG_STREAM events). The console never invents
+ * activity: with no connection and no events it says so.
  */
 const LiveConsole = () => {
+    const { state } = useRealTime();
     const [isOpen, setIsOpen] = useState(false);
     const [isMaximized, setIsMaximized] = useState(false);
-    const [logs, setLogs] = useState(DEMO_LOGS);
+    const [clearedAt, setClearedAt] = useState(null);
     const [autoScroll, setAutoScroll] = useState(true);
     const [copied, setCopied] = useState(false);
     const logsEndRef = useRef(null);
-    const wsRef = useRef(null);
 
-    // Always keep a rolling demo stream running so the console feels alive
-    // even when no backend WebSocket is reachable. Real WS messages are
-    // appended on top whenever the socket delivers data.
-    useEffect(() => {
-        if (!isOpen) return undefined;
+    const isConnected = Boolean(state?.isConnected);
 
-        // 1) Rolling demo stream — guaranteed to produce new lines every 1.6s.
-        const demoTimer = setInterval(() => {
-            setLogs(prev => [...prev.slice(-499), pickDemoLine()]);
-        }, 1600);
+    // Context keeps the newest entry first; the console reads oldest → newest.
+    const entries = (state?.orchestrationLog || [])
+        .filter(e => !clearedAt || new Date(e.timestamp).getTime() > clearedAt)
+        .slice(0, 500)
+        .reverse();
 
-        // 2) Try to attach a WebSocket for real logs; failures are non-fatal.
-        let ws = null;
-        try {
-            const apiBase = API_URL
-                .replace(/^http/, 'ws')
-                .replace(/\/api\/v\d+\/?$/, '');
-            ws = new WebSocket(`${apiBase}/ws/logs`);
-            wsRef.current = ws;
-            ws.onmessage = (e) => {
-                const message = typeof e.data === 'string' ? e.data : JSON.stringify(e.data);
-                setLogs(prev => [
-                    ...prev.slice(-499),
-                    `[${new Date().toLocaleTimeString([], { hour12: false })}] ${message}`,
-                ]);
-            };
-            // onerror / onclose are intentionally silent — the demo stream covers it.
-        } catch {
-            ws = null;
-        }
-
-        return () => {
-            clearInterval(demoTimer);
-            try { ws?.close(); } catch { /* noop */ }
-        };
-    }, [isOpen]);
+    const lines = entries.map(e => {
+        const agent = e.agent ? `[${String(e.agent).toUpperCase()}] ` : '';
+        return { key: `${e.timestamp}-${e.message}`, level: e.level, text: `[${formatTime(e.timestamp)}] ${agent}${e.message}` };
+    });
 
     useEffect(() => {
         if (autoScroll && logsEndRef.current && isOpen) {
             logsEndRef.current.scrollIntoView({ behavior: 'smooth' });
         }
-    }, [logs, autoScroll, isOpen]);
+    }, [lines.length, autoScroll, isOpen]);
 
-    const clearLogs = useCallback(() => setLogs([]), []);
+    const clearLogs = useCallback(() => setClearedAt(Date.now()), []);
 
     const copyLogs = useCallback(() => {
-        navigator.clipboard.writeText(logs.join('\n'));
+        navigator.clipboard.writeText(lines.map(l => l.text).join('\n'));
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
-    }, [logs]);
+    }, [lines]);
 
     const drawerHeight = isMaximized ? 'h-[70vh]' : 'h-[280px]';
 
@@ -150,8 +89,10 @@ const LiveConsole = () => {
                     <TerminalSquare className="h-3.5 w-3.5" />
                     <span>Live Console</span>
                     <span className="relative flex h-1.5 w-1.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyber-success opacity-75" />
-                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-cyber-success" />
+                        {isConnected && (
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyber-success opacity-75" />
+                        )}
+                        <span className={`relative inline-flex rounded-full h-1.5 w-1.5 ${isConnected ? 'bg-cyber-success' : 'bg-gray-600'}`} />
                     </span>
                 </motion.button>
             )}
@@ -179,7 +120,7 @@ const LiveConsole = () => {
                             </div>
                             <TerminalSquare className="h-3.5 w-3.5 text-cyber-accent" />
                             <span className="text-[10px] font-black text-white uppercase tracking-widest">Live Console</span>
-                            <span className="text-[9px] font-mono text-gray-600">— Celery Worker Stream</span>
+                            <span className="text-[9px] font-mono text-gray-600">— agent event stream</span>
                         </div>
 
                         <div className="flex items-center gap-2">
@@ -217,23 +158,30 @@ const LiveConsole = () => {
                         {/* Scanning line effect */}
                         <div className="absolute top-0 left-0 right-0 h-px bg-cyber-neon/20 shadow-[0_0_8px_rgba(34,211,238,0.4)] animate-scan-line pointer-events-none" />
 
-                        {logs.length === 0 && (
+                        {lines.length === 0 && (
                             <div className="flex flex-col items-center justify-center h-full text-gray-700 gap-2">
                                 <TerminalSquare className="h-8 w-8" />
-                                <span className="text-[10px] uppercase tracking-widest">Console cleared</span>
+                                <span className="text-[10px] uppercase tracking-widest">
+                                    {isConnected ? 'No events yet' : 'Stream offline'}
+                                </span>
+                                <span className="text-[10px] text-gray-600 max-w-md text-center leading-relaxed">
+                                    {isConnected
+                                        ? 'The console shows only what the backend reports. Lines appear here when a scan or an agent publishes an event.'
+                                        : 'Not connected to the event stream, so there is nothing to show. Reconnecting automatically.'}
+                                </span>
                             </div>
                         )}
 
-                        {logs.map((line, i) => (
+                        {lines.map((line, i) => (
                             <motion.div
-                                key={i}
+                                key={line.key}
                                 initial={{ opacity: 0, x: -8 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ duration: 0.18, ease: 'easeOut' }}
-                                className={`text-[11px] leading-6 ${getLogClass(line)}`}
+                                className={`text-[11px] leading-6 ${getLogClass(line.level)}`}
                             >
                                 <span className="text-gray-700 select-none mr-2">{String(i + 1).padStart(3, ' ')} │</span>
-                                <span>{line}</span>
+                                <span>{line.text}</span>
                             </motion.div>
                         ))}
                         <div ref={logsEndRef} />
@@ -243,10 +191,10 @@ const LiveConsole = () => {
                     <div className="px-4 py-1 bg-black/60 border-t border-white/5 flex items-center justify-between shrink-0">
                         <div className="flex items-center gap-3 text-[9px] font-mono text-gray-600">
                             <span className="flex items-center gap-1">
-                                <span className="h-1.5 w-1.5 rounded-full bg-cyber-success inline-block animate-pulse" />
-                                STREAM ACTIVE
+                                <span className={`h-1.5 w-1.5 rounded-full inline-block ${isConnected ? 'bg-cyber-success animate-pulse' : 'bg-gray-600'}`} />
+                                {isConnected ? 'STREAM CONNECTED' : 'STREAM OFFLINE'}
                             </span>
-                            <span>{logs.length} lines</span>
+                            <span>{lines.length} lines</span>
                         </div>
                         <button
                             onClick={() => logsEndRef.current?.scrollIntoView({ behavior: 'smooth' })}
