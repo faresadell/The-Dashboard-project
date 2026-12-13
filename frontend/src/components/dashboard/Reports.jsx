@@ -16,7 +16,7 @@ const SeverityBadge = ({ count, label, color }) => {
             className={`flex flex-col items-center p-4 rounded-lg border ${color}`}
         >
             <span className="text-3xl font-semibold tabular-nums">{n}</span>
-            <span className="text-[11px] mt-1 uppercase tracking-wider opacity-80 font-medium">{label}</span>
+            <span className="text-[11px] mt-1 uppercase tracking-wider font-medium">{label}</span>
         </motion.div>
     );
 };

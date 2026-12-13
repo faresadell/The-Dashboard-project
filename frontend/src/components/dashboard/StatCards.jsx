@@ -54,7 +54,7 @@ const KPICard = ({ title, value, sub, icon, color, bar, barSegments, pulse, badg
             <div className="flex items-baseline gap-2">
                 <span
                     className={`text-[28px] font-semibold leading-none tabular-nums tracking-tight ${pulse ? 'animate-pulse' : ''}`}
-                    style={{ color: typeof value === 'string' ? color : '#f1f5f9' }}
+                    style={{ color: typeof value === 'string' ? { OK: '#156748', FAILED: '#a52944', PARTIAL: '#745708', RUN: '#274fa8' }[value] || '#516580' : 'var(--workspace-ink)' }}
                 >
                     {typeof value === 'string' ? value : animValue}
                 </span>
@@ -143,7 +143,7 @@ const StatCards = ({ latestScan, isScanning }) => {
             variants={stagger(0.05, 0.06)}
             initial="initial"
             animate="animate"
-            className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 mb-5"
+            className="workspace-kpis grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 mb-5"
         >
             <KPICard
                 title="Security Health"

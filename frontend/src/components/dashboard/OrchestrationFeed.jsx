@@ -120,7 +120,7 @@ const OrchestrationFeed = ({ logs = [] }) => {
                         {LogRow}
                     </List>
                 ) : (
-                    <div className="h-full flex flex-col items-center justify-center p-8 text-center opacity-25">
+                    <div className="h-full flex flex-col items-center justify-center p-8 text-center text-gray-500">
                         <Terminal className="h-7 w-7 mb-3 text-gray-600" />
                         <p className="text-[9px] uppercase font-black tracking-widest">
                             Waiting for events...

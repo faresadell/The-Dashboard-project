@@ -41,7 +41,7 @@ const Tabs = ({ tabs, activeTab, onChange }) => {
                                 <motion.span
                                     layoutId="tabs-indicator"
                                     className="absolute left-0 right-0 -bottom-px h-0.5"
-                                    style={{ background: '#22d3ee' }}
+                                    style={{ background: 'var(--workspace-blue, #274fa8)' }}
                                     transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
                                 />
                             </>

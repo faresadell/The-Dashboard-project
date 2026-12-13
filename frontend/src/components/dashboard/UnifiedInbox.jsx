@@ -547,7 +547,7 @@ const AlertDetailModal = ({ alert, onClose }) => {
     return (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
             onClick={onClose}>
-            <div className="bg-[#1a1a28] border border-gray-700 rounded-xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col"
+            <div className="workspace-event bg-[#1a1a28] border border-gray-700 rounded-xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col"
                 onClick={(e) => e.stopPropagation()}>
 
                 {/* Header */}
