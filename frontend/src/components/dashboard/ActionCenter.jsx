@@ -6,7 +6,7 @@ const PRIORITY_STYLES = {
     CRITICAL: { border: 'border-l-red-500',    bg: 'bg-red-500/5',    color: '#E5484D' },
     HIGH:     { border: 'border-l-orange-500', bg: 'bg-orange-500/5', color: '#F76B15' },
     MEDIUM:   { border: 'border-l-yellow-500', bg: 'bg-yellow-500/5', color: '#F5A524' },
-    LOW:      { border: 'border-l-blue-400',   bg: 'bg-blue-500/5',   color: '#E8B04B' },
+    LOW:      { border: 'border-l-blue-400',   bg: 'bg-blue-500/5',   color: '#4C9AFF' },
 };
 
 function formatRelativeTime(ts) {

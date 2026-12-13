@@ -12,7 +12,7 @@ function colorFor(score) {
     if (score >= 80) return '#E5484D';
     if (score >= 60) return '#F76B15';
     if (score >= 30) return '#F5A524';
-    if (score > 0)   return '#E8B04B';
+    if (score > 0)   return '#4C9AFF';
     return '#2a3947';
 }
 

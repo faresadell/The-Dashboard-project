@@ -125,8 +125,8 @@ export default function QuickScanPopover({ isScanning, onScanStarted }) {
                     onClick={() => !isScanning && setOpen((p) => !p)}
                     disabled={isScanning}
                     style={isScanning
-                        ? { background: '#0d2030', border: '1px solid #1F3A66', color: '#D09A38', cursor: 'not-allowed', padding: '6px 16px', borderRadius: 12, fontSize: 11, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', display: 'flex', alignItems: 'center', gap: 8 }
-                        : { background: '#E8B04B', color: '#06142A', padding: '6px 16px', borderRadius: 12, fontSize: 11, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', border: 'none' }
+                        ? { background: '#0d2030', border: '1px solid #1F3A66', color: '#2F6FEB', cursor: 'not-allowed', padding: '6px 16px', borderRadius: 12, fontSize: 11, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', display: 'flex', alignItems: 'center', gap: 8 }
+                        : { background: '#4C9AFF', color: '#06142A', padding: '6px 16px', borderRadius: 12, fontSize: 11, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', border: 'none' }
                     }
                 >
                     <Zap size={14} />
@@ -148,7 +148,7 @@ export default function QuickScanPopover({ isScanning, onScanStarted }) {
                     >
                         {/* Header */}
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12, paddingBottom: 10, borderBottom: `1px solid ${BORDER}` }}>
-                            <Zap size={13} color="#D09A38" />
+                            <Zap size={13} color="#2F6FEB" />
                             <span style={{ fontSize: 10, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.2em', color: '#EAF0FA' }}>Confirm Scan</span>
                         </div>
 
@@ -167,7 +167,7 @@ export default function QuickScanPopover({ isScanning, onScanStarted }) {
                                 <p style={{ color: TEXT_MID, fontSize: 11, marginBottom: 12 }}>Add a target before running a scan.</p>
                                 <button
                                     onClick={() => { setOpen(false); window.dispatchEvent(new CustomEvent('dashboard:navigate', { detail: { tab: 'operations', sub: 'targets' } })); }}
-                                    style={{ width: '100%', padding: '7px 12px', borderRadius: 8, background: '#E8B04B', color: '#06142A', fontSize: 10, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', border: 'none', cursor: 'pointer' }}
+                                    style={{ width: '100%', padding: '7px 12px', borderRadius: 8, background: '#4C9AFF', color: '#06142A', fontSize: 10, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', border: 'none', cursor: 'pointer' }}
                                 >
                                     Add a target
                                 </button>
@@ -180,7 +180,7 @@ export default function QuickScanPopover({ isScanning, onScanStarted }) {
                                     <div>
                                         <p style={labelStyle}>Target</p>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                                            <span style={{ fontSize: 10, fontFamily: 'monospace', padding: '2px 8px', borderRadius: 6, background: '#0F2547', color: '#F0C877', border: `1px solid #1F3A66`, maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                            <span style={{ fontSize: 10, fontFamily: 'monospace', padding: '2px 8px', borderRadius: 6, background: '#0F2547', color: '#8CBBFF', border: `1px solid #1F3A66`, maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                                 {primaryTarget.name || primaryTarget.base_url}
                                             </span>
                                             {targets.length > 1 && (
@@ -208,7 +208,7 @@ export default function QuickScanPopover({ isScanning, onScanStarted }) {
                                         onClick={handleRun}
                                         disabled={submitting || readOnly}
                                         title={readOnly ? 'admin / analyst only' : undefined}
-                                        style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '7px 12px', borderRadius: 8, background: '#E8B04B', color: '#06142A', fontSize: 10, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', border: 'none', cursor: (submitting || readOnly) ? 'not-allowed' : 'pointer', opacity: (submitting || readOnly) ? 0.4 : 1 }}
+                                        style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '7px 12px', borderRadius: 8, background: '#4C9AFF', color: '#06142A', fontSize: 10, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', border: 'none', cursor: (submitting || readOnly) ? 'not-allowed' : 'pointer', opacity: (submitting || readOnly) ? 0.4 : 1 }}
                                     >
                                         {submitting ? <Loader2 size={13} className="animate-spin" /> : <><Zap size={13} /> Run</>}
                                     </button>
@@ -216,7 +216,7 @@ export default function QuickScanPopover({ isScanning, onScanStarted }) {
                                         onClick={handleConfigure}
                                         disabled={submitting || readOnly}
                                         title={readOnly ? 'admin / analyst only' : 'Open the full scan configuration modal (C)'}
-                                        style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 12px', borderRadius: 8, background: '#0F2547', color: '#F0C877', border: `1px solid #1F3A66`, fontSize: 10, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', cursor: (submitting || readOnly) ? 'not-allowed' : 'pointer', opacity: (submitting || readOnly) ? 0.4 : 1 }}
+                                        style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 12px', borderRadius: 8, background: '#0F2547', color: '#8CBBFF', border: `1px solid #1F3A66`, fontSize: 10, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', cursor: (submitting || readOnly) ? 'not-allowed' : 'pointer', opacity: (submitting || readOnly) ? 0.4 : 1 }}
                                     >
                                         <Settings size={12} /> Configure
                                     </button>

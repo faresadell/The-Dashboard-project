@@ -662,7 +662,7 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
             {/* ── Bulk action toolbar ──────────────────────────────────── */}
             {selectedIds.size > 0 && (
                 <div className="sticky top-0 z-20 flex items-center gap-2 flex-wrap px-4 py-2.5 rounded-xl border border-cyan-400/20 backdrop-blur-md"
-                    style={{ background: 'rgba(232,176,75,0.05)' }}>
+                    style={{ background: 'rgba(76,154,255,0.05)' }}>
                     <span className="text-xs font-black text-cyan-400 tabular-nums shrink-0">
                         {selectedIds.size} selected
                     </span>
@@ -836,7 +836,7 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                                             <span className="text-gray-500 text-[9px] font-black uppercase tracking-widest">Confidence</span>
                                             <div className="w-[80px] h-1 bg-white/5 rounded-full overflow-hidden">
                                                 <div
-                                                    className="h-full bg-gradient-to-r from-cyber-neon to-cyber-vibrant shadow-[0_0_8px_rgba(232,176,75,0.5)]"
+                                                    className="h-full bg-gradient-to-r from-cyber-neon to-cyber-vibrant shadow-[0_0_8px_rgba(76,154,255,0.5)]"
                                                     style={{ width: `${vuln.confidence_score * 100}%` }}
                                                 />
                                             </div>

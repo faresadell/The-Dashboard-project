@@ -38,7 +38,7 @@ export default function EmptyState({
             <motion.div
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
-                style={{ fontSize: '2.5rem', marginBottom: '0.75rem', filter: 'drop-shadow(0 0 18px rgba(232,176,75,.35))' }}
+                style={{ fontSize: '2.5rem', marginBottom: '0.75rem', filter: 'drop-shadow(0 0 18px rgba(76,154,255,.35))' }}
             >
                 {icon}
             </motion.div>

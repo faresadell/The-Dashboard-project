@@ -105,7 +105,7 @@ const ActivityFeed = ({ refresh, compact = false, isScanning = false }) => {
                                 <motion.div
                                     key={event.id || index}
                                     layout
-                                    initial={{ opacity: 0, y: 8, backgroundColor: 'rgba(232,176,75,0.1)' }}
+                                    initial={{ opacity: 0, y: 8, backgroundColor: 'rgba(76,154,255,0.1)' }}
                                     animate={{ opacity: 1, y: 0, backgroundColor: 'rgba(255,255,255,0)' }}
                                     exit={{ opacity: 0, height: 0 }}
                                     transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1], backgroundColor: { duration: 1.2 } }}

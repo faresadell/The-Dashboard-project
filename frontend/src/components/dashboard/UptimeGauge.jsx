@@ -4,7 +4,7 @@ import useCountUp from '../../hooks/useCountUp';
 
 const getColor = (v) => {
     if (v > 80) return '#2EB67D';
-    if (v > 50) return '#E8B04B';
+    if (v > 50) return '#4C9AFF';
     if (v > 20) return '#F5A524';
     return '#E5484D';
 };

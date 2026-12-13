@@ -43,7 +43,7 @@ const EnvSwitcher = () => {
                                 layoutId="env-switcher-active"
                                 transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                                 className="absolute inset-0 rounded-lg"
-                                style={{ background: 'rgba(232,176,75,0.12)', border: '1px solid rgba(232,176,75,0.3)' }}
+                                style={{ background: 'rgba(76,154,255,0.12)', border: '1px solid rgba(76,154,255,0.3)' }}
                             />
                         )}
                         <span className="relative z-10">{e.label}</span>

@@ -7,13 +7,13 @@
   --transition-fast:   150ms cubic-bezier(0.34, 1.56, 0.64, 1);
   --transition-smooth: 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --transition-slow:   600ms cubic-bezier(0.165, 0.84, 0.44, 1);
-  --color-cyan:   #E8B04B;
+  --color-cyan:   #4C9AFF;
   --color-green:  #2EB67D;
   --color-amber:  #F5A524;
   --color-red:    #E5484D;
   --color-bg:     #081A33;
   --color-surface:#0F2547;
-  --color-teal:   #D9B26A;
+  --color-teal:   #7FB0F5;
 }
 
 /* ─── Global Reset & Base ───────────────────────────────── */
@@ -41,15 +41,15 @@ code, pre { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12px;
 /* ─── Scrollbar ─────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: rgba(15,30,38, 0.5); }
-::-webkit-scrollbar-thumb { background: rgba(232,176,75, 0.25); border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(232,176,75, 0.5); }
+::-webkit-scrollbar-thumb { background: rgba(76,154,255, 0.25); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(76,154,255, 0.5); }
 
 /* ─── Accessibility ─────────────────────────────────────── */
 
 /* 1. Kill the default browser outline, restore it only for keyboard users */
 * { outline: none; }
 :focus-visible {
-  outline: 2px solid rgba(232,176,75, 0.65);
+  outline: 2px solid rgba(76,154,255, 0.65);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -65,7 +65,7 @@ button:focus-visible, a:focus-visible {
   top: 4px;
   z-index: 9999;
   padding: 8px 18px;
-  background: #E8B04B;
+  background: #4C9AFF;
   color: #0a1c28;
   font-weight: 900;
   font-size: 13px;
@@ -122,7 +122,7 @@ button:focus-visible, a:focus-visible {
     @apply glass-card cursor-pointer;
   }
   .glass-card-interactive:hover {
-    border-color: rgba(232,176,75, 0.4);
+    border-color: rgba(76,154,255, 0.4);
     
   }
 
@@ -134,14 +134,14 @@ button:focus-visible, a:focus-visible {
   /* Network Topology Node Box */
   .node-box {
     background: rgba(10,31,61, 0.88);
-    border: 2px solid rgba(232,176,75, 0.45);
+    border: 2px solid rgba(76,154,255, 0.45);
     border-radius: 20px;
-    box-shadow: 0 0 12px rgba(232,176,75,0.18), inset 0 1px 0 rgba(255,255,255,0.04);
+    box-shadow: 0 0 12px rgba(76,154,255,0.18), inset 0 1px 0 rgba(255,255,255,0.04);
     transition: all var(--transition-smooth);
   }
   .node-box:hover {
-    border-color: rgba(232,176,75, 0.75);
-    box-shadow: 0 0 24px rgba(232,176,75,0.38), inset 0 1px 0 rgba(255,255,255,0.06);
+    border-color: rgba(76,154,255, 0.75);
+    box-shadow: 0 0 24px rgba(76,154,255,0.38), inset 0 1px 0 rgba(255,255,255,0.06);
   }
 
   /* Glow Utilities */
@@ -153,20 +153,20 @@ button:focus-visible, a:focus-visible {
   .glow-purple      { box-shadow: 0 0 0 1px rgba(255,255,255,0.06); }
 
   /* Neon text */
-  .neon-text { color: #E8B04B; }
-  .terminal-text   { font-family: 'JetBrains Mono', Consolas, monospace; color: #E8B04B; letter-spacing: -0.02em; }
+  .neon-text { color: #4C9AFF; }
+  .terminal-text   { font-family: 'JetBrains Mono', Consolas, monospace; color: #4C9AFF; letter-spacing: -0.02em; }
 
   /* Cyber Divider */
   .cyber-divider {
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(232,176,75,0.2), transparent);
+    background: linear-gradient(90deg, transparent, rgba(76,154,255,0.2), transparent);
     margin: 16px 0;
   }
 
   /* Cyber Input */
   .cyber-input {
     background: rgba(10,17,24,0.7);
-    border: 1px solid rgba(232,176,75,0.2);
+    border: 1px solid rgba(76,154,255,0.2);
     border-radius: 8px;
     color: rgba(255,255,255,0.9);
     padding: 10px 14px;
@@ -178,8 +178,8 @@ button:focus-visible, a:focus-visible {
   }
   .cyber-input:focus {
     background: rgba(10,31,61,0.85);
-    border-color: rgba(232,176,75,0.6);
-    box-shadow: 0 0 20px rgba(232,176,75,0.25), inset 0 1px 0 rgba(255,255,255,0.04);
+    border-color: rgba(76,154,255,0.6);
+    box-shadow: 0 0 20px rgba(76,154,255,0.25), inset 0 1px 0 rgba(255,255,255,0.04);
   }
   .cyber-input::placeholder { color: rgba(255,255,255,0.28); }
 
@@ -213,9 +213,9 @@ button:focus-visible, a:focus-visible {
     border-color: rgba(245,165,36,0.4);
   }
   .badge-low, .severity-low {
-    color: #E8B04B;
-    background: rgba(232,176,75,0.08);
-    border-color: rgba(232,176,75,0.25);
+    color: #4C9AFF;
+    background: rgba(76,154,255,0.08);
+    border-color: rgba(76,154,255,0.25);
   }
   .badge-safe, .severity-safe {
     color: #2EB67D;
@@ -233,7 +233,7 @@ button:focus-visible, a:focus-visible {
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 2px;
-    background: linear-gradient(90deg, transparent, rgba(232,176,75,0.55), transparent);
+    background: linear-gradient(90deg, transparent, rgba(76,154,255,0.55), transparent);
     animation: scanLine 6s linear infinite;
     pointer-events: none;
     z-index: 10;
@@ -245,7 +245,7 @@ button:focus-visible, a:focus-visible {
     content: '';
     position: absolute; top: 0; left: 0;
     width: 100%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(232,176,75,0.25), transparent);
+    background: linear-gradient(90deg, transparent, rgba(76,154,255,0.25), transparent);
     animation: dataFlow 2s ease-in-out infinite;
     pointer-events: none;
   }
@@ -271,7 +271,7 @@ button:focus-visible, a:focus-visible {
   /* Scan pipeline steps */
   .scan-step           { @apply flex flex-col items-center gap-1.5 flex-1; }
   .scan-step-dot       { @apply h-7 w-7 rounded-full border-2 flex items-center justify-center text-xs font-black transition-all duration-500; }
-  .scan-step-dot-active  { border-color: #E8B04B; background: rgba(232,176,75,0.15); color: #E8B04B; box-shadow: 0 0 12px rgba(232,176,75,0.5); animation: pulse 1.2s infinite; }
+  .scan-step-dot-active  { border-color: #4C9AFF; background: rgba(76,154,255,0.15); color: #4C9AFF; box-shadow: 0 0 12px rgba(76,154,255,0.5); animation: pulse 1.2s infinite; }
   .scan-step-dot-done    { border-color: #2EB67D; background: rgba(46,182,125,0.15); color: #2EB67D; }
   .scan-step-dot-pending { border-color: rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.3); }
 
@@ -279,16 +279,12 @@ button:focus-visible, a:focus-visible {
   .log-line-critical { color: #E5484D; }
   .log-line-high     { color: #F76B15; }
   .log-line-medium   { color: #F5A524; }
-  .log-line-info     { color: #E8B04B; }
+  .log-line-info     { color: #4C9AFF; }
   .log-line-success  { color: #2EB67D; }
   .log-line-default  { color: rgba(255,255,255,0.5); }
 
   /* Grid background */
-  .grid-bg {
-    background-image:
-      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(232,176,75,0.025) 39px, rgba(232,176,75,0.025) 40px),
-      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(232,176,75,0.025) 39px, rgba(232,176,75,0.025) 40px);
-  }
+    .grid-bg { background: none; }
 }
 
 /* ─── Utility Animations ─────────────────────────────────── */
@@ -322,15 +318,15 @@ button:focus-visible, a:focus-visible {
   --osc-surface:   #0F2547;
   --osc-line:      rgba(255,255,255, 0.08);
   --osc-line-hover:rgba(255,255,255, 0.18);
-  --osc-accent:    #E8B04B;
-  --osc-accent-hi: #F0C877;
+  --osc-accent:    #4C9AFF;
+  --osc-accent-hi: #8CBBFF;
   --osc-ok:        #2EB67D;
   --osc-danger:    #E5484D;
   --osc-ease:      cubic-bezier(0.2, 0.8, 0.2, 1);
   --sidebar-width: 256px;
 }
 
-::selection { background: rgba(232,176,75, 0.28); color: #fff; }
+::selection { background: rgba(76,154,255, 0.28); color: #fff; }
 html { scroll-behavior: smooth; color-scheme: dark; }
 body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
 
@@ -349,15 +345,7 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
   background:
     #081A33;
 }
-.aurora__grid {
-  position: absolute; inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
-  background-size: 48px 48px;
-  -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 30%, #000 20%, transparent 75%);
-          mask-image: radial-gradient(ellipse 75% 60% at 50% 30%, #000 20%, transparent 75%);
-}
+.aurora__grid { display: none; }
 
 /* ── Surfaces ────────────────────────────────────────────────────────────── */
 .glass-pro, .glass-card {
@@ -384,10 +372,10 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
 .btn-primary {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
   padding: .6rem 1.1rem; border-radius: 8px; font-weight: 600; font-size: 13px;
-  color: #06142A; font-weight: 700; background: #E8B04B; border: 1px solid transparent;
+  color: #FFFFFF; font-weight: 600; background: #2F6FEB; border: 1px solid transparent;
   transition: background-color .15s var(--osc-ease), transform .1s;
 }
-.btn-primary:hover:not(:disabled) { background: #F0C16A; }
+.btn-primary:hover:not(:disabled) { background: #4A85F5; }
 .btn-primary:active:not(:disabled) { transform: translateY(1px); }
 .btn-ghost {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
@@ -404,9 +392,9 @@ body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; 
   transition: border-color .15s, box-shadow .15s;
 }
 .field::placeholder { color: rgba(255,255,255,.3); }
-.field:focus { border-color: var(--osc-accent); box-shadow: 0 0 0 3px rgba(232,176,75, .15); }
+.field:focus { border-color: var(--osc-accent); box-shadow: 0 0 0 3px rgba(76,154,255, .15); }
 .cyber-input { background: rgba(0,0,0,.25); border: 1px solid var(--osc-line-hover); border-radius: 8px; }
-.cyber-input:focus { border-color: var(--osc-accent); box-shadow: 0 0 0 3px rgba(232,176,75, .15); }
+.cyber-input:focus { border-color: var(--osc-accent); box-shadow: 0 0 0 3px rgba(76,154,255, .15); }
 .cyber-badge { border-radius: 999px; padding: 2px 9px; font-size: 11px; }
 
 /* ── Status dot ──────────────────────────────────────────────────────────── */
@@ -458,13 +446,11 @@ table.w-full td { vertical-align: middle; }
 /* ── Form controls ───────────────────────────────────────────────────────── */
 select { color-scheme: dark; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
 select:hover:not(:disabled) { border-color: rgba(255,255,255,.25); }
-select:focus-visible { border-color: var(--osc-accent) !important; box-shadow: 0 0 0 3px rgba(232,176,75,.15); outline: none; }
+select:focus-visible { border-color: var(--osc-accent) !important; box-shadow: 0 0 0 3px rgba(76,154,255,.15); outline: none; }
 input[type="checkbox"] { accent-color: var(--osc-accent); }
 
 /* ── Network topology stage ──────────────────────────────────────────────── */
 .topology-stage {
-  background-image: radial-gradient(rgba(255,255,255,.09) 1px, transparent 1.2px);
-  background-size: 24px 24px;
   background-color: rgba(6,20,42, .55);
 }
 .topology-legend { animation: revealUp .3s var(--osc-ease) both; }
@@ -473,7 +459,7 @@ input[type="checkbox"] { accent-color: var(--osc-accent); }
   .live-dot::after, .marquee__track, .skeleton-shimmer, .animate-pulse.bg-white\/5 { animation: none !important; }
 }
 
-.glass-card-interactive:hover { border-color: rgba(232,176,75, .4); }
+.glass-card-interactive:hover { border-color: rgba(76,154,255, .4); }
 
 /* ─── Motion layer (Aegis) ───────────────────────────────────────────────────
    Pure-CSS so it applies everywhere: staggered card entrance, tactile hover,
@@ -495,8 +481,8 @@ input[type="checkbox"] { accent-color: var(--osc-accent); }
 /* Hover: accent edge + soft lift shadow (no transform, keeps canvas hit-testing exact) */
 .glass-card, .glass-pro { transition: border-color .2s ease, box-shadow .25s ease, background-color .2s ease; }
 .glass-card:hover, .glass-pro:hover {
-  border-color: rgba(232,176,75,.38);
-  box-shadow: 0 0 0 1px rgba(232,176,75,.10), 0 8px 24px rgba(0,0,0,.38);
+  border-color: rgba(76,154,255,.38);
+  box-shadow: 0 0 0 1px rgba(76,154,255,.10), 0 8px 24px rgba(0,0,0,.38);
 }
 .glass-card-interactive { cursor: pointer; }
 .glass-card-interactive:active { transform: scale(.995); }
@@ -504,12 +490,12 @@ input[type="checkbox"] { accent-color: var(--osc-accent); }
 /* Buttons: tactile press + animated sheen on primary */
 button, a { transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .2s ease, transform .12s ease; }
 .btn-primary { background-image: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.18) 50%, transparent 70%); background-size: 250% 100%; background-position: -200% 0; }
-.btn-primary:hover:not(:disabled) { animation: aegSheen .9s ease; box-shadow: 0 4px 14px rgba(232,176,75,.30); }
+.btn-primary:hover:not(:disabled) { animation: aegSheen .9s ease; box-shadow: 0 4px 14px rgba(76,154,255,.30); }
 .btn-primary:active:not(:disabled), .btn-ghost:active:not(:disabled) { transform: scale(.97); }
 
 /* Tables and lists: row highlight + entrance */
 tbody tr { transition: background-color .15s ease; }
-tbody tr:hover { background-color: rgba(232,176,75,.06); }
+tbody tr:hover { background-color: rgba(76,154,255,.06); }
 tbody tr { animation: aegRowIn .35s ease both; }
 tbody tr:nth-child(2) { animation-delay: .03s; } tbody tr:nth-child(3) { animation-delay: .06s; }
 tbody tr:nth-child(4) { animation-delay: .09s; } tbody tr:nth-child(5) { animation-delay: .12s; }

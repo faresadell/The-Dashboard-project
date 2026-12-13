@@ -13,7 +13,7 @@ const SEV_ORDER = ['critical', 'high', 'medium', 'low'];
 //   critical → magenta-red   #E5484D
 //   high     → orange        #F76B15
 //   medium   → amber/yellow  #F5A524
-//   low      → cyan          #F0C877
+//   low      → cyan          #8CBBFF
 const SEV_META = {
     critical: {
         label: 'Critical',
@@ -41,10 +41,10 @@ const SEV_META = {
     },
     low: {
         label: 'Low',
-        color: '#F0C877',
-        glow:  'rgba(232,176,75,0.20)',
-        bg:    'rgba(232,176,75,0.07)',
-        border:'rgba(232,176,75,0.25)',
+        color: '#8CBBFF',
+        glow:  'rgba(76,154,255,0.20)',
+        bg:    'rgba(76,154,255,0.07)',
+        border:'rgba(76,154,255,0.25)',
         text:  '#44ddff',
     },
     info: {

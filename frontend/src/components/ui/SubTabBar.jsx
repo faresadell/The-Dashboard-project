@@ -32,7 +32,7 @@ const SubTabBar = ({ tabs = [], active, onChange, layoutGroup = 'subtab' }) => (
                         <motion.span
                             layoutId={`subtab-pill-${layoutGroup}`}
                             className="absolute inset-0 rounded-lg"
-                            style={{ background: '#E8B04B' }}
+                            style={{ background: '#4C9AFF' }}
                             transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
                         />
                     )}

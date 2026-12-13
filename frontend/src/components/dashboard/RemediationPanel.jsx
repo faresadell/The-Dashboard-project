@@ -60,7 +60,7 @@ export default function RemediationPanel({ vulnerability }) {
                                     href={ref}
                                     target="_blank"
                                     rel="noreferrer"
-                                    style={{ color: '#E8B04B' }}
+                                    style={{ color: '#4C9AFF' }}
                                 >
                                     {ref}
                                 </a>

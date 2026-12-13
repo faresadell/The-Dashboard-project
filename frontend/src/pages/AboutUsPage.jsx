@@ -150,11 +150,11 @@ export default function AboutUsPage() {
                     <div className="pointer-events-none absolute inset-0">
                         <div
                             className="absolute top-[-30%] right-[-10%] w-[600px] h-[600px] rounded-full opacity-[0.07]"
-                            style={{ background: '#D9B26A', filter: 'blur(140px)' }}
+                            style={{ background: '#7FB0F5', filter: 'blur(140px)' }}
                         />
                         <div
                             className="absolute bottom-[-25%] left-[-12%] w-[500px] h-[500px] rounded-full opacity-[0.06]"
-                            style={{ background: '#E8B04B', filter: 'blur(140px)' }}
+                            style={{ background: '#4C9AFF', filter: 'blur(140px)' }}
                         />
                     </div>
 

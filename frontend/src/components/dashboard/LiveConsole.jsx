@@ -215,7 +215,7 @@ const LiveConsole = () => {
                     {/* Log Output */}
                     <div className="flex-1 overflow-y-auto p-4 space-y-0.5 relative" id="console-output">
                         {/* Scanning line effect */}
-                        <div className="absolute top-0 left-0 right-0 h-px bg-cyber-neon/20 shadow-[0_0_8px_rgba(232,176,75,0.4)] animate-scan-line pointer-events-none" />
+                        <div className="absolute top-0 left-0 right-0 h-px bg-cyber-neon/20 shadow-[0_0_8px_rgba(76,154,255,0.4)] animate-scan-line pointer-events-none" />
 
                         {logs.length === 0 && (
                             <div className="flex flex-col items-center justify-center h-full text-gray-700 gap-2">

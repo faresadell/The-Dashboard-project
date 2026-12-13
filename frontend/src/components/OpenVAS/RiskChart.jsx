@@ -4,7 +4,7 @@ const SEVERITIES = [
     { key: ['CRITICAL', 'critical'], label: 'Critical', color: '#E5484D', bg: 'rgba(229,72,77,0.12)',  border: 'rgba(229,72,77,0.3)'  },
     { key: ['HIGH',     'high'    ], label: 'High',     color: '#F76B15', bg: 'rgba(247,107,21,0.12)', border: 'rgba(247,107,21,0.3)' },
     { key: ['MEDIUM',   'medium'  ], label: 'Medium',   color: '#F5A524', bg: 'rgba(245,165,36,0.12)', border: 'rgba(245,165,36,0.3)' },
-    { key: ['LOW',      'low'     ], label: 'Low',      color: '#F0C877', bg: 'rgba(232,176,75,0.10)', border: 'rgba(232,176,75,0.28)' },
+    { key: ['LOW',      'low'     ], label: 'Low',      color: '#8CBBFF', bg: 'rgba(76,154,255,0.10)', border: 'rgba(76,154,255,0.28)' },
 ];
 
 const RiskChart = ({ data }) => {

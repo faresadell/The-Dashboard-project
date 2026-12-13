@@ -4,7 +4,7 @@ import { Terminal, Brain, Shield, AlertTriangle, Bug, Info, CheckCircle } from '
 
 // ── Log level / agent colour map ─────────────────────────────────────────────
 const AGENT_META = {
-    recon:    { icon: <Shield    className="h-3 w-3" />, color: '#E8B04B' },
+    recon:    { icon: <Shield    className="h-3 w-3" />, color: '#4C9AFF' },
     attack:   { icon: <AlertTriangle className="h-3 w-3" />, color: '#F76B15' },
     validate: { icon: <Brain     className="h-3 w-3" />, color: '#9A8CF8' },
     report:   { icon: <CheckCircle  className="h-3 w-3" />, color: '#2EB67D' },
@@ -15,7 +15,7 @@ const AGENT_META = {
 const LEVEL_COLORS = {
     error: '#E5484D',
     warn:  '#F5A524',
-    info:  '#E8B04B',
+    info:  '#4C9AFF',
     debug: '#4b5563',
 };
 

@@ -115,7 +115,7 @@ export default function LoginPage() {
                             <div className="flex flex-col items-center mb-8">
                                 <div
                                     className="grid place-items-center w-12 h-12 rounded-lg mb-5"
-                                    style={{ background: 'rgba(232,176,75,0.12)', border: '1px solid rgba(232,176,75,0.3)' }}
+                                    style={{ background: 'rgba(76,154,255,0.12)', border: '1px solid rgba(76,154,255,0.3)' }}
                                 >
                                     <Shield className="w-6 h-6 text-cyan-300" />
                                 </div>

@@ -63,7 +63,7 @@ const ScanButton = ({ onScanStarted }) => {
     return (
         <button
             onClick={() => setShowInput(true)}
-            className="group relative overflow-hidden rounded-xl bg-gradient-to-r from-cyber-accent to-blue-600 p-6 transition-all hover:scale-[1.02] active:scale-[0.98] shadow-[0_0_20px_rgba(232,176,75,0.3)] hover:shadow-[0_0_40px_rgba(232,176,75,0.5)]"
+            className="group relative overflow-hidden rounded-xl bg-gradient-to-r from-cyber-accent to-blue-600 p-6 transition-all hover:scale-[1.02] active:scale-[0.98] shadow-[0_0_20px_rgba(76,154,255,0.3)] hover:shadow-[0_0_40px_rgba(76,154,255,0.5)]"
         >
             <div className="relative z-10 flex items-center justify-between">
                 <div>

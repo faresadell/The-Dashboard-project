@@ -7,7 +7,7 @@ const COLORS = {
     CRITICAL: '#E5484D',
     HIGH:     '#F76B15',
     MEDIUM:   '#F5A524',
-    LOW:      '#E8B04B',
+    LOW:      '#4C9AFF',
     INFO:     '#8FA3C4',
 };
 
@@ -60,7 +60,7 @@ export default function SeverityDonut() {
                     <Tooltip
                         contentStyle={{
                             background: '#0a0a0a',
-                            border: '1px solid rgba(232,176,75,0.4)',
+                            border: '1px solid rgba(76,154,255,0.4)',
                             color: '#EAF0FA',
                         }}
                     />

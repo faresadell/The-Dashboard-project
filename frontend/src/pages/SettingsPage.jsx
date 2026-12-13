@@ -48,12 +48,12 @@ export default function SettingsPage() {
 
     return (
         <div style={{ padding: '1.5rem', color: '#EAF0FA', maxWidth: 720 }}>
-            <h2 style={{ color: '#E8B04B', marginTop: 0 }}>Settings</h2>
+            <h2 style={{ color: '#4C9AFF', marginTop: 0 }}>Settings</h2>
 
             <section style={{ marginBottom: '2rem' }}>
                 <h3 style={{ color: '#C9D6EC', fontSize: 16, marginBottom: '0.5rem' }}>Account</h3>
                 <p style={{ margin: 0, color: '#9DB0CF' }}>
-                    {user?.email} — <span style={{ color: '#E8B04B' }}>{user?.role}</span>
+                    {user?.email} — <span style={{ color: '#4C9AFF' }}>{user?.role}</span>
                 </p>
                 <button
                     onClick={logout}
@@ -94,9 +94,9 @@ export default function SettingsPage() {
                         disabled={pwLoading}
                         style={{
                             padding: '0.5rem 1rem',
-                            background: 'rgba(232,176,75,0.1)',
-                            border: '1px solid #E8B04B',
-                            color: '#E8B04B',
+                            background: 'rgba(76,154,255,0.1)',
+                            border: '1px solid #4C9AFF',
+                            color: '#4C9AFF',
                             cursor: pwLoading ? 'wait' : 'pointer',
                         }}
                     >
@@ -157,7 +157,7 @@ const inputStyle = {
     marginBottom: '0.5rem',
     padding: '0.5rem',
     background: '#0a0a0a',
-    border: '1px solid #E8B04B',
+    border: '1px solid #4C9AFF',
     color: '#EAF0FA',
     fontFamily: 'inherit',
 };

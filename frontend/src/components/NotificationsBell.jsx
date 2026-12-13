@@ -16,7 +16,7 @@ const SEV_COLOR = {
     critical: '#E5484D',
     high:     '#F76B15',
     medium:   '#F5A524',
-    low:      '#E8B04B',
+    low:      '#4C9AFF',
     info:     '#94a3b8',
 };
 

@@ -14,23 +14,23 @@
 }
 
 .gradient-card-cyan {
-    background: linear-gradient(135deg, #E8B04B 0%, #0099ff 100%);
+    background: linear-gradient(135deg, #4C9AFF 0%, #0099ff 100%);
     border-radius: 16px;
     padding: 24px;
     color: white;
-    box-shadow: 0 8px 24px rgba(232,176,75, 0.3);
+    box-shadow: 0 8px 24px rgba(76,154,255, 0.3);
     transition: transform 0.2s;
 }
 
 .gradient-card-cyan:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(232,176,75, 0.4);
+    box-shadow: 0 12px 32px rgba(76,154,255, 0.4);
 }
 
 .metric-value {
     font-size: 2.5rem;
     font-weight: 700;
-    background: linear-gradient(135deg, #8B7CF6, #E8B04B);
+    background: linear-gradient(135deg, #8B7CF6, #4C9AFF);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;

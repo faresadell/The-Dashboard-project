@@ -14,9 +14,9 @@ export default {
             colors: {
                 // Graphite + single restrained blue accent (SOC-platform palette)
                 gray: { 400: '#9DB0CF', 500: '#8FA3C4', 600: '#7E92B5', 700: '#5F7499', 800: '#1B3358', 900: '#0F2547', 950: '#081A33' },
-                cyan:   { 50:'#FDF6E7',100:'#FAEBC9',200:'#F5DB9E',300:'#F0C877',400:'#E8B04B',500:'#D09A38',600:'#B27F28',700:'#8C6320',800:'#6B4C18',900:'#4A3511' },
-                teal:   { 300:'#F0C877',400:'#EDBB5E',500:'#E8B04B',600:'#D09A38' },
-                sky:    { 300:'#F0C877',400:'#F0C877',500:'#E8B04B',600:'#D09A38' },
+                cyan:   { 50:'#EAF2FF',100:'#D6E6FF',200:'#B3D0FF',300:'#8CBBFF',400:'#4C9AFF',500:'#2F6FEB',600:'#2B5FD0',700:'#2249A3',800:'#1B397E',900:'#142A5C' },
+                teal:   { 300:'#8CBBFF',400:'#6AAEFF',500:'#4C9AFF',600:'#2F6FEB' },
+                sky:    { 300:'#8CBBFF',400:'#8CBBFF',500:'#4C9AFF',600:'#2F6FEB' },
                 rose:   { 300:'#F28B8F',400:'#EB5C61',500:'#E5484D',600:'#CE3A40' },
                 red:    { 300:'#F28B8F',400:'#EB5C61',500:'#E5484D',600:'#CE3A40' },
                 orange: { 300:'#FA9A5C',400:'#F98338',500:'#F76B15',600:'#DB5A0A' },
@@ -28,22 +28,22 @@ export default {
                 violet: { 300:'#B3A9FA',400:'#9A8CF8',500:'#8B7CF6' },
                 cyber: {
                     dark: "#081A33", deep: "#0F2547", light: "#1B3358",
-                    accent: "#E8B04B", vibrant: "#D9B26A", neon: "#E8B04B",
+                    accent: "#4C9AFF", vibrant: "#7FB0F5", neon: "#4C9AFF",
                     danger: "#E5484D", success: "#2EB67D", warning: "#F5A524",
                     bg: "#081A33", surface: "#0F2547",
                     safe: "#2EB67D", medium: "#F5A524", critical: "#E5484D",
-                    muted: "#1B3358", ghost: "#06142A", teal: "#D9B26A",
+                    muted: "#1B3358", ghost: "#06142A", teal: "#7FB0F5",
                 }
             },
             backgroundImage: {
                 'cyber-gradient': 'none',
-                'grid-pattern': 'repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.025) 39px, rgba(255,255,255,0.025) 40px), repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.025) 39px, rgba(255,255,255,0.025) 40px)',
+                'grid-pattern': 'none',
             },
             boxShadow: {
-                'neon':          '0 0 0 1px rgba(232,176,75,0.35)',
-                'neon-sm':       '0 0 0 1px rgba(232,176,75,0.35)',
-                'neon-lg':       '0 0 0 1px rgba(232,176,75,0.35)',
-                'neon-intense':  '0 0 0 1px rgba(232,176,75,0.35)',
+                'neon':          '0 0 0 1px rgba(76,154,255,0.35)',
+                'neon-sm':       '0 0 0 1px rgba(76,154,255,0.35)',
+                'neon-lg':       '0 0 0 1px rgba(76,154,255,0.35)',
+                'neon-intense':  '0 0 0 1px rgba(76,154,255,0.35)',
                 'danger-glow':   '0 2px 8px rgba(0,0,0,0.35)',
                 'success-glow':  '0 2px 8px rgba(0,0,0,0.35)',
                 'warning-glow':  '0 2px 8px rgba(0,0,0,0.35)',

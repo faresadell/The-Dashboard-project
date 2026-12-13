@@ -231,12 +231,12 @@ const Dashboard = () => {
                     role="status"
                     className="px-4 py-2 rounded-full flex items-center gap-2.5 text-[11px] font-bold tracking-wider"
                     style={{
-                        background: isScanning ? 'rgba(232,176,75,0.08)' : 'rgba(46,182,125,0.08)',
-                        border:     isScanning ? '1px solid rgba(232,176,75,0.3)' : '1px solid rgba(46,182,125,0.25)',
-                        color:      isScanning ? '#F0C877' : '#5FD0A0',
+                        background: isScanning ? 'rgba(76,154,255,0.08)' : 'rgba(46,182,125,0.08)',
+                        border:     isScanning ? '1px solid rgba(76,154,255,0.3)' : '1px solid rgba(46,182,125,0.25)',
+                        color:      isScanning ? '#8CBBFF' : '#5FD0A0',
                     }}
                 >
-                    <span className="live-dot" style={isScanning ? { background: '#E8B04B' } : undefined} />
+                    <span className="live-dot" style={isScanning ? { background: '#4C9AFF' } : undefined} />
                     {isScanning ? 'Scan in progress' : 'Monitoring'}
                 </div>
             </motion.div>
