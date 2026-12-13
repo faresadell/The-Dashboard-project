@@ -176,7 +176,7 @@ const Sidebar = ({ activeTab, onTabChange }) => {
 
     return (
         <aside
-            className={`relative h-screen z-50 transition-all duration-300 flex flex-col shrink-0 ${collapsed ? 'w-16' : 'w-64'}`}
+            className={`workspace-navigation relative h-screen z-50 transition-all duration-300 flex flex-col shrink-0 ${collapsed ? 'w-16' : 'w-64'}`}
             style={{
                 background: 'rgba(10,22,29,0.92)',
                 borderRight: '1px solid rgba(255,255,255,0.07)',
@@ -368,9 +368,9 @@ const Sidebar = ({ activeTab, onTabChange }) => {
                     onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.border = '1px solid transparent'; }}
                     title="Logout"
                 >
-                    <LogOut className="h-4 w-4 flex-shrink-0" style={{ color: 'rgba(244,63,94,0.7)' }} />
+                    <LogOut className="h-4 w-4 flex-shrink-0" style={{ color: 'var(--workspace-nav-danger, #ff9aab)' }} />
                     {!collapsed && (
-                        <span className="text-[11px] font-bold uppercase tracking-widest" style={{ color: 'rgba(244,63,94,0.7)' }}>
+                        <span className="text-[11px] font-bold uppercase tracking-widest" style={{ color: 'var(--workspace-nav-danger, #ff9aab)' }}>
                             Logout
                         </span>
                     )}

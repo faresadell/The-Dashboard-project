@@ -52,7 +52,7 @@ export default function LoginPage() {
     };
 
     return (
-        <div className="relative min-h-screen overflow-hidden text-white" style={{ background: '#060d12' }}>
+        <div className="editorial-workspace workspace-auth relative min-h-screen overflow-hidden text-white" style={{ background: '#060d12' }}>
             <AuroraBackground />
 
             <Link

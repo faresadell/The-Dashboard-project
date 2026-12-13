@@ -24,7 +24,7 @@ const EnvSwitcher = () => {
     return (
         <div
             className="flex items-center gap-0.5 rounded-xl p-0.5 relative"
-            style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(255,255,255,0.08)', }}
+            style={{ background: 'var(--workspace-inset)', border: '1px solid var(--workspace-line)', }}
             title="Scope filter — restricts Targets view by environment"
         >
             {ENVS.map(e => {
@@ -43,7 +43,7 @@ const EnvSwitcher = () => {
                                 layoutId="env-switcher-active"
                                 transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                                 className="absolute inset-0 rounded-lg"
-                                style={{ background: 'rgba(34,211,238,0.12)', border: '1px solid rgba(34,211,238,0.3)' }}
+                                style={{ background: 'var(--workspace-selected)', border: '1px solid var(--workspace-line)' }}
                             />
                         )}
                         <span className="relative z-10">{e.label}</span>
@@ -61,7 +61,7 @@ const HealthPill = ({ label, healthy }) => (
         animate={{
             backgroundColor: healthy ? 'rgba(52,211,153,0.07)' : 'rgba(255,45,111,0.09)',
             borderColor:     healthy ? 'rgba(52,211,153,0.25)' : 'rgba(255,45,111,0.35)',
-            color:           healthy ? '#6ee7b7' : '#fb7185',
+            color:           healthy ? '#156748' : '#a52944',
         }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         className="flex items-center gap-2 pl-2.5 pr-3 py-1.5 rounded-full border text-[10px] font-bold uppercase tracking-wider"
@@ -105,7 +105,7 @@ const TopBar = ({ onQuickScan, isScanning }) => {
 
     return (
         <div
-            className="h-14 px-6 flex items-center gap-4 shrink-0 relative z-10"
+            className="workspace-toolbar h-14 px-6 flex items-center gap-4 shrink-0 relative z-10"
             style={{ background: 'rgba(10,22,29,0.85)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(255,255,255,0.07)' }}
         >
             {/* Command palette trigger — opens the real ⌘K palette */}
@@ -151,7 +151,7 @@ const TopBar = ({ onQuickScan, isScanning }) => {
 const Layout = ({ children, activeTab, onTabChange, onQuickScan, isScanning }) => {
     useGlobalShortcuts();
     return (
-    <div className="min-h-screen text-gray-100 font-sans flex flex-row overflow-hidden">
+    <div className="editorial-workspace min-h-screen text-gray-100 font-sans flex flex-row overflow-hidden">
         <a href="#main-content" className="skip-link">Skip to main content</a>
         {/* Living ambient background: aurora blobs + constellation canvas */}
         <AuroraBackground />

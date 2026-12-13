@@ -56,7 +56,7 @@ export default function SignUpPage() {
     const focusOff = (e) => { e.target.style.borderColor = 'rgba(77,189,177,0.15)'; };
 
     return (
-        <div className="relative min-h-screen flex items-center justify-center overflow-hidden py-12"
+        <div className="editorial-workspace workspace-auth relative min-h-screen flex items-center justify-center overflow-hidden py-12"
              style={{ background: 'radial-gradient(ellipse at 60% 20%, #0d2e3a 0%, #10222b 45%, #0a1a22 100%)' }}>
 
             <div className="pointer-events-none absolute inset-0">

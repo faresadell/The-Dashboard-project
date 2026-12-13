@@ -247,7 +247,7 @@ const Dashboard = () => {
                     style={{
                         background: isScanning ? 'rgba(34,211,238,0.08)' : 'rgba(52,211,153,0.08)',
                         border:     isScanning ? '1px solid rgba(34,211,238,0.3)' : '1px solid rgba(52,211,153,0.25)',
-                        color:      isScanning ? '#67e8f9' : '#6ee7b7',
+                        color:      isScanning ? 'var(--workspace-blue)' : 'var(--workspace-success)',
                     }}
                 >
                     <span className="live-dot" style={isScanning ? { background: '#22d3ee' } : undefined} />

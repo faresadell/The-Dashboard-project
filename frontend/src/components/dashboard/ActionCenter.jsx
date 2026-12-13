@@ -65,7 +65,7 @@ const ActionCenter = ({ refreshKey = 0 }) => {
                         <SkeletonRow />
                     </>
                 ) : actions.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center p-6 gap-2 opacity-20">
+                    <div className="flex flex-col items-center justify-center p-6 gap-2 text-gray-500">
                         <Shield className="h-7 w-7 text-gray-500" />
                         <p className="text-[9px] font-black uppercase tracking-widest text-center leading-none">
                             Status: Clear

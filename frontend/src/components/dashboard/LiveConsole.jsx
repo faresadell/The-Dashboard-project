@@ -165,7 +165,7 @@ const LiveConsole = () => {
                     animate={{ y: 0 }}
                     exit={{ y: '100%' }}
                     transition={{ type: 'spring', stiffness: 280, damping: 30 }}
-                    className={`fixed bottom-0 left-0 right-0 z-50 ${drawerHeight} flex flex-col bg-black/95 backdrop-blur-xl border-t border-cyber-accent/20 shadow-[0_-10px_60px_rgba(0,0,0,0.8)]`}
+                    className={`workspace-console fixed bottom-0 left-0 right-0 z-50 ${drawerHeight} flex flex-col bg-black/95 backdrop-blur-xl border-t border-cyber-accent/20 shadow-[0_-10px_60px_rgba(0,0,0,0.8)]`}
                     style={{ fontFamily: "'JetBrains Mono', monospace" }}
                 >
                     {/* Console Header */}

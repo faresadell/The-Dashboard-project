@@ -10,8 +10,8 @@ const SubTabBar = ({ tabs = [], active, onChange, layoutGroup = 'subtab' }) => (
         role="tablist"
         className="tab-strip p-1 rounded-xl w-fit max-w-full mb-4 gap-0.5 relative"
         style={{
-            background: 'rgba(2,10,14,0.55)',
-            border: '1px solid rgba(255,255,255,0.08)',
+            background: 'var(--workspace-inset)',
+            border: '1px solid var(--workspace-line)',
             backdropFilter: 'blur(12px)',
         }}
     >
@@ -32,7 +32,7 @@ const SubTabBar = ({ tabs = [], active, onChange, layoutGroup = 'subtab' }) => (
                         <motion.span
                             layoutId={`subtab-pill-${layoutGroup}`}
                             className="absolute inset-0 rounded-lg"
-                            style={{ background: '#22d3ee' }}
+                            style={{ background: 'var(--workspace-selected)' }}
                             transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
                         />
                     )}

@@ -6,18 +6,18 @@ import { useRealTime } from '../context/RealTimeContext';
 
 const LAST_SEEN_KEY = 'notif.lastSeenAt';
 
-const BG        = '#0b1623';
-const BG_HOVER  = '#111e2d';
-const BORDER    = '#1e2d3d';
-const TEXT_DIM  = '#4a5a6a';
-const TEXT_MID  = '#6a7a8a';
+const BG        = 'var(--workspace-panel)';
+const BG_HOVER  = 'var(--workspace-inset)';
+const BORDER    = 'var(--workspace-line)';
+const TEXT_DIM  = 'var(--workspace-muted)';
+const TEXT_MID  = 'var(--workspace-text)';
 
 const SEV_COLOR = {
-    critical: '#f43f5e',
-    high:     '#fb923c',
-    medium:   '#fbbf24',
-    low:      '#00aaff',
-    info:     '#94a3b8',
+    critical: '#a52944',
+    high:     '#963e0e',
+    medium:   '#745708',
+    low:      '#1c5d86',
+    info:     '#516580',
 };
 
 const sevColor = (sev) => SEV_COLOR[(sev || 'info').toLowerCase()] || SEV_COLOR.info;
@@ -108,7 +108,7 @@ export default function NotificationsBell() {
                             exit={{ scale: 0, opacity: 0 }}
                             transition={{ type: 'spring', stiffness: 480, damping: 18 }}
                             className="absolute -top-0.5 -right-0.5 text-[8px] font-black rounded-full leading-tight flex items-center justify-center"
-                            style={{ background: '#f43f5e', color: '#fff', minWidth: 14, height: 14, padding: '0 3px' }}
+                            style={{ background: '#a52944', color: '#fff', minWidth: 14, height: 14, padding: '0 3px' }}
                         >
                             {unreadCount > 99 ? '99+' : unreadCount}
                         </motion.span>
@@ -193,7 +193,7 @@ export default function NotificationsBell() {
                                             <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
                                                 <div style={{ marginTop: 5, width: 8, height: 8, borderRadius: '50%', flexShrink: 0, background: dot }} />
                                                 <div style={{ flex: 1, minWidth: 0 }}>
-                                                    <p style={{ fontSize: 11, fontWeight: 600, color: isUnread ? '#e8f0f8' : '#8899aa', margin: 0, lineHeight: 1.4 }}>
+                                                    <p style={{ fontSize: 11, fontWeight: 600, color: isUnread ? 'var(--workspace-ink)' : '#8899aa', margin: 0, lineHeight: 1.4 }}>
                                                         {alert.title || alert.message || 'Security alert'}
                                                     </p>
                                                     {alert.message && alert.title && (

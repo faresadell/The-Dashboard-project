@@ -21,7 +21,7 @@ const SEV_META = {
         glow:  'rgba(244,63,94,0.25)',
         bg:    'rgba(244,63,94,0.08)',
         border:'rgba(244,63,94,0.25)',
-        text:  '#ff4477',
+        text:  '#a52944',
     },
     high: {
         label: 'High',
@@ -29,7 +29,7 @@ const SEV_META = {
         glow:  'rgba(251,146,60,0.25)',
         bg:    'rgba(251,146,60,0.08)',
         border:'rgba(251,146,60,0.25)',
-        text:  '#ff9544',
+        text:  '#a24813',
     },
     medium: {
         label: 'Medium',
@@ -37,7 +37,7 @@ const SEV_META = {
         glow:  'rgba(251,191,36,0.25)',
         bg:    'rgba(251,191,36,0.08)',
         border:'rgba(251,191,36,0.25)',
-        text:  '#ffcc44',
+        text:  '#806009',
     },
     low: {
         label: 'Low',
@@ -45,7 +45,7 @@ const SEV_META = {
         glow:  'rgba(56,189,248,0.20)',
         bg:    'rgba(56,189,248,0.07)',
         border:'rgba(56,189,248,0.25)',
-        text:  '#44ddff',
+        text:  '#21638b',
     },
     info: {
         label: 'Info',
@@ -53,7 +53,7 @@ const SEV_META = {
         glow:  'rgba(102,119,170,0.15)',
         bg:    'rgba(102,119,170,0.05)',
         border:'rgba(102,119,170,0.15)',
-        text:  '#9999bb',
+        text:  '#465b7a',
     },
 };
 
@@ -156,7 +156,7 @@ const RiskHeatmap = ({ data = [] }) => {
                                     {!isEmpty && (
                                         <span
                                             className="absolute inset-0 flex items-center px-2 text-[10px] font-bold font-mono whitespace-nowrap"
-                                            style={{ color: '#fff', textShadow: '0 1px 3px rgba(0,0,0,0.9)', zIndex: 1 }}
+                                            style={{ color: '#182b44', textShadow: 'none', zIndex: 1 }}
                                         >
                                             {count} ({pct.toFixed(0)}%)
                                         </span>

@@ -7,6 +7,7 @@ import { RealTimeProvider } from './context/RealTimeContext'
 import { ConfigProvider } from './context/ConfigContext'
 import App from './App.jsx'
 import './index.css'
+import './editorial-workspace.css'
 
 const queryClient = new QueryClient({
     defaultOptions: {
