@@ -73,9 +73,13 @@ class NucleiWrapper:
             cmd.extend(["-t", templates_dir])
 
         if scan_type == "quick":
-            cmd.extend(["-s", "critical,high", "-as"])
+            # A quick profile has to finish in minutes: bound the template set
+            # by tag instead of loading every template in the library, and keep
+            # the severity floor at medium so real findings are not filtered
+            # out just because the profile is fast.
+            cmd.extend(["-tags", "cve,exposure,misconfig,default-login", "-s", "critical,high,medium,low,info", "-as"])
         else:
-            # Full scan: crit + high + medium, plus auto-detected services
+            # Full scan: every template, crit + high + medium
             cmd.extend(["-s", "critical,high,medium", "-as"])
 
         def _run(command):
