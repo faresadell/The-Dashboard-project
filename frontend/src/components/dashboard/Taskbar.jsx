@@ -13,7 +13,7 @@ const Taskbar = () => {
     const utcDate = currentTime.toUTCString().split(' ').slice(0, 4).join(' ');
 
     return (
-        <div className="fixed bottom-0 left-0 right-0 h-9 bg-black/80 backdrop-blur-md border-t border-ink/5 flex items-center px-4 justify-between z-50">
+        <div className="fixed bottom-0 left-0 right-0 h-9 bg-black/80 backdrop-blur-md border-t border-white/5 flex items-center px-4 justify-between z-50">
             {/* Left side: system status indicators */}
             <div className="flex items-center gap-5">
                 <div className="flex items-center gap-1.5 hover:text-cyber-success cursor-help transition-colors group">
@@ -47,10 +47,10 @@ const Taskbar = () => {
                     <span className="text-[10px] font-mono uppercase tracking-wider text-cyber-accent/70">Monitoring Active</span>
                 </div>
 
-                <div className="flex items-center gap-2 border-l border-ink/5 pl-4">
+                <div className="flex items-center gap-2 border-l border-white/5 pl-4">
                     <Clock className="h-2.5 w-2.5 text-gray-600" />
                     <div className="flex flex-col items-end leading-none">
-                        <span className="text-[11px] font-mono font-bold text-ink tabular-nums">{utcTime}</span>
+                        <span className="text-[11px] font-mono font-bold text-white tabular-nums">{utcTime}</span>
                         <span className="text-[8px] font-mono text-gray-600 tabular-nums">{utcDate} UTC</span>
                     </div>
                 </div>

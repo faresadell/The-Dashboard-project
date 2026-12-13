@@ -61,9 +61,9 @@ const formatTs = (ts) => {
 const getSeverity = (level) => {
     const n = Number(level) || 0;
     if (n >= 12) return { label: 'CRITICAL', color: 'rose',   hex: '#e11d48' };
-    if (n >= 8)  return { label: 'HIGH',     color: 'red',    hex: '#DC2626' };
+    if (n >= 8)  return { label: 'HIGH',     color: 'red',    hex: '#ef4444' };
     if (n >= 4)  return { label: 'MEDIUM',   color: 'orange', hex: '#f97316' };
-    return            { label: 'LOW',      color: 'blue',   hex: '#2563EB' };
+    return            { label: 'LOW',      color: 'blue',   hex: '#3b82f6' };
 };
 
 // Flatten an alert into a single lowercase string we can search against.
@@ -222,7 +222,7 @@ const UnifiedInbox = () => {
     // ── Disabled ──────────────────────────────────────────────────────────────
     if (!siem_enabled) {
         return (
-            <div className="bg-[#FFFFFF] rounded-xl border border-dashed border-gray-700 p-10 flex flex-col items-center justify-center text-center h-full gap-4">
+            <div className="bg-[#1e1e2d] rounded-xl border border-dashed border-gray-700 p-10 flex flex-col items-center justify-center text-center h-full gap-4">
                 <div className="w-14 h-14 rounded-full bg-gray-800 flex items-center justify-center">
                     <ShieldOff className="w-7 h-7 text-gray-500" />
                 </div>
@@ -278,12 +278,12 @@ const UnifiedInbox = () => {
     ];
 
     return (
-        <div className="bg-[#FFFFFF] rounded-xl border border-gray-800 flex flex-col h-full shadow-lg overflow-hidden">
+        <div className="bg-[#1e1e2d] rounded-xl border border-gray-800 flex flex-col h-full shadow-lg overflow-hidden">
 
             {/* ── Header ── */}
             <div className="flex flex-wrap justify-between items-center gap-3 px-5 py-4 border-b border-gray-800/70">
                 <div className="flex items-center gap-3">
-                    <h2 className="text-xl font-bold text-ink">
+                    <h2 className="text-xl font-bold text-white">
                         Unified SIEM Inbox
                     </h2>
                     <span className="flex items-center gap-1.5 text-[11px] text-gray-400">
@@ -307,7 +307,7 @@ const UnifiedInbox = () => {
                         {paused ? 'Resume' : 'Pause'}
                     </button>
                     <button onClick={handleManualRefresh} title="Refresh now"
-                        className="text-gray-400 hover:text-ink transition-colors p-2 hover:bg-gray-800 rounded-full">
+                        className="text-gray-400 hover:text-white transition-colors p-2 hover:bg-gray-800 rounded-full">
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
                                 d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -350,14 +350,14 @@ const UnifiedInbox = () => {
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder="Search alerts — rule, description, agent, IP, MITRE, full log…"
-                        className="w-full bg-[#F5F6FA] border border-gray-800 focus:border-indigo-500/60 focus:outline-none rounded-lg pl-9 pr-20 py-2 text-xs text-gray-200 placeholder-gray-600 transition-colors"
+                        className="w-full bg-[#0e0e18] border border-gray-800 focus:border-indigo-500/60 focus:outline-none rounded-lg pl-9 pr-20 py-2 text-xs text-gray-200 placeholder-gray-600 transition-colors"
                         aria-label="Search SIEM alerts"
                     />
                     <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
                         {query && (
                             <button
                                 onClick={() => { setQuery(''); searchInputRef.current?.focus(); }}
-                                className="text-[10px] px-1.5 py-0.5 rounded text-gray-400 hover:text-ink hover:bg-gray-800"
+                                className="text-[10px] px-1.5 py-0.5 rounded text-gray-400 hover:text-white hover:bg-gray-800"
                                 aria-label="Clear search"
                             >
                                 Clear
@@ -422,7 +422,7 @@ const UnifiedInbox = () => {
                         return (
                             <div key={alertKey(alert) || idx}
                                 onClick={() => setSelectedAlert(alert)}
-                                className="bg-[#F8FAFC] border border-gray-800 rounded-lg p-3 hover:border-indigo-500/40 hover:bg-[#FFFFFF] transition-colors cursor-pointer relative overflow-hidden group">
+                                className="bg-[#151521] border border-gray-800 rounded-lg p-3 hover:border-indigo-500/40 hover:bg-[#1a1a28] transition-colors cursor-pointer relative overflow-hidden group">
 
                                 {/* Left severity bar */}
                                 <div className={`absolute top-0 left-0 w-1 h-full ${barColor} opacity-80`} />
@@ -547,7 +547,7 @@ const AlertDetailModal = ({ alert, onClose }) => {
     return (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
             onClick={onClose}>
-            <div className="bg-[#FFFFFF] border border-gray-700 rounded-xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col"
+            <div className="bg-[#1a1a28] border border-gray-700 rounded-xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col"
                 onClick={(e) => e.stopPropagation()}>
 
                 {/* Header */}
@@ -579,7 +579,7 @@ const AlertDetailModal = ({ alert, onClose }) => {
                         )}
                     </div>
                     <button onClick={onClose} aria-label="Close"
-                        className="ml-4 p-1.5 rounded hover:bg-gray-800 text-gray-400 hover:text-ink flex-shrink-0">
+                        className="ml-4 p-1.5 rounded hover:bg-gray-800 text-gray-400 hover:text-white flex-shrink-0">
                         <X className="w-5 h-5" />
                     </button>
                 </div>
@@ -612,7 +612,7 @@ const AlertDetailModal = ({ alert, onClose }) => {
 
                     {alert.full_log && (
                         <Section title="Full Log">
-                            <pre className="bg-[#F5F6FA] border border-gray-800 rounded-lg p-3 text-xs text-gray-300 whitespace-pre-wrap break-all max-h-48 overflow-y-auto">
+                            <pre className="bg-[#0e0e18] border border-gray-800 rounded-lg p-3 text-xs text-gray-300 whitespace-pre-wrap break-all max-h-48 overflow-y-auto">
                                 {alert.full_log}
                             </pre>
                         </Section>
@@ -620,14 +620,14 @@ const AlertDetailModal = ({ alert, onClose }) => {
 
                     {alert.data && Object.keys(alert.data).length > 0 && (
                         <Section title="Event Data">
-                            <pre className="bg-[#F5F6FA] border border-gray-800 rounded-lg p-3 text-xs text-gray-300 whitespace-pre-wrap break-all max-h-48 overflow-y-auto">
+                            <pre className="bg-[#0e0e18] border border-gray-800 rounded-lg p-3 text-xs text-gray-300 whitespace-pre-wrap break-all max-h-48 overflow-y-auto">
                                 {JSON.stringify(alert.data, null, 2)}
                             </pre>
                         </Section>
                     )}
 
                     <Section title="Raw Event">
-                        <pre className="bg-[#F5F6FA] border border-gray-800 rounded-lg p-3 text-xs text-gray-400 whitespace-pre-wrap break-all max-h-60 overflow-y-auto">
+                        <pre className="bg-[#0e0e18] border border-gray-800 rounded-lg p-3 text-xs text-gray-400 whitespace-pre-wrap break-all max-h-60 overflow-y-auto">
                             {JSON.stringify(alert, null, 2)}
                         </pre>
                     </Section>

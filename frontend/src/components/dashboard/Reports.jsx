@@ -164,7 +164,7 @@ const Reports = ({ refresh }) => {
         return (
             <div className="text-center py-16 glass-card no-lift">
                 <FileText className="h-16 w-16 text-gray-600 mx-auto mb-4" />
-                <h3 className="text-xl font-bold text-ink mb-2">No completed scans yet</h3>
+                <h3 className="text-xl font-bold text-white mb-2">No completed scans yet</h3>
                 <p className="text-gray-400 mb-6 max-w-md mx-auto">
                     Run a scan and wait for it to complete — then come back here to generate a PDF for execs, technical staff, or compliance.
                 </p>
@@ -194,12 +194,12 @@ const Reports = ({ refresh }) => {
         >
             {/* Scan list */}
             <div className="glass-card no-lift overflow-hidden flex flex-col">
-                <div className="p-4 border-b border-ink/[0.07] bg-ink/[0.025] flex justify-between items-center">
-                    <h3 className="font-bold text-ink flex items-center gap-2">
+                <div className="p-4 border-b border-white/[0.07] bg-white/[0.025] flex justify-between items-center">
+                    <h3 className="font-bold text-white flex items-center gap-2">
                         <FileText className="h-4 w-4 text-cyber-accent" />
                         Completed Scans
                     </h3>
-                    <button onClick={fetchScans} className="text-gray-400 hover:text-ink transition-colors" title="Refresh">
+                    <button onClick={fetchScans} className="text-gray-400 hover:text-white transition-colors" title="Refresh">
                         <RefreshCw className="h-4 w-4" />
                     </button>
                 </div>
@@ -210,8 +210,8 @@ const Reports = ({ refresh }) => {
                             onClick={() => selectScan(scan)}
                             className={`p-3 rounded-xl cursor-pointer transition-all duration-200 border ${
                                 selectedScan?.id === scan.id
-                                    ? 'bg-gradient-to-r from-cyber-accent/15 to-transparent border-cyber-accent/60 text-ink '
-                                    : 'bg-ink/[0.03] border-ink/[0.06] text-gray-400 hover:bg-ink/[0.07] hover:border-ink/15'
+                                    ? 'bg-gradient-to-r from-cyber-accent/15 to-transparent border-cyber-accent/60 text-white '
+                                    : 'bg-white/[0.03] border-white/[0.06] text-gray-400 hover:bg-white/[0.07] hover:border-white/15'
                             }`}
                         >
                             <div className="flex justify-between items-center mb-1">
@@ -238,9 +238,9 @@ const Reports = ({ refresh }) => {
                 {selectedScan ? (
                     <>
                         {/* Header */}
-                        <div className="p-6 border-b border-ink/[0.07] bg-ink/[0.025] flex justify-between items-start">
+                        <div className="p-6 border-b border-white/[0.07] bg-white/[0.025] flex justify-between items-start">
                             <div>
-                                <h2 className="text-xl font-bold text-ink">
+                                <h2 className="text-xl font-bold text-white">
                                     {selectedScan.target_url || selectedScan.target || `Scan ${selectedScan.id.slice(0,8)}`}
                                 </h2>
                                 <p className="text-gray-400 text-sm mt-1">
@@ -274,7 +274,7 @@ const Reports = ({ refresh }) => {
                                 <button
                                     onClick={generateFullReport}
                                     disabled={generating || generatingFull}
-                                    className="flex items-center gap-2 px-4 py-2 bg-ink/[0.05] border border-ink/15 hover:bg-ink/10 disabled:opacity-50 text-ink rounded-lg font-semibold text-sm transition-colors"
+                                    className="flex items-center gap-2 px-4 py-2 bg-white/[0.05] border border-white/15 hover:bg-white/10 disabled:opacity-50 text-white rounded-lg font-semibold text-sm transition-colors"
                                     title="Generate a report combining findings from all scans (available to all roles)"
                                 >
                                     {generatingFull
@@ -311,9 +311,9 @@ const Reports = ({ refresh }) => {
                                     </span>
                                 </div>
                                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                                    <SeverityBadge count={critical} label="Critical" color="border-red-500/40 text-red-400 bg-red-500/10 shadow-[0_0_28px_-12px_rgba(239,68,68,0.7)]" />
-                                    <SeverityBadge count={high}     label="High"     color="border-orange-500/40 text-orange-400 bg-orange-500/10 shadow-[0_0_28px_-12px_rgba(249,115,22,0.7)]" />
-                                    <SeverityBadge count={medium}   label="Medium"   color="border-yellow-500/40 text-yellow-300 bg-yellow-500/10 shadow-[0_0_28px_-12px_rgba(234,179,8,0.6)]" />
+                                    <SeverityBadge count={critical} label="Critical" color="border-red-500/40 text-red-400 bg-red-500/10 shadow-[0_0_28px_-12px_rgba(229,72,77,0.7)]" />
+                                    <SeverityBadge count={high}     label="High"     color="border-orange-500/40 text-orange-400 bg-orange-500/10 shadow-[0_0_28px_-12px_rgba(247,107,21,0.7)]" />
+                                    <SeverityBadge count={medium}   label="Medium"   color="border-yellow-500/40 text-yellow-300 bg-yellow-500/10 shadow-[0_0_28px_-12px_rgba(245,165,36,0.6)]" />
                                     <SeverityBadge count={low}      label="Low"      color="border-blue-400/40 text-blue-300 bg-blue-500/10 shadow-[0_0_28px_-12px_rgba(96,165,250,0.6)]" />
                                 </div>
                             </div>
@@ -325,14 +325,14 @@ const Reports = ({ refresh }) => {
                                         <CheckCircle className="h-5 w-5" />
                                         <span className="font-bold">Report generated successfully</span>
                                     </div>
-                                    <div className="bg-ink/5 rounded-xl border border-ink/10 p-4 space-y-3 font-mono text-sm">
+                                    <div className="bg-black/30 rounded-xl border border-white/10 p-4 space-y-3 font-mono text-sm">
                                         <div className="flex justify-between">
                                             <span className="text-gray-500">Report ID</span>
-                                            <span className="text-ink">{reportMeta.report_id}</span>
+                                            <span className="text-white">{reportMeta.report_id}</span>
                                         </div>
                                         <div className="flex justify-between">
                                             <span className="text-gray-500">Generated</span>
-                                            <span className="text-ink">
+                                            <span className="text-white">
                                                 {reportMeta.generated_at
                                                     ? new Date(reportMeta.generated_at).toLocaleString()
                                                     : '—'}
@@ -354,14 +354,14 @@ const Reports = ({ refresh }) => {
                                         </div>
                                     </div>
                                     <p className="text-gray-400 text-sm">
-                                        Click <strong className="text-ink">Export PDF</strong> above to download the signed report.
+                                        Click <strong className="text-white">Export PDF</strong> above to download the signed report.
                                     </p>
                                 </div>
                             ) : (
-                                <div className="text-center py-10 border border-dashed border-ink/15 rounded-2xl bg-ink/[0.015]">
+                                <div className="text-center py-10 border border-dashed border-white/15 rounded-2xl bg-white/[0.015]">
                                     <Shield className="h-12 w-12 text-gray-600 mx-auto mb-3" />
                                     <p className="text-gray-400 text-sm">
-                                        Click <strong className="text-ink">Generate Report</strong> to build a signed PDF report for this scan.
+                                        Click <strong className="text-white">Generate Report</strong> to build a signed PDF report for this scan.
                                     </p>
                                 </div>
                             )}
@@ -372,9 +372,9 @@ const Reports = ({ refresh }) => {
                                     <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-3">Findings ({vulns.length})</h3>
                                     <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
                                         {vulns.map((v, i) => (
-                                            <div key={v.id || i} className="flex items-center justify-between p-3 bg-ink/[0.03] rounded-xl border border-ink/[0.06] hover:border-cyan-400/25 hover:bg-ink/[0.06] transition-colors">
+                                            <div key={v.id || i} className="flex items-center justify-between p-3 bg-white/[0.03] rounded-xl border border-white/[0.06] hover:border-cyan-400/25 hover:bg-white/[0.06] transition-colors">
                                                 <div className="flex-1 min-w-0">
-                                                    <p className="text-sm text-ink font-medium truncate">{v.title || v.type || v.template_id || 'Vulnerability'}</p>
+                                                    <p className="text-sm text-white font-medium truncate">{v.title || v.type || v.template_id || 'Vulnerability'}</p>
                                                     <p className="text-xs text-gray-500 truncate">{v.url || v.host || '—'}</p>
                                                 </div>
                                                 <span className={`ml-3 text-xs font-bold px-2 py-0.5 rounded ${

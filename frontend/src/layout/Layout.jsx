@@ -24,7 +24,7 @@ const EnvSwitcher = () => {
     return (
         <div
             className="flex items-center gap-0.5 rounded-xl p-0.5 relative"
-            style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(15,23,42,0.08)', }}
+            style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(255,255,255,0.08)', }}
             title="Scope filter — restricts Targets view by environment"
         >
             {ENVS.map(e => {
@@ -43,7 +43,7 @@ const EnvSwitcher = () => {
                                 layoutId="env-switcher-active"
                                 transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                                 className="absolute inset-0 rounded-lg"
-                                style={{ background: 'rgba(79,70,229,0.12)', border: '1px solid rgba(79,70,229,0.3)' }}
+                                style={{ background: 'rgba(79,142,247,0.12)', border: '1px solid rgba(79,142,247,0.3)' }}
                             />
                         )}
                         <span className="relative z-10">{e.label}</span>
@@ -59,9 +59,9 @@ const HealthPill = ({ label, healthy }) => (
     <motion.div
         layout
         animate={{
-            backgroundColor: healthy ? 'rgba(5,150,105,0.07)' : 'rgba(255,45,111,0.09)',
-            borderColor:     healthy ? 'rgba(5,150,105,0.25)' : 'rgba(255,45,111,0.35)',
-            color:           healthy ? '#10B981' : '#E11D48',
+            backgroundColor: healthy ? 'rgba(46,182,125,0.07)' : 'rgba(229,72,77,0.09)',
+            borderColor:     healthy ? 'rgba(46,182,125,0.25)' : 'rgba(229,72,77,0.35)',
+            color:           healthy ? '#5FD0A0' : '#F07178',
         }}
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         className="flex items-center gap-2 pl-2.5 pr-3 py-1.5 rounded-full border text-[10px] font-bold uppercase tracking-wider"
@@ -103,20 +103,20 @@ const TopBar = ({ onQuickScan, isScanning }) => {
     return (
         <div
             className="h-14 px-6 flex items-center gap-4 shrink-0 relative z-10"
-            style={{ background: 'rgba(10,22,29,0.85)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(15,23,42,0.07)' }}
+            style={{ background: 'rgba(11,14,19,0.85)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(255,255,255,0.07)' }}
         >
             {/* Command palette trigger — opens the real ⌘K palette */}
             <button
                 type="button"
                 onClick={openPalette}
-                className="group flex items-center gap-2.5 flex-1 max-w-md bg-ink/[0.04] border border-ink/10 rounded-xl px-3.5 py-2 hover:border-cyan-400/50 hover:bg-ink/[0.07] transition-all duration-300 text-left"
+                className="group flex items-center gap-2.5 flex-1 max-w-md bg-white/[0.04] border border-white/10 rounded-xl px-3.5 py-2 hover:border-cyan-400/50 hover:bg-white/[0.07] transition-all duration-300 text-left"
                 title="Open command palette"
             >
                 <Search className="h-4 w-4 text-gray-500 group-hover:text-cyan-300 transition-colors shrink-0" />
                 <span className="text-xs text-gray-500 font-mono flex-1 truncate">
                     Search or jump to…
                 </span>
-                <span className="text-[10px] text-gray-400 font-mono border border-ink/15 bg-ink/5 rounded-md px-1.5 py-0.5 shrink-0">
+                <span className="text-[10px] text-gray-400 font-mono border border-white/15 bg-black/20 rounded-md px-1.5 py-0.5 shrink-0">
                     {isMac ? '⌘' : 'Ctrl'} K
                 </span>
             </button>

@@ -10,49 +10,49 @@ const SEV_ORDER = ['critical', 'high', 'medium', 'low'];
 // Colors kept in lockstep with TopologyLegend.LEGEND_ITEMS and
 // NetworkTopology.SEVERITY so the two widgets on the same screen never
 // disagree about what "Medium" or "Low" looks like.
-//   critical → magenta-red   #E11D48
-//   high     → orange        #EA580C
-//   medium   → amber/yellow  #D97706
-//   low      → cyan          #0284C7
+//   critical → magenta-red   #E5484D
+//   high     → orange        #F76B15
+//   medium   → amber/yellow  #F5A524
+//   low      → cyan          #6AA3F8
 const SEV_META = {
     critical: {
         label: 'Critical',
-        color: '#E11D48',
-        glow:  'rgba(225,29,72,0.25)',
-        bg:    'rgba(225,29,72,0.08)',
-        border:'rgba(225,29,72,0.25)',
+        color: '#E5484D',
+        glow:  'rgba(229,72,77,0.25)',
+        bg:    'rgba(229,72,77,0.08)',
+        border:'rgba(229,72,77,0.25)',
         text:  '#ff4477',
     },
     high: {
         label: 'High',
-        color: '#EA580C',
-        glow:  'rgba(251,146,60,0.25)',
-        bg:    'rgba(251,146,60,0.08)',
-        border:'rgba(251,146,60,0.25)',
-        text:  '#ff9544',
+        color: '#F76B15',
+        glow:  'rgba(247,107,21,0.25)',
+        bg:    'rgba(247,107,21,0.08)',
+        border:'rgba(247,107,21,0.25)',
+        text:  '#F76B15',
     },
     medium: {
         label: 'Medium',
-        color: '#D97706',
-        glow:  'rgba(217,119,6,0.25)',
-        bg:    'rgba(217,119,6,0.08)',
-        border:'rgba(217,119,6,0.25)',
-        text:  '#ffcc44',
+        color: '#F5A524',
+        glow:  'rgba(245,165,36,0.25)',
+        bg:    'rgba(245,165,36,0.08)',
+        border:'rgba(245,165,36,0.25)',
+        text:  '#F5A524',
     },
     low: {
         label: 'Low',
-        color: '#0284C7',
-        glow:  'rgba(56,189,248,0.20)',
-        bg:    'rgba(56,189,248,0.07)',
-        border:'rgba(56,189,248,0.25)',
+        color: '#6AA3F8',
+        glow:  'rgba(79,142,247,0.20)',
+        bg:    'rgba(79,142,247,0.07)',
+        border:'rgba(79,142,247,0.25)',
         text:  '#44ddff',
     },
     info: {
         label: 'Info',
         color: '#6677aa',
-        glow:  'rgba(102,119,170,0.15)',
-        bg:    'rgba(102,119,170,0.05)',
-        border:'rgba(102,119,170,0.15)',
+        glow:  'rgba(138,148,163,0.15)',
+        bg:    'rgba(138,148,163,0.05)',
+        border:'rgba(138,148,163,0.15)',
         text:  '#9999bb',
     },
 };
@@ -135,8 +135,8 @@ const RiskHeatmap = ({ data = [] }) => {
                                 <div
                                     className="flex-1 relative h-5 rounded"
                                     style={{
-                                        background: 'rgba(15,23,42,0.04)',
-                                        border: `1px solid ${isEmpty ? 'rgba(15,23,42,0.05)' : meta.border}`,
+                                        background: 'rgba(255,255,255,0.04)',
+                                        border: `1px solid ${isEmpty ? 'rgba(255,255,255,0.05)' : meta.border}`,
                                         overflow: 'visible',
                                     }}
                                 >
@@ -193,10 +193,10 @@ const RiskHeatmap = ({ data = [] }) => {
                 </div>
             ) : (
                 <div
-                    className="flex flex-col items-center justify-center border border-dashed border-ink/5 rounded"
+                    className="flex flex-col items-center justify-center border border-dashed border-white/5 rounded"
                     style={{ height: 180 }}
                 >
-                    <div className="w-8 h-8 rounded-full border border-dashed border-ink/10 flex items-center justify-center mb-2">
+                    <div className="w-8 h-8 rounded-full border border-dashed border-white/10 flex items-center justify-center mb-2">
                         <span className="text-gray-700 text-lg">✓</span>
                     </div>
                     <p className="text-[9px] font-black uppercase text-gray-700 tracking-widest">

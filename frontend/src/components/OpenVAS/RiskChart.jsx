@@ -1,10 +1,10 @@
 import React from 'react';
 
 const SEVERITIES = [
-    { key: ['CRITICAL', 'critical'], label: 'Critical', color: '#E11D48', bg: 'rgba(225,29,72,0.12)',  border: 'rgba(225,29,72,0.3)'  },
-    { key: ['HIGH',     'high'    ], label: 'High',     color: '#EA580C', bg: 'rgba(251,146,60,0.12)', border: 'rgba(251,146,60,0.3)' },
-    { key: ['MEDIUM',   'medium'  ], label: 'Medium',   color: '#D97706', bg: 'rgba(217,119,6,0.12)', border: 'rgba(217,119,6,0.3)' },
-    { key: ['LOW',      'low'     ], label: 'Low',      color: '#0284C7', bg: 'rgba(56,189,248,0.10)', border: 'rgba(56,189,248,0.28)' },
+    { key: ['CRITICAL', 'critical'], label: 'Critical', color: '#E5484D', bg: 'rgba(229,72,77,0.12)',  border: 'rgba(229,72,77,0.3)'  },
+    { key: ['HIGH',     'high'    ], label: 'High',     color: '#F76B15', bg: 'rgba(247,107,21,0.12)', border: 'rgba(247,107,21,0.3)' },
+    { key: ['MEDIUM',   'medium'  ], label: 'Medium',   color: '#F5A524', bg: 'rgba(245,165,36,0.12)', border: 'rgba(245,165,36,0.3)' },
+    { key: ['LOW',      'low'     ], label: 'Low',      color: '#6AA3F8', bg: 'rgba(79,142,247,0.10)', border: 'rgba(79,142,247,0.28)' },
 ];
 
 const RiskChart = ({ data }) => {
@@ -21,7 +21,7 @@ const RiskChart = ({ data }) => {
                 <h3 className="text-gray-400 text-xs uppercase tracking-[0.2em] font-bold">
                     Vulnerability Risk Distribution
                 </h3>
-                <span className="text-xs font-black text-ink">
+                <span className="text-xs font-black text-white">
                     {total} <span className="text-gray-500 font-normal">total</span>
                 </span>
             </div>
@@ -48,7 +48,7 @@ const RiskChart = ({ data }) => {
                                     <span className="text-[11px] text-gray-500">{pct}%</span>
                                     <span
                                         className="text-xs font-black min-w-[24px] text-right"
-                                        style={{ color: value > 0 ? color : '#CBD5E1' }}
+                                        style={{ color: value > 0 ? color : '#374151' }}
                                     >
                                         {value}
                                     </span>
@@ -58,7 +58,7 @@ const RiskChart = ({ data }) => {
                             {/* Bar track */}
                             <div
                                 className="w-full h-2 rounded-full overflow-hidden"
-                                style={{ background: 'rgba(15,23,42,0.04)', border: `1px solid ${border}` }}
+                                style={{ background: 'rgba(255,255,255,0.04)', border: `1px solid ${border}` }}
                             >
                                 <div
                                     className="h-full rounded-full transition-all duration-1000"
@@ -77,7 +77,7 @@ const RiskChart = ({ data }) => {
             {/* Bottom summary pills */}
             {total === 0 ? (
                 <div className="mt-5 flex items-center justify-center gap-2 text-xs text-emerald-400">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400" style={{ boxShadow: '0 0 6px #059669' }} />
+                    <span className="w-2 h-2 rounded-full bg-emerald-400" style={{ boxShadow: '0 0 6px #2EB67D' }} />
                     No vulnerabilities detected
                 </div>
             ) : (

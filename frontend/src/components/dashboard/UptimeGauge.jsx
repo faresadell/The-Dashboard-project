@@ -3,10 +3,10 @@ import { motion } from 'framer-motion';
 import useCountUp from '../../hooks/useCountUp';
 
 const getColor = (v) => {
-    if (v > 80) return '#059669';
-    if (v > 50) return '#4F46E5';
-    if (v > 20) return '#ff9900';
-    return '#E11D48';
+    if (v > 80) return '#2EB67D';
+    if (v > 50) return '#4F8EF7';
+    if (v > 20) return '#F5A524';
+    return '#E5484D';
 };
 
 const getStatus = (v) => {
@@ -52,7 +52,7 @@ const UptimeGauge = ({ value = 100 }) => {
                 >
                     {/* Track */}
                     <circle
-                        stroke="rgba(15,23,42,0.04)"
+                        stroke="rgba(255,255,255,0.04)"
                         fill="transparent"
                         strokeWidth={strokeWidth}
                         r={normalizedR}
@@ -81,13 +81,13 @@ const UptimeGauge = ({ value = 100 }) => {
                     className="absolute inset-0 flex flex-col items-center justify-center"
                     style={{ transform: 'rotate(0deg)' }}
                 >
-                    <span className="text-xl font-black text-ink leading-none tabular-nums">
+                    <span className="text-xl font-black text-white leading-none tabular-nums">
                         {animatedValue}%
                     </span>
                     {trend !== 0 && (
                         <span
                             className="text-[8px] font-bold mt-0.5"
-                            style={{ color: trend > 0 ? '#059669' : '#EA580C' }}
+                            style={{ color: trend > 0 ? '#2EB67D' : '#F76B15' }}
                         >
                             {trend > 0 ? '▲' : '▼'}
                         </span>

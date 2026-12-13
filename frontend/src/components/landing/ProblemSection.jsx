@@ -26,10 +26,10 @@ export default function ProblemSection() {
         <SectionContainer>
             <div className="text-center max-w-2xl mx-auto mb-14">
                 <p className="text-xs uppercase tracking-[0.2em] text-cyber-accent/80 mb-3">The problem</p>
-                <h2 className="font-display text-ink text-3xl md:text-4xl font-bold leading-tight">
+                <h2 className="font-display text-white text-3xl md:text-4xl font-bold leading-tight">
                     The SME protection gap.
                 </h2>
-                <p className="mt-4 text-ink/65 leading-relaxed">
+                <p className="mt-4 text-white/65 leading-relaxed">
                     Small and medium enterprises sit in the worst spot: too large to ignore, too small to defend.
                 </p>
             </div>
@@ -42,13 +42,13 @@ export default function ProblemSection() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.3 }}
                         transition={{ duration: 0.45, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                        className="rounded-2xl border border-ink/10 bg-ink/[0.025] p-6"
+                        className="rounded-2xl border border-white/10 bg-white/[0.025] p-6"
                     >
                         <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-cyber-critical/10 ring-1 ring-cyber-critical/30">
                             <p.icon className="h-5 w-5 text-cyber-critical" aria-hidden="true" />
                         </div>
-                        <h3 className="text-ink font-display font-semibold text-lg mb-2">{p.title}</h3>
-                        <p className="text-ink/65 text-sm leading-relaxed">{p.text}</p>
+                        <h3 className="text-white font-display font-semibold text-lg mb-2">{p.title}</h3>
+                        <p className="text-white/65 text-sm leading-relaxed">{p.text}</p>
                     </motion.div>
                 ))}
             </div>

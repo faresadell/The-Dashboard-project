@@ -16,7 +16,7 @@ const Tabs = ({ tabs, activeTab, onChange }) => {
     };
 
     return (
-        <div role="tablist" className="tab-strip relative mb-6 gap-1" style={{ borderBottom: '1px solid rgba(15,23,42,0.07)' }}>
+        <div role="tablist" className="tab-strip relative mb-6 gap-1" style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
             {tabs.map((tab, index) => {
                 const isActive = activeTab === tab.id;
                 return (
@@ -29,7 +29,7 @@ const Tabs = ({ tabs, activeTab, onChange }) => {
                         onClick={() => onChange(tab.id)}
                         onKeyDown={(e) => onKeyDown(e, index)}
                         className={`relative shrink-0 px-4 py-3 text-sm font-medium rounded-t-md transition-colors ${
-                            isActive ? 'text-ink' : 'text-gray-400 hover:text-gray-100'
+                            isActive ? 'text-white' : 'text-gray-400 hover:text-gray-100'
                         }`}
                     >
                         <span className="flex items-center gap-2">
@@ -41,7 +41,7 @@ const Tabs = ({ tabs, activeTab, onChange }) => {
                                 <motion.span
                                     layoutId="tabs-indicator"
                                     className="absolute left-0 right-0 -bottom-px h-0.5"
-                                    style={{ background: '#4F46E5' }}
+                                    style={{ background: '#4F8EF7' }}
                                     transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
                                 />
                             </>

@@ -73,7 +73,7 @@ const Scheduler = () => {
                     value={target}
                     onChange={e => setTarget(e.target.value)}
                     placeholder="IP, domain, or CIDR"
-                    className="w-full bg-ink/5 border border-ink/10 rounded px-3 py-2 text-ink text-xs font-mono focus:border-cyan-400/50 focus:outline-none"
+                    className="w-full bg-black/40 border border-white/10 rounded px-3 py-2 text-white text-xs font-mono focus:border-cyan-400/50 focus:outline-none"
                 />
             </div>
 
@@ -83,7 +83,7 @@ const Scheduler = () => {
                 <select
                     value={freqIdx}
                     onChange={e => setFreqIdx(Number(e.target.value))}
-                    className="w-full bg-ink/5 border border-ink/10 rounded px-3 py-2 text-ink text-xs focus:border-cyan-400/50 focus:outline-none"
+                    className="w-full bg-black/40 border border-white/10 rounded px-3 py-2 text-white text-xs focus:border-cyan-400/50 focus:outline-none"
                 >
                     {FREQUENCY_OPTIONS.map((o, i) => (
                         <option key={i} value={i}>{o.label}</option>
@@ -95,13 +95,13 @@ const Scheduler = () => {
             {freqIdx < 3 && (
                 <div>
                     <label className="text-[9px] text-gray-500 uppercase tracking-widest font-bold block mb-1">Time</label>
-                    <div className="flex items-center gap-2 bg-ink/5 border border-ink/10 rounded px-3 py-2">
+                    <div className="flex items-center gap-2 bg-black/40 border border-white/10 rounded px-3 py-2">
                         <Clock className="h-3.5 w-3.5 text-gray-500" />
                         <input
                             type="time"
                             value={time}
                             onChange={e => setTime(e.target.value)}
-                            className="bg-transparent text-ink text-xs w-full focus:outline-none"
+                            className="bg-transparent text-white text-xs w-full focus:outline-none"
                         />
                     </div>
                 </div>
@@ -135,9 +135,9 @@ const Scheduler = () => {
                     {schedules.length === 0 ? (
                         <p className="text-[9px] text-gray-600 text-center">No active schedules.</p>
                     ) : schedules.map(s => (
-                        <div key={s.id} className="flex items-center justify-between bg-ink/5 border border-ink/5 rounded px-3 py-1.5">
+                        <div key={s.id} className="flex items-center justify-between bg-black/30 border border-white/5 rounded px-3 py-1.5">
                             <div>
-                                <p className="text-[10px] text-ink font-mono">{s.target_url || s.target_id}</p>
+                                <p className="text-[10px] text-white font-mono">{s.target_url || s.target_id}</p>
                                 <p className="text-[9px] text-cyan-400/60 font-mono">{s.schedule}</p>
                             </div>
                             <button onClick={() => deleteSchedule(s.id)} className="text-red-400/60 hover:text-red-400 transition-colors ml-2">

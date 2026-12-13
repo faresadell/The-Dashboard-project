@@ -30,9 +30,9 @@ const RiskScore = ({ score = 0, scanId = null }) => {
     else if (safeScore >= 20) label = 'Poor';
 
     const color =
-        safeScore >= 70 ? '#059669' :
-        safeScore >= 40 ? '#D97706' :
-        '#E11D48';
+        safeScore >= 70 ? '#2EB67D' :
+        safeScore >= 40 ? '#F5A524' :
+        '#E5484D';
 
     return (
         <div className="glass-card p-5 flex flex-col items-center justify-center relative overflow-hidden animate-fade-in">
@@ -61,11 +61,11 @@ const RiskScore = ({ score = 0, scanId = null }) => {
                     <span className="text-[9px] font-bold text-gray-600 tracking-widest uppercase font-mono">
                         Health Index
                     </span>
-                    <span className="text-xs font-mono font-bold text-ink">
+                    <span className="text-xs font-mono font-bold text-white">
                         {safeScore}/100
                     </span>
                 </div>
-                <div className="h-1 w-full rounded-full overflow-hidden" style={{ background: 'rgba(15,23,42,0.06)' }}>
+                <div className="h-1 w-full rounded-full overflow-hidden" style={{ background: 'rgba(255,255,255,0.06)' }}>
                     <div
                         className="h-full rounded-full transition-all duration-1000"
                         style={{ width: `${safeScore}%`, background: `linear-gradient(90deg, ${color}60, ${color})` }}
@@ -90,14 +90,14 @@ const RiskScore = ({ score = 0, scanId = null }) => {
                             {breakdown.slice(0, 10).map((item, idx) => (
                                 <div
                                     key={idx}
-                                    className="flex justify-between items-start text-[8px] font-mono border-b border-ink/5 pb-1"
+                                    className="flex justify-between items-start text-[8px] font-mono border-b border-white/5 pb-1"
                                 >
                                     <span className="text-gray-400 truncate max-w-[65%]" title={item.reason || item.vuln_id}>
                                         {item.reason
                                             ? item.reason.slice(0, 40)
                                             : (item.vuln_id || '').slice(0, 8) + '…'}
                                     </span>
-                                    <span className="text-ink font-bold ml-2 shrink-0">
+                                    <span className="text-white font-bold ml-2 shrink-0">
                                         {typeof item.cvss_env_score === 'number'
                                             ? item.cvss_env_score.toFixed(1)
                                             : typeof item.cvss === 'number'

@@ -2,17 +2,17 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const severityConfig = {
-    critical: { bg: 'rgba(225,29,72,0.12)',    border: 'rgba(225,29,72,0.45)',    color: '#E11D48', pulse: true  },
-    high:     { bg: 'rgba(251,146,60,0.12)',   border: 'rgba(251,146,60,0.4)',    color: '#EA580C', pulse: false },
-    medium:   { bg: 'rgba(217,119,6,0.12)',   border: 'rgba(217,119,6,0.4)',    color: '#D97706', pulse: false },
-    low:      { bg: 'rgba(79,70,229,0.08)',   border: 'rgba(79,70,229,0.28)',   color: '#4F46E5', pulse: false },
-    safe:     { bg: 'rgba(5,150,105,0.10)',   border: 'rgba(5,150,105,0.38)',   color: '#059669', pulse: false },
-    info:     { bg: 'rgba(124,156,255,0.08)', border: 'rgba(124,156,255,0.28)', color: '#6366F1', pulse: false },
-    warning:  { bg: 'rgba(217,119,6,0.12)',   border: 'rgba(217,119,6,0.4)',    color: '#D97706', pulse: false },
-    running:  { bg: 'rgba(79,70,229,0.1)',    border: 'rgba(79,70,229,0.4)',    color: '#4F46E5', pulse: true  },
-    queued:   { bg: 'rgba(124,156,255,0.1)',  border: 'rgba(124,156,255,0.35)', color: '#6366F1', pulse: false },
-    completed:{ bg: 'rgba(5,150,105,0.1)',    border: 'rgba(5,150,105,0.35)',   color: '#059669', pulse: false },
-    failed:   { bg: 'rgba(225,29,72,0.12)',    border: 'rgba(225,29,72,0.4)',     color: '#E11D48', pulse: false },
+    critical: { bg: 'rgba(229,72,77,0.12)',    border: 'rgba(229,72,77,0.45)',    color: '#E5484D', pulse: true  },
+    high:     { bg: 'rgba(247,107,21,0.12)',   border: 'rgba(247,107,21,0.4)',    color: '#F76B15', pulse: false },
+    medium:   { bg: 'rgba(245,165,36,0.12)',   border: 'rgba(245,165,36,0.4)',    color: '#F5A524', pulse: false },
+    low:      { bg: 'rgba(79,142,247,0.08)',   border: 'rgba(79,142,247,0.28)',   color: '#4F8EF7', pulse: false },
+    safe:     { bg: 'rgba(46,182,125,0.10)',   border: 'rgba(46,182,125,0.38)',   color: '#2EB67D', pulse: false },
+    info:     { bg: 'rgba(125,162,248,0.08)', border: 'rgba(125,162,248,0.28)', color: '#7DA2F8', pulse: false },
+    warning:  { bg: 'rgba(245,165,36,0.12)',   border: 'rgba(245,165,36,0.4)',    color: '#F5A524', pulse: false },
+    running:  { bg: 'rgba(79,142,247,0.1)',    border: 'rgba(79,142,247,0.4)',    color: '#4F8EF7', pulse: true  },
+    queued:   { bg: 'rgba(125,162,248,0.1)',  border: 'rgba(125,162,248,0.35)', color: '#7DA2F8', pulse: false },
+    completed:{ bg: 'rgba(46,182,125,0.1)',    border: 'rgba(46,182,125,0.35)',   color: '#2EB67D', pulse: false },
+    failed:   { bg: 'rgba(229,72,77,0.12)',    border: 'rgba(229,72,77,0.4)',     color: '#E5484D', pulse: false },
 };
 
 export const CyberBadge = ({ label, type = 'info', dot = true, className = '' }) => {

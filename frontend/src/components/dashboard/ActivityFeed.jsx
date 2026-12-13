@@ -70,7 +70,7 @@ const ActivityFeed = ({ refresh, compact = false, isScanning = false }) => {
             {/* Terminal-style Activity Feed */}
             <div className={`${compact ? '' : 'lg:col-span-2'} glass-card flex flex-col h-full`}>
                 {/* Header */}
-                <div className="flex items-center justify-between px-4 py-3 border-b border-ink/5 shrink-0">
+                <div className="flex items-center justify-between px-4 py-3 border-b border-white/5 shrink-0">
                     <div className="flex items-center gap-2">
                         <Terminal className="h-4 w-4 text-cyber-accent" />
                         <span className="text-xs font-black uppercase tracking-widest text-gray-300">Live Activity Feed</span>
@@ -89,7 +89,7 @@ const ActivityFeed = ({ refresh, compact = false, isScanning = false }) => {
                 </div>
 
                 {/* Log content */}
-                <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar bg-ink/5 rounded-b-2xl p-3 font-mono text-xs">
+                <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar bg-black/30 rounded-b-2xl p-3 font-mono text-xs">
                     {activity.length === 0 ? (
                         <div className="flex flex-col items-center justify-center h-full gap-3 py-8">
                             <Wifi className="h-8 w-8 text-cyber-success/30" />
@@ -105,11 +105,11 @@ const ActivityFeed = ({ refresh, compact = false, isScanning = false }) => {
                                 <motion.div
                                     key={event.id || index}
                                     layout
-                                    initial={{ opacity: 0, y: 8, backgroundColor: 'rgba(79,70,229,0.1)' }}
-                                    animate={{ opacity: 1, y: 0, backgroundColor: 'rgba(15,23,42,0)' }}
+                                    initial={{ opacity: 0, y: 8, backgroundColor: 'rgba(79,142,247,0.1)' }}
+                                    animate={{ opacity: 1, y: 0, backgroundColor: 'rgba(255,255,255,0)' }}
                                     exit={{ opacity: 0, height: 0 }}
                                     transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1], backgroundColor: { duration: 1.2 } }}
-                                    className="flex items-start gap-2 mb-1.5 group hover:bg-ink/3 rounded px-1 py-0.5"
+                                    className="flex items-start gap-2 mb-1.5 group hover:bg-white/3 rounded px-1 py-0.5"
                                 >
                                     <span className="text-gray-700 shrink-0 tabular-nums w-16">
                                         [{formatRelativeTime(event.timestamp)}]
@@ -117,7 +117,7 @@ const ActivityFeed = ({ refresh, compact = false, isScanning = false }) => {
                                     <span className={`shrink-0 font-black uppercase ${getSeverityClass(event.priority)}`}>
                                         [{event.priority || 'INFO'}]
                                     </span>
-                                    <span className="text-gray-300 group-hover:text-ink transition-colors truncate">
+                                    <span className="text-gray-300 group-hover:text-white transition-colors truncate">
                                         {event.title}
                                         {event.description && (
                                             <span className="text-gray-600 ml-1">— {event.description}</span>
@@ -142,7 +142,7 @@ const ActivityFeed = ({ refresh, compact = false, isScanning = false }) => {
             {/* New Devices Panel */}
             {!compact && (
                 <div className="glass-card p-4 flex flex-col gap-3">
-                    <div className="flex items-center gap-2 border-b border-ink/5 pb-3 shrink-0">
+                    <div className="flex items-center gap-2 border-b border-white/5 pb-3 shrink-0">
                         <Server className="h-4 w-4 text-cyber-neon" />
                         <span className="text-xs font-black uppercase tracking-widest text-gray-300">New Devices</span>
                         <span className="ml-auto text-[10px] text-gray-600 font-mono">24h window</span>

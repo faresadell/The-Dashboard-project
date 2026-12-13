@@ -9,10 +9,10 @@ import EmptyState from '../ui/EmptyState';
  * Assets are grouped under their /24 subnet for at-a-glance comparison.
  */
 function colorFor(score) {
-    if (score >= 80) return '#E11D48';
-    if (score >= 60) return '#EA580C';
-    if (score >= 30) return '#D97706';
-    if (score > 0)   return '#4F46E5';
+    if (score >= 80) return '#E5484D';
+    if (score >= 60) return '#F76B15';
+    if (score >= 30) return '#F5A524';
+    if (score > 0)   return '#4F8EF7';
     return '#2a3947';
 }
 
@@ -41,7 +41,7 @@ export default function ExposureMap() {
     }, [assets]);
 
     if (assets === null) {
-        return <div style={{ color: '#64748B', padding: '0.5rem' }}>Loading…</div>;
+        return <div style={{ color: '#8A94A3', padding: '0.5rem' }}>Loading…</div>;
     }
     if (assets.length === 0) {
         return (
@@ -57,7 +57,7 @@ export default function ExposureMap() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             {Object.entries(grouped).map(([subnet, list]) => (
                 <div key={subnet}>
-                    <div style={{ color: '#64748B', fontSize: 12, marginBottom: 4 }}>
+                    <div style={{ color: '#8A94A3', fontSize: 12, marginBottom: 4 }}>
                         {subnet}{' '}
                         <span style={{ color: '#445566' }}>({list.length})</span>
                     </div>

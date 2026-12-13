@@ -140,7 +140,7 @@ export default function AboutUsPage() {
     const sortedTeam = useMemo(() => team, [team]);
 
     return (
-        <div className="min-h-screen bg-cyber-bg text-ink overflow-x-hidden">
+        <div className="min-h-screen bg-cyber-bg text-white overflow-x-hidden">
             <a href="#team" className="skip-link">Skip to team</a>
             <LandingNavbar />
 
@@ -150,11 +150,11 @@ export default function AboutUsPage() {
                     <div className="pointer-events-none absolute inset-0">
                         <div
                             className="absolute top-[-30%] right-[-10%] w-[600px] h-[600px] rounded-full opacity-[0.07]"
-                            style={{ background: '#6366F1', filter: 'blur(140px)' }}
+                            style={{ background: '#7A9BD1', filter: 'blur(140px)' }}
                         />
                         <div
                             className="absolute bottom-[-25%] left-[-12%] w-[500px] h-[500px] rounded-full opacity-[0.06]"
-                            style={{ background: '#4F46E5', filter: 'blur(140px)' }}
+                            style={{ background: '#4F8EF7', filter: 'blur(140px)' }}
                         />
                     </div>
 
@@ -166,10 +166,10 @@ export default function AboutUsPage() {
                             </span>
                         </div>
 
-                        <h1 className="font-display text-ink text-4xl md:text-5xl lg:text-6xl leading-[1.05] font-bold tracking-tight">
+                        <h1 className="font-display text-white text-4xl md:text-5xl lg:text-6xl leading-[1.05] font-bold tracking-tight">
                             {copy.heading}
                         </h1>
-                        <p className="mt-6 text-ink/70 text-lg max-w-2xl mx-auto leading-relaxed">
+                        <p className="mt-6 text-white/70 text-lg max-w-2xl mx-auto leading-relaxed">
                             {copy.intro}
                         </p>
 
@@ -225,7 +225,7 @@ export default function AboutUsPage() {
                         </motion.div>
 
                         {sortedTeam.length === 0 && (
-                            <div className="text-center text-ink/50 py-20">
+                            <div className="text-center text-white/50 py-20">
                                 No team members yet.
                             </div>
                         )}
@@ -279,18 +279,18 @@ function ModalShell({ title, onClose, children }) {
                 exit={{ opacity: 0, scale: 0.97, y: 6 }}
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                 onClick={(e) => e.stopPropagation()}
-                className="w-full max-w-xl rounded-2xl bg-cyber-bg ring-1 ring-ink/10 shadow-glass max-h-[90vh] overflow-y-auto"
+                className="w-full max-w-xl rounded-2xl bg-cyber-bg ring-1 ring-white/10 shadow-glass max-h-[90vh] overflow-y-auto"
                 role="dialog"
                 aria-modal="true"
                 aria-label={title}
             >
-                <header className="flex items-center justify-between px-6 py-4 border-b border-ink/5">
-                    <h2 className="font-display text-ink text-lg font-semibold">{title}</h2>
+                <header className="flex items-center justify-between px-6 py-4 border-b border-white/5">
+                    <h2 className="font-display text-white text-lg font-semibold">{title}</h2>
                     <button
                         type="button"
                         onClick={onClose}
                         aria-label="Close"
-                        className="h-8 w-8 rounded-md text-ink/60 hover:text-ink hover:bg-ink/5 flex items-center justify-center"
+                        className="h-8 w-8 rounded-md text-white/60 hover:text-white hover:bg-white/5 flex items-center justify-center"
                     >
                         <X className="h-4 w-4" />
                     </button>
@@ -302,8 +302,8 @@ function ModalShell({ title, onClose, children }) {
 }
 
 const inputCls =
-    'w-full rounded-lg bg-ink/[0.04] border border-ink/10 focus:border-cyber-accent/60 focus:outline-none focus:ring-2 focus:ring-cyber-accent/30 px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/30';
-const labelCls = 'block text-xs uppercase tracking-wider text-ink/55 mb-1.5 font-medium';
+    'w-full rounded-lg bg-white/[0.04] border border-white/10 focus:border-cyber-accent/60 focus:outline-none focus:ring-2 focus:ring-cyber-accent/30 px-3.5 py-2.5 text-sm text-white placeholder:text-white/30';
+const labelCls = 'block text-xs uppercase tracking-wider text-white/55 mb-1.5 font-medium';
 
 function CopyEditorModal({ initial, onCancel, onSave }) {
     const [form, setForm] = useState(initial);
@@ -425,7 +425,7 @@ function MemberEditorModal({ initial, onCancel, onSave }) {
                         maxLength={240}
                         placeholder="One or two sentences about their contribution."
                     />
-                    <div className="mt-1 flex items-center justify-between text-[10px] text-ink/40">
+                    <div className="mt-1 flex items-center justify-between text-[10px] text-white/40">
                         <span>{errors.bio || ''}</span>
                         <span>{(form.bio || '').length}/240</span>
                     </div>
@@ -455,11 +455,11 @@ function MemberEditorModal({ initial, onCancel, onSave }) {
                                     src={form.photo.includes('drive.google.com') ? driveImage(form.photo) : form.photo}
                                     alt="preview"
                                     referrerPolicy="no-referrer"
-                                    className="h-20 w-20 rounded-full object-cover ring-1 ring-ink/15"
+                                    className="h-20 w-20 rounded-full object-cover ring-1 ring-white/15"
                                     onError={(e) => { e.currentTarget.style.opacity = '0.3'; }}
                                 />
                             ) : (
-                                <div className="h-20 w-20 rounded-full bg-ink/[0.03] ring-1 ring-ink/10 flex items-center justify-center text-ink/30">
+                                <div className="h-20 w-20 rounded-full bg-white/[0.03] ring-1 ring-white/10 flex items-center justify-center text-white/30">
                                     <ImageOff className="h-6 w-6" />
                                 </div>
                             )}
@@ -468,7 +468,7 @@ function MemberEditorModal({ initial, onCancel, onSave }) {
                                     type="button"
                                     onClick={clearPhoto}
                                     aria-label="Remove photo"
-                                    className="absolute -top-1 -right-1 h-6 w-6 rounded-full bg-cyber-bg ring-1 ring-ink/15 text-ink/70 hover:text-cyber-critical hover:ring-cyber-critical/50 flex items-center justify-center"
+                                    className="absolute -top-1 -right-1 h-6 w-6 rounded-full bg-cyber-bg ring-1 ring-white/15 text-white/70 hover:text-cyber-critical hover:ring-cyber-critical/50 flex items-center justify-center"
                                 >
                                     <X className="h-3 w-3" />
                                 </button>
@@ -494,7 +494,7 @@ function MemberEditorModal({ initial, onCancel, onSave }) {
                                     <Upload className="h-3.5 w-3.5" />
                                     {uploading ? 'Processing…' : (form.photo ? 'Replace photo' : 'Upload photo')}
                                 </button>
-                                <span className="text-[10px] text-ink/40 self-center">
+                                <span className="text-[10px] text-white/40 self-center">
                                     PNG / JPG / WEBP — resized to 480 px.
                                 </span>
                             </div>
@@ -506,7 +506,7 @@ function MemberEditorModal({ initial, onCancel, onSave }) {
                                 placeholder="…or paste an image URL / Drive share link"
                             />
                             {form.photo?.startsWith('data:') && (
-                                <p className="text-[10px] text-ink/40">Using uploaded image.</p>
+                                <p className="text-[10px] text-white/40">Using uploaded image.</p>
                             )}
                             {uploadError && (
                                 <p className="text-xs text-cyber-critical">{uploadError}</p>

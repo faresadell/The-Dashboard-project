@@ -10,9 +10,9 @@ const STATS = [
 
 export default function StatsBar() {
     return (
-        <section className="relative py-14 border-y border-ink/5"
+        <section className="relative py-14 border-y border-white/5"
                  style={{
-                     background: 'rgba(15,23,42,0.02)',
+                     background: 'rgba(255,255,255,0.02)',
                  }}>
             <div className="mx-auto max-w-7xl px-6 md:px-10">
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
@@ -28,7 +28,7 @@ export default function StatsBar() {
                             <div className="font-display text-3xl md:text-4xl font-bold text-cyan-400">
                                 {s.value}
                             </div>
-                            <div className="text-ink/55 text-sm mt-2 uppercase tracking-wider">{s.label}</div>
+                            <div className="text-white/55 text-sm mt-2 uppercase tracking-wider">{s.label}</div>
                         </motion.div>
                     ))}
                 </div>

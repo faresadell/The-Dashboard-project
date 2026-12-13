@@ -29,10 +29,10 @@ export default function UseCases() {
         <SectionContainer id="solutions">
             <div className="text-center max-w-2xl mx-auto mb-14">
                 <p className="text-xs uppercase tracking-[0.2em] text-cyber-accent/80 mb-3">Solutions</p>
-                <h2 className="font-display text-ink text-3xl md:text-4xl font-bold leading-tight">
+                <h2 className="font-display text-white text-3xl md:text-4xl font-bold leading-tight">
                     Security outcomes, not another dashboard.
                 </h2>
-                <p className="text-ink/60 text-sm md:text-base mt-4">
+                <p className="text-white/60 text-sm md:text-base mt-4">
                     From continuous scanning to audit-ready reports, Aegis delivers the security wins your team actually needs.
                 </p>
             </div>
@@ -45,16 +45,16 @@ export default function UseCases() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, amount: 0.2 }}
                         transition={{ duration: 0.45, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                        className="rounded-2xl border border-ink/10 bg-ink/[0.03] p-6 flex flex-col"
+                        className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 flex flex-col"
                     >
                         <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-cyber-accent/10 ring-1 ring-cyber-accent/30">
                             <c.icon className="h-5 w-5 text-cyber-accent" />
                         </div>
-                        <h3 className="text-ink font-display font-semibold text-lg mb-2">{c.title}</h3>
-                        <p className="text-ink/65 text-sm leading-relaxed mb-4">{c.text}</p>
+                        <h3 className="text-white font-display font-semibold text-lg mb-2">{c.title}</h3>
+                        <p className="text-white/65 text-sm leading-relaxed mb-4">{c.text}</p>
                         <ul className="space-y-2 mb-4">
                             {c.points.map((p) => (
-                                <li key={p} className="flex items-center gap-2 text-sm text-ink/70">
+                                <li key={p} className="flex items-center gap-2 text-sm text-white/70">
                                     <ArrowRight className="h-3.5 w-3.5 text-cyber-accent" /> {p}
                                 </li>
                             ))}

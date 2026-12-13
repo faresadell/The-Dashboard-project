@@ -48,9 +48,9 @@ function CreateUserModal({ onClose, onCreated }) {
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
             <div
                 className="w-96 rounded-xl p-6 space-y-4"
-                style={{ background: 'rgba(10,24,32,0.98)', border: '1px solid rgba(79,70,229,0.15)' }}
+                style={{ background: 'rgba(11,14,19,0.98)', border: '1px solid rgba(79,142,247,0.15)' }}
             >
-                <h2 className="text-sm font-black uppercase tracking-widest text-ink">New User</h2>
+                <h2 className="text-sm font-black uppercase tracking-widest text-white">New User</h2>
 
                 {error && (
                     <p className="text-xs text-red-400 bg-red-900/20 border border-red-700/40 rounded px-3 py-2">
@@ -61,16 +61,16 @@ function CreateUserModal({ onClose, onCreated }) {
                 <input
                     type="email" placeholder="Email address" value={form.email}
                     onChange={set('email')}
-                    className="w-full bg-gray-900 text-ink text-xs rounded-lg px-3 py-2 border border-gray-700 focus:outline-none focus:border-cyan-500"
+                    className="w-full bg-gray-900 text-white text-xs rounded-lg px-3 py-2 border border-gray-700 focus:outline-none focus:border-cyan-500"
                 />
                 <input
                     type="password" placeholder="Initial password" value={form.password}
                     onChange={set('password')}
-                    className="w-full bg-gray-900 text-ink text-xs rounded-lg px-3 py-2 border border-gray-700 focus:outline-none focus:border-cyan-500"
+                    className="w-full bg-gray-900 text-white text-xs rounded-lg px-3 py-2 border border-gray-700 focus:outline-none focus:border-cyan-500"
                 />
                 <select
                     value={form.role} onChange={set('role')}
-                    className="w-full bg-gray-900 text-ink text-xs rounded-lg px-3 py-2 border border-gray-700 focus:outline-none focus:border-cyan-500"
+                    className="w-full bg-gray-900 text-white text-xs rounded-lg px-3 py-2 border border-gray-700 focus:outline-none focus:border-cyan-500"
                 >
                     {ROLES.map(r => <option key={r} value={r}>{r}</option>)}
                 </select>
@@ -78,14 +78,14 @@ function CreateUserModal({ onClose, onCreated }) {
                 <div className="flex justify-end gap-3 pt-2">
                     <button
                         onClick={onClose}
-                        className="text-xs px-4 py-2 rounded-lg bg-gray-800 text-gray-400 hover:text-ink transition-colors"
+                        className="text-xs px-4 py-2 rounded-lg bg-gray-800 text-gray-400 hover:text-white transition-colors"
                     >
                         Cancel
                     </button>
                     <button
                         onClick={submit} disabled={loading}
                         className="text-xs px-4 py-2 rounded-lg font-bold transition-colors"
-                        style={{ background: 'rgba(79,70,229,0.1)', border: '1px solid rgba(79,70,229,0.3)', color: '#4F46E5' }}
+                        style={{ background: 'rgba(79,142,247,0.1)', border: '1px solid rgba(79,142,247,0.3)', color: '#4F8EF7' }}
                     >
                         {loading ? 'Creating…' : 'Create'}
                     </button>
@@ -118,9 +118,9 @@ function ResetPasswordModal({ user, onClose, onDone }) {
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
             <div
                 className="w-80 rounded-xl p-6 space-y-4"
-                style={{ background: 'rgba(10,24,32,0.98)', border: '1px solid rgba(255,165,0,0.2)' }}
+                style={{ background: 'rgba(11,14,19,0.98)', border: '1px solid rgba(245,165,36,0.2)' }}
             >
-                <h2 className="text-sm font-black uppercase tracking-widest text-ink">Reset Password</h2>
+                <h2 className="text-sm font-black uppercase tracking-widest text-white">Reset Password</h2>
                 <p className="text-xs text-gray-500">
                     Set a new temporary password for <span className="text-gray-300">{user.email}</span>.
                     The user will be required to change it on next login.
@@ -135,17 +135,17 @@ function ResetPasswordModal({ user, onClose, onDone }) {
                 <input
                     type="password" placeholder="New password" value={pw}
                     onChange={e => setPw(e.target.value)}
-                    className="w-full bg-gray-900 text-ink text-xs rounded-lg px-3 py-2 border border-gray-700 focus:outline-none focus:border-orange-500"
+                    className="w-full bg-gray-900 text-white text-xs rounded-lg px-3 py-2 border border-gray-700 focus:outline-none focus:border-orange-500"
                 />
 
                 <div className="flex justify-end gap-3 pt-2">
-                    <button onClick={onClose} className="text-xs px-4 py-2 rounded-lg bg-gray-800 text-gray-400 hover:text-ink transition-colors">
+                    <button onClick={onClose} className="text-xs px-4 py-2 rounded-lg bg-gray-800 text-gray-400 hover:text-white transition-colors">
                         Cancel
                     </button>
                     <button
                         onClick={submit} disabled={loading}
                         className="text-xs px-4 py-2 rounded-lg font-bold text-orange-300 transition-colors"
-                        style={{ background: 'rgba(255,165,0,0.1)', border: '1px solid rgba(255,165,0,0.3)' }}
+                        style={{ background: 'rgba(245,165,36,0.1)', border: '1px solid rgba(245,165,36,0.3)' }}
                     >
                         {loading ? 'Saving…' : 'Reset'}
                     </button>
@@ -166,36 +166,36 @@ function UserProfileModal({ user, onClose }) {
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 px-4" onClick={onClose}>
             <div
                 className="w-full max-w-lg rounded-xl overflow-hidden"
-                style={{ background: 'rgba(10,24,32,0.98)', border: '1px solid rgba(79,70,229,0.18)' }}
+                style={{ background: 'rgba(11,14,19,0.98)', border: '1px solid rgba(79,142,247,0.18)' }}
                 onClick={e => e.stopPropagation()}
             >
                 {/* Header */}
-                <div className="px-6 py-4 flex items-center justify-between" style={{ borderBottom: '1px solid rgba(15,23,42,0.05)' }}>
-                    <h2 className="text-sm font-black uppercase tracking-widest text-ink">User Profile</h2>
-                    <button onClick={onClose} className="p-1 rounded hover:bg-ink/10 text-gray-400 hover:text-ink">
+                <div className="px-6 py-4 flex items-center justify-between" style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+                    <h2 className="text-sm font-black uppercase tracking-widest text-white">User Profile</h2>
+                    <button onClick={onClose} className="p-1 rounded hover:bg-white/10 text-gray-400 hover:text-white">
                         <X className="h-4 w-4" />
                     </button>
                 </div>
 
                 {/* Identity */}
-                <div className="px-6 py-5 flex items-center gap-4" style={{ borderBottom: '1px solid rgba(15,23,42,0.05)' }}>
+                <div className="px-6 py-5 flex items-center gap-4" style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
                     {avatarUrl ? (
                         <img
                             src={avatarUrl}
                             alt=""
                             className="h-16 w-16 rounded-full object-cover flex-shrink-0"
-                            style={{ border: '2px solid rgba(79,70,229,0.3)' }}
+                            style={{ border: '2px solid rgba(79,142,247,0.3)' }}
                         />
                     ) : (
                         <div
                             className="h-16 w-16 rounded-full flex items-center justify-center text-xl font-black flex-shrink-0"
-                            style={{ background: 'rgba(79,70,229,0.15)', color: '#4F46E5', border: '2px solid rgba(79,70,229,0.3)' }}
+                            style={{ background: 'rgba(79,142,247,0.15)', color: '#4F8EF7', border: '2px solid rgba(79,142,247,0.3)' }}
                         >
                             {initial}
                         </div>
                     )}
                     <div className="min-w-0 flex-1">
-                        <p className="text-base font-bold text-ink truncate">{user.full_name || user.email.split('@')[0]}</p>
+                        <p className="text-base font-bold text-white truncate">{user.full_name || user.email.split('@')[0]}</p>
                         <p className="text-xs text-gray-500 font-mono truncate">{user.email}</p>
                         <div className="flex items-center gap-2 mt-1.5">
                             <RoleBadge role={user.role} />
@@ -228,10 +228,10 @@ function UserProfileModal({ user, onClose }) {
                 </div>
 
                 {/* Footer */}
-                <div className="px-6 py-3 flex justify-end" style={{ borderTop: '1px solid rgba(15,23,42,0.05)' }}>
+                <div className="px-6 py-3 flex justify-end" style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}>
                     <button
                         onClick={onClose}
-                        className="text-xs px-4 py-2 rounded-lg bg-gray-800 text-gray-400 hover:text-ink transition-colors"
+                        className="text-xs px-4 py-2 rounded-lg bg-gray-800 text-gray-400 hover:text-white transition-colors"
                     >
                         Close
                     </button>
@@ -315,13 +315,13 @@ function UserRow({ u, currentUserId, onRefresh, onError, onOpenProfile }) {
 
     return (
         <>
-            <tr className="border-t border-ink/5 hover:bg-ink/[0.02] transition-colors">
+            <tr className="border-t border-white/5 hover:bg-white/[0.02] transition-colors">
                 {/* User cell — clickable, opens admin profile view */}
                 <td className="px-4 py-3">
                     <button
                         type="button"
                         onClick={() => onOpenProfile?.(u)}
-                        className="flex items-center gap-2.5 text-left w-full rounded hover:bg-ink/[0.03] -mx-1 px-1 py-1 transition-colors"
+                        className="flex items-center gap-2.5 text-left w-full rounded hover:bg-white/[0.03] -mx-1 px-1 py-1 transition-colors"
                         title="View profile"
                     >
                         {avatarUrl ? (
@@ -329,18 +329,18 @@ function UserRow({ u, currentUserId, onRefresh, onError, onOpenProfile }) {
                                 src={avatarUrl}
                                 alt=""
                                 className="h-7 w-7 rounded-full object-cover flex-shrink-0"
-                                style={{ border: '1px solid rgba(79,70,229,0.25)' }}
+                                style={{ border: '1px solid rgba(79,142,247,0.25)' }}
                             />
                         ) : (
                             <div
                                 className="h-7 w-7 rounded-full flex items-center justify-center text-[10px] font-black flex-shrink-0"
-                                style={{ background: 'rgba(79,70,229,0.1)', color: '#4F46E5', border: '1px solid rgba(79,70,229,0.2)' }}
+                                style={{ background: 'rgba(79,142,247,0.1)', color: '#4F8EF7', border: '1px solid rgba(79,142,247,0.2)' }}
                             >
                                 {initial}
                             </div>
                         )}
                         <div className="min-w-0">
-                            <p className="text-xs text-ink font-semibold truncate">
+                            <p className="text-xs text-white font-semibold truncate">
                                 {u.full_name || u.email.split('@')[0]}
                             </p>
                             <p className="text-[10px] text-gray-500 truncate">{u.email}</p>
@@ -364,7 +364,7 @@ function UserRow({ u, currentUserId, onRefresh, onError, onOpenProfile }) {
                                 setChangingRole(false);
                                 await act(() => rbac.changeRole(u.id, e.target.value));
                             }}
-                            className="bg-gray-900 text-ink text-[10px] rounded px-2 py-1 border border-cyan-700 focus:outline-none"
+                            className="bg-gray-900 text-white text-[10px] rounded px-2 py-1 border border-cyan-700 focus:outline-none"
                         >
                             {ROLES.map(r => <option key={r} value={r}>{r}</option>)}
                         </select>
@@ -407,13 +407,13 @@ function UserRow({ u, currentUserId, onRefresh, onError, onOpenProfile }) {
                                         top: roleMenuPos.top,
                                         right: roleMenuPos.right,
                                         zIndex: 9999,
-                                        background: 'rgba(10,24,32,0.98)',
-                                        border: '1px solid rgba(79,70,229,0.25)',
+                                        background: 'rgba(11,14,19,0.98)',
+                                        border: '1px solid rgba(79,142,247,0.25)',
                                         minWidth: 160,
                                         backdropFilter: 'blur(8px)',
                                     }}
                                 >
-                                    <p className="px-3 py-1.5 text-[9px] uppercase tracking-widest text-gray-500 font-black border-b border-ink/5">
+                                    <p className="px-3 py-1.5 text-[9px] uppercase tracking-widest text-gray-500 font-black border-b border-white/5">
                                         Change Role — {u.email}
                                     </p>
                                     {ROLES.map(r => {
@@ -429,7 +429,7 @@ function UserRow({ u, currentUserId, onRefresh, onError, onOpenProfile }) {
                                                 className={`flex items-center justify-between w-full text-left px-3 py-2 text-xs font-bold transition-colors ${
                                                     isCurrent
                                                         ? 'text-cyan-300 bg-cyan-500/10 cursor-default'
-                                                        : 'text-gray-300 hover:bg-ink/[0.06] hover:text-ink'
+                                                        : 'text-gray-300 hover:bg-white/[0.06] hover:text-white'
                                                 }`}
                                             >
                                                 <span>{r}</span>
@@ -509,10 +509,10 @@ function AuditLogPanel() {
                 <p className="text-xs text-gray-600 text-center py-6">No audit events yet.</p>
             )}
             {(data ?? []).map(entry => (
-                <div key={entry.id} className="flex items-start gap-3 px-3 py-2 rounded-lg hover:bg-ink/[0.02]">
+                <div key={entry.id} className="flex items-start gap-3 px-3 py-2 rounded-lg hover:bg-white/[0.02]">
                     <span
                         className="mt-0.5 text-[8px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded flex-shrink-0"
-                        style={{ background: 'rgba(79,70,229,0.08)', color: '#4F46E5', border: '1px solid rgba(79,70,229,0.15)' }}
+                        style={{ background: 'rgba(79,142,247,0.08)', color: '#4F8EF7', border: '1px solid rgba(79,142,247,0.15)' }}
                     >
                         {entry.action}
                     </span>
@@ -565,12 +565,12 @@ export default function UserManagementPage() {
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                     <Users className="h-4 w-4 text-cyan-400" />
-                    <h2 className="text-sm font-black uppercase tracking-widest text-ink">
+                    <h2 className="text-sm font-black uppercase tracking-widest text-white">
                         User Management
                     </h2>
                     <span
                         className="text-[9px] font-bold px-2 py-0.5 rounded-full"
-                        style={{ background: 'rgba(79,70,229,0.08)', color: '#4F46E5', border: '1px solid rgba(79,70,229,0.15)' }}
+                        style={{ background: 'rgba(79,142,247,0.08)', color: '#4F8EF7', border: '1px solid rgba(79,142,247,0.15)' }}
                     >
                         {users.length} users
                     </span>
@@ -586,7 +586,7 @@ export default function UserManagementPage() {
                     <button
                         onClick={() => setShowCreate(true)}
                         className="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg transition-colors"
-                        style={{ background: 'rgba(79,70,229,0.1)', border: '1px solid rgba(79,70,229,0.25)', color: '#4F46E5' }}
+                        style={{ background: 'rgba(79,142,247,0.1)', border: '1px solid rgba(79,142,247,0.25)', color: '#4F8EF7' }}
                     >
                         <Plus className="h-3.5 w-3.5" />
                         New User
@@ -595,7 +595,7 @@ export default function UserManagementPage() {
             </div>
 
             {/* Sub-tabs */}
-            <div className="flex gap-4 border-b border-ink/5 pb-0">
+            <div className="flex gap-4 border-b border-white/5 pb-0">
                 {SUB_TABS.map(t => (
                     <button
                         key={t.id}
@@ -616,7 +616,7 @@ export default function UserManagementPage() {
             {errorMsg && (
                 <div
                     className="flex items-start gap-3 px-4 py-3 rounded-lg"
-                    style={{ background: 'rgba(255,60,60,0.08)', border: '1px solid rgba(255,60,60,0.3)' }}
+                    style={{ background: 'rgba(229,72,77,0.08)', border: '1px solid rgba(229,72,77,0.3)' }}
                 >
                     <AlertCircle className="h-4 w-4 mt-0.5 text-red-400 flex-shrink-0" />
                     <p className="flex-1 text-xs text-red-300 font-mono">{errorMsg}</p>
@@ -633,7 +633,7 @@ export default function UserManagementPage() {
             {activeSubTab === 'users' && (
                 <div
                     className="rounded-xl overflow-hidden"
-                    style={{ border: '1px solid rgba(15,23,42,0.05)' }}
+                    style={{ border: '1px solid rgba(255,255,255,0.05)' }}
                 >
                     {isLoading ? (
                         <div className="flex items-center justify-center h-40">
@@ -642,7 +642,7 @@ export default function UserManagementPage() {
                     ) : (
                         <table className="w-full text-left">
                             <thead>
-                                <tr style={{ background: 'rgba(79,70,229,0.03)', borderBottom: '1px solid rgba(15,23,42,0.05)' }}>
+                                <tr style={{ background: 'rgba(79,142,247,0.03)', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
                                     <th className="px-4 py-3 text-[9px] font-black uppercase tracking-widest text-gray-600">User</th>
                                     <th className="px-4 py-3 text-[9px] font-black uppercase tracking-widest text-gray-600">Role</th>
                                     <th className="px-4 py-3 text-[9px] font-black uppercase tracking-widest text-gray-600">Status</th>
@@ -677,7 +677,7 @@ export default function UserManagementPage() {
             {activeSubTab === 'audit' && (
                 <div
                     className="rounded-xl p-4"
-                    style={{ border: '1px solid rgba(15,23,42,0.05)', background: 'rgba(0,0,0,0.2)' }}
+                    style={{ border: '1px solid rgba(255,255,255,0.05)', background: 'rgba(0,0,0,0.2)' }}
                 >
                     <AuditLogPanel />
                 </div>

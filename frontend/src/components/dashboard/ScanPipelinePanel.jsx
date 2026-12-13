@@ -59,7 +59,7 @@ const ScanPipelinePanel = ({ logs = [], isScanning = false }) => {
                                         ? `${stage.border} ${stage.bg} ${stage.color} animate-pulse shadow-neon-sm`
                                         : isDone
                                         ? 'border-cyber-success bg-cyber-success/10 text-cyber-success'
-                                        : 'border-ink/10 bg-ink/5 text-gray-700'
+                                        : 'border-white/10 bg-white/5 text-gray-700'
                                 }`}>
                                     {isDone && !isActive
                                         ? <CheckCircle className="h-4 w-4" />
@@ -92,7 +92,7 @@ const ScanPipelinePanel = ({ logs = [], isScanning = false }) => {
                                         ? 'bg-cyber-success/60'
                                         : isActive && i === lastActiveIdx - 1
                                         ? 'bg-cyber-accent/40'
-                                        : 'bg-ink/5'
+                                        : 'bg-white/5'
                                 }`} />
                             )}
                         </React.Fragment>
@@ -102,7 +102,7 @@ const ScanPipelinePanel = ({ logs = [], isScanning = false }) => {
 
             {/* Current action detail */}
             {isScanning && lastActiveIdx >= 0 && (
-                <div className="mt-4 pt-3 border-t border-ink/5">
+                <div className="mt-4 pt-3 border-t border-white/5">
                     <div className="flex items-center gap-2 text-[10px] font-mono">
                         <Zap className="h-3.5 w-3.5 text-cyber-accent animate-pulse" />
                         <span className="text-gray-600">Current:</span>

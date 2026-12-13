@@ -45,7 +45,7 @@ export default function LandingNavbar() {
         <header
             className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
                 scrolled
-                    ? 'backdrop-blur-md bg-cyber-bg/70 border-b border-ink/5'
+                    ? 'backdrop-blur-md bg-cyber-bg/70 border-b border-white/5'
                     : 'bg-transparent'
             }`}
         >
@@ -55,9 +55,9 @@ export default function LandingNavbar() {
                     <div className="h-9 w-9 rounded-lg bg-cyber-accent/10 ring-1 ring-cyber-accent/40 flex items-center justify-center">
                         <Shield className="h-4.5 w-4.5 text-cyber-accent" />
                     </div>
-                    <span className="font-display text-ink font-bold text-lg tracking-tight leading-none">
+                    <span className="font-display text-white font-bold text-lg tracking-tight leading-none">
                         <span className="text-cyber-accent">Aegis</span>
-                        <span className="hidden sm:block text-[8px] font-bold uppercase tracking-[0.25em] text-ink/45 mt-0.5">
+                        <span className="hidden sm:block text-[8px] font-bold uppercase tracking-[0.25em] text-white/45 mt-0.5">
                             Security Platform
                         </span>
                     </span>
@@ -69,7 +69,7 @@ export default function LandingNavbar() {
                             <Link
                                 key={l.label}
                                 to={l.to}
-                                className="text-sm text-ink/70 hover:text-cyber-accent transition-colors"
+                                className="text-sm text-white/70 hover:text-cyber-accent transition-colors"
                             >
                                 {l.label}
                             </Link>
@@ -77,7 +77,7 @@ export default function LandingNavbar() {
                             <a
                                 key={l.label}
                                 href={l.href}
-                                className="text-sm text-ink/70 hover:text-cyber-accent transition-colors"
+                                className="text-sm text-white/70 hover:text-cyber-accent transition-colors"
                             >
                                 {l.label}
                             </a>
@@ -100,7 +100,7 @@ export default function LandingNavbar() {
 
                 <button
                     type="button"
-                    className="md:hidden text-ink/80 hover:text-ink"
+                    className="md:hidden text-white/80 hover:text-white"
                     aria-label={open ? 'Close menu' : 'Open menu'}
                     onClick={() => setOpen((v) => !v)}
                 >
@@ -115,7 +115,7 @@ export default function LandingNavbar() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
                         transition={{ duration: 0.2 }}
-                        className="md:hidden border-t border-ink/5 bg-cyber-bg/95 backdrop-blur-md"
+                        className="md:hidden border-t border-white/5 bg-cyber-bg/95 backdrop-blur-md"
                     >
                         <div className="px-6 py-4 flex flex-col gap-3">
                             {NAV_LINKS.map((l) => (
@@ -124,7 +124,7 @@ export default function LandingNavbar() {
                                         key={l.label}
                                         to={l.to}
                                         onClick={() => setOpen(false)}
-                                        className="text-ink/80 py-2 text-sm"
+                                        className="text-white/80 py-2 text-sm"
                                     >
                                         {l.label}
                                     </Link>
@@ -133,7 +133,7 @@ export default function LandingNavbar() {
                                         key={l.label}
                                         href={l.href}
                                         onClick={() => setOpen(false)}
-                                        className="text-ink/80 py-2 text-sm"
+                                        className="text-white/80 py-2 text-sm"
                                     >
                                         {l.label}
                                     </a>

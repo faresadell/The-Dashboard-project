@@ -56,7 +56,7 @@ const AssetDetailPanel = ({ node, onClose }) => {
                         {getIcon(details.device_type)}
                     </div>
                     <div>
-                        <h2 className="text-xl font-bold text-ink tracking-wide">{displayName}</h2>
+                        <h2 className="text-xl font-bold text-white tracking-wide">{displayName}</h2>
                         <div className="flex items-center gap-2 mt-1">
                             {displayIP && (
                                 <span className="font-mono text-xs text-cyan-400 bg-cyan-900/20 px-2 py-0.5 rounded border border-cyan-800">
@@ -74,7 +74,7 @@ const AssetDetailPanel = ({ node, onClose }) => {
                 </div>
                 <button
                     onClick={onClose}
-                    className="text-gray-400 hover:text-ink p-1 hover:bg-gray-700 rounded transition-colors"
+                    className="text-gray-400 hover:text-white p-1 hover:bg-gray-700 rounded transition-colors"
                 >
                     ✕
                 </button>
@@ -87,18 +87,18 @@ const AssetDetailPanel = ({ node, onClose }) => {
                     <div
                         className="rounded-lg p-3 flex items-center gap-3"
                         style={{
-                            background: 'rgba(5,150,105,0.08)',
-                            border: '1px solid rgba(5,150,105,0.35)',
-                            boxShadow: '0 0 16px rgba(5,150,105,0.12) inset',
+                            background: 'rgba(46,182,125,0.08)',
+                            border: '1px solid rgba(46,182,125,0.35)',
+                            boxShadow: '0 0 16px rgba(46,182,125,0.12) inset',
                         }}
                     >
                         <span
                             className="flex items-center justify-center rounded-full font-black"
                             style={{
                                 width: 28, height: 28,
-                                background: '#059669',
-                                color: '#FFFFFF',
-                                boxShadow: '0 0 12px rgba(5,150,105,0.6)',
+                                background: '#2EB67D',
+                                color: '#0F2A20',
+                                boxShadow: '0 0 12px rgba(46,182,125,0.6)',
                             }}
                             aria-label="Secure device"
                         >✓</span>
@@ -130,16 +130,16 @@ const AssetDetailPanel = ({ node, onClose }) => {
                                 label: 'Risk Score',
                                 value: `${Math.round(details.risk_score)}%`,
                                 mono: false,
-                                color: details.risk_score >= 75 ? '#E11D48' : details.risk_score >= 50 ? '#EA580C' : '#D97706',
+                                color: details.risk_score >= 75 ? '#E5484D' : details.risk_score >= 50 ? '#F76B15' : '#F5A524',
                             },
                             details?.criticality && {
                                 label: 'Criticality',
                                 value: details.criticality,
                                 mono: false,
-                                color: details.criticality === 'CRITICAL' ? '#E11D48'
-                                     : details.criticality === 'HIGH'     ? '#EA580C'
-                                     : details.criticality === 'MEDIUM'   ? '#D97706'
-                                     : '#059669',
+                                color: details.criticality === 'CRITICAL' ? '#E5484D'
+                                     : details.criticality === 'HIGH'     ? '#F76B15'
+                                     : details.criticality === 'MEDIUM'   ? '#F5A524'
+                                     : '#2EB67D',
                             },
                             details?.status && { label: 'Status', value: details.status, mono: false, capitalize: true },
                             details?.zone   && { label: 'Zone',   value: details.zone,   mono: true  },
@@ -197,13 +197,13 @@ const AssetDetailPanel = ({ node, onClose }) => {
                                 </div>
 
                                 <div className="grid grid-cols-1 gap-4">
-                                    <div className="bg-ink/5 p-3 rounded-lg border border-ink/5">
+                                    <div className="bg-black/40 p-3 rounded-lg border border-white/5">
                                         <span className="text-[9px] font-black text-cyber-warning uppercase block mb-1">Business Impact</span>
                                         <p className="text-gray-400 text-[11px] leading-relaxed italic">
                                             "{details.ai_insight.business_impact}"
                                         </p>
                                     </div>
-                                    <div className="bg-ink/5 p-4 rounded-lg border-l-2 border-l-cyber-success">
+                                    <div className="bg-black/40 p-4 rounded-lg border-l-2 border-l-cyber-success">
                                         <span className="text-[9px] font-black text-cyber-success uppercase block mb-2">How to respond</span>
                                         <p className="text-gray-300 text-[11px] leading-relaxed font-medium">
                                             {details.ai_insight.remediation_advice}
@@ -241,7 +241,7 @@ const AssetDetailPanel = ({ node, onClose }) => {
                                     {sortedServices.map((svc, idx) => (
                                         <tr key={idx} className="hover:bg-gray-800/50 transition-colors">
                                             <td className="p-3 font-mono text-cyan-400">{svc.port}/{svc.protocol}</td>
-                                            <td className="p-3 text-ink">{svc.service_name}</td>
+                                            <td className="p-3 text-white">{svc.service_name}</td>
                                             <td className="p-3 text-gray-400 text-xs">{svc.product} {svc.version}</td>
                                         </tr>
                                     ))}
@@ -281,7 +281,7 @@ const AssetDetailPanel = ({ node, onClose }) => {
                                             <span className={`text-[9px] font-black uppercase px-1.5 py-0.5 rounded ${sevBadge}`}>
                                                 {v.severity}
                                             </span>
-                                            <span className="text-ink text-sm font-medium truncate flex-1">{v.title || v.type}</span>
+                                            <span className="text-white text-sm font-medium truncate flex-1">{v.title || v.type}</span>
                                             {v.cve_id && (
                                                 <a href={`https://nvd.nist.gov/vuln/detail/${v.cve_id}`} target="_blank" rel="noopener noreferrer"
                                                    className="text-[9px] text-cyan-400 hover:text-cyan-300 font-mono">

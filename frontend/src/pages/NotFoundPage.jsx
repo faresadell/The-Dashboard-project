@@ -14,7 +14,7 @@ export default function NotFoundPage() {
     }, []);
 
     return (
-        <div className="relative min-h-screen grid place-items-center overflow-hidden text-ink px-6" style={{ background: '#060d12' }}>
+        <div className="relative min-h-screen grid place-items-center overflow-hidden text-white px-6" style={{ background: '#090B0F' }}>
             <AuroraBackground />
             <motion.div
                 variants={stagger(0.05, 0.1)}
@@ -27,7 +27,7 @@ export default function NotFoundPage() {
                 </motion.div>
                 <motion.h1
                     variants={staggerItem}
-                    className="font-semibold text-ink/15 leading-none tracking-tight"
+                    className="font-semibold text-white/15 leading-none tracking-tight"
                     style={{ fontSize: 'clamp(88px, 20vw, 160px)' }}
                 >
                     404
@@ -35,7 +35,7 @@ export default function NotFoundPage() {
                 <motion.p variants={staggerItem} className="mt-4 text-xl font-semibold">
                     This route isn't on the network map.
                 </motion.p>
-                <motion.p variants={staggerItem} className="mt-2 text-ink/55">
+                <motion.p variants={staggerItem} className="mt-2 text-white/55">
                     The page you're looking for doesn't exist or was moved.
                 </motion.p>
                 <motion.div variants={staggerItem} className="mt-9 flex flex-wrap justify-center gap-3">

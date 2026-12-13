@@ -42,10 +42,10 @@ export default function FeaturesGrid() {
         <SectionContainer id="features">
             <div className="text-center max-w-2xl mx-auto mb-14">
                 <p className="text-xs uppercase tracking-[0.2em] text-cyber-accent/80 mb-3">The platform</p>
-                <h2 className="font-display text-ink text-3xl md:text-4xl font-bold leading-tight">
+                <h2 className="font-display text-white text-3xl md:text-4xl font-bold leading-tight">
                     Everything an IT admin needs.
                     <br />
-                    <span className="text-ink/55">Nothing they don't.</span>
+                    <span className="text-white/55">Nothing they don't.</span>
                 </h2>
             </div>
 

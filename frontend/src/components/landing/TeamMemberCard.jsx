@@ -43,7 +43,7 @@ export default function TeamMemberCard({ member, editable = false, onEdit, onDel
             variants={staggerItem}
             whileHover={{ y: -3 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="group relative flex flex-col items-center text-center rounded-2xl bg-ink/[0.03] ring-1 ring-ink/10 hover:ring-cyber-accent/40 backdrop-blur-sm p-6 transition-colors"
+            className="group relative flex flex-col items-center text-center rounded-2xl bg-white/[0.03] ring-1 ring-white/10 hover:ring-cyber-accent/40 backdrop-blur-sm p-6 transition-colors"
         >
             {editable && (
                 <div className="absolute top-3 right-3 flex gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -51,7 +51,7 @@ export default function TeamMemberCard({ member, editable = false, onEdit, onDel
                         type="button"
                         onClick={onEdit}
                         aria-label={`Edit ${name}`}
-                        className="h-7 w-7 rounded-md bg-cyber-bg/80 ring-1 ring-ink/10 hover:ring-cyber-accent/60 text-ink/70 hover:text-cyber-accent flex items-center justify-center"
+                        className="h-7 w-7 rounded-md bg-cyber-bg/80 ring-1 ring-white/10 hover:ring-cyber-accent/60 text-white/70 hover:text-cyber-accent flex items-center justify-center"
                     >
                         <Pencil className="h-3.5 w-3.5" />
                     </button>
@@ -59,7 +59,7 @@ export default function TeamMemberCard({ member, editable = false, onEdit, onDel
                         type="button"
                         onClick={onDelete}
                         aria-label={`Delete ${name}`}
-                        className="h-7 w-7 rounded-md bg-cyber-bg/80 ring-1 ring-ink/10 hover:ring-cyber-critical/60 text-ink/70 hover:text-cyber-critical flex items-center justify-center"
+                        className="h-7 w-7 rounded-md bg-cyber-bg/80 ring-1 ring-white/10 hover:ring-cyber-critical/60 text-white/70 hover:text-cyber-critical flex items-center justify-center"
                     >
                         <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -68,14 +68,14 @@ export default function TeamMemberCard({ member, editable = false, onEdit, onDel
 
             <Avatar src={photo} name={name} />
 
-            <h3 className="mt-4 font-display text-ink text-lg font-semibold leading-tight">
+            <h3 className="mt-4 font-display text-white text-lg font-semibold leading-tight">
                 {name}
             </h3>
             <p className="mt-1 text-xs font-medium uppercase tracking-wider text-cyber-accent">
                 {role}
             </p>
             {bio && (
-                <p className="mt-3 text-sm text-ink/65 leading-relaxed line-clamp-3">
+                <p className="mt-3 text-sm text-white/65 leading-relaxed line-clamp-3">
                     {bio}
                 </p>
             )}
@@ -86,7 +86,7 @@ export default function TeamMemberCard({ member, editable = false, onEdit, onDel
                         href={`mailto:${email}`}
                         aria-label={`Email ${name}`}
                         title={email}
-                        className="h-9 w-9 rounded-lg bg-ink/[0.04] ring-1 ring-ink/10 flex items-center justify-center text-ink/70 hover:text-cyber-accent hover:ring-cyber-accent/50 transition-colors"
+                        className="h-9 w-9 rounded-lg bg-white/[0.04] ring-1 ring-white/10 flex items-center justify-center text-white/70 hover:text-cyber-accent hover:ring-cyber-accent/50 transition-colors"
                     >
                         <Mail className="h-4 w-4" />
                     </a>
@@ -98,7 +98,7 @@ export default function TeamMemberCard({ member, editable = false, onEdit, onDel
                         rel="noopener noreferrer"
                         aria-label={`${name} on LinkedIn`}
                         title="LinkedIn"
-                        className="h-9 w-9 rounded-lg bg-ink/[0.04] ring-1 ring-ink/10 flex items-center justify-center text-ink/70 hover:text-cyber-accent hover:ring-cyber-accent/50 transition-colors"
+                        className="h-9 w-9 rounded-lg bg-white/[0.04] ring-1 ring-white/10 flex items-center justify-center text-white/70 hover:text-cyber-accent hover:ring-cyber-accent/50 transition-colors"
                     >
                         <Linkedin className="h-4 w-4" />
                     </a>

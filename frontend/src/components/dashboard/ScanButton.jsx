@@ -154,7 +154,7 @@ const ScanButton = ({ onScanStarted, isScanning: parentIsScanning }) => {
                     title={readOnly ? 'admin / analyst only' : undefined}
                     className="shrink-0 bg-cyan-400 hover:bg-sky-400 text-gray-900 font-black px-4 py-2 rounded-md
                                flex items-center gap-1.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed
-                               shadow-[0_0_12px_rgba(79,70,229,0.3)] hover:shadow-[0_0_20px_rgba(79,70,229,0.5)]
+                               shadow-[0_0_12px_rgba(79,142,247,0.3)] hover:shadow-[0_0_20px_rgba(79,142,247,0.5)]
                                text-[10px] active:scale-95"
                 >
                     {isRunning
@@ -192,10 +192,10 @@ const ScanButton = ({ onScanStarted, isScanning: parentIsScanning }) => {
                             <div className="flex flex-col items-center gap-1 flex-1">
                                 <div className={`h-6 w-6 rounded-full border-2 flex items-center justify-center transition-all duration-500 ${
                                     isActive
-                                        ? 'border-cyan-400 bg-cyan-400/20 text-cyan-400 animate-pulse shadow-[0_0_8px_rgba(79,70,229,0.4)]'
+                                        ? 'border-cyan-400 bg-cyan-400/20 text-cyan-400 animate-pulse shadow-[0_0_8px_rgba(79,142,247,0.4)]'
                                         : isDone
                                             ? 'border-green-400 bg-green-400/20 text-green-400'
-                                            : 'border-ink/10 bg-ink/5 text-gray-600'
+                                            : 'border-white/10 bg-white/5 text-gray-600'
                                 }`}>
                                     {isDone ? <CheckCircle className="h-3 w-3" /> : step.icon}
                                 </div>
@@ -205,7 +205,7 @@ const ScanButton = ({ onScanStarted, isScanning: parentIsScanning }) => {
                             </div>
                             {!isLast && (
                                 <div className={`h-px flex-1 mb-4 transition-colors duration-500 ${
-                                    isDone ? 'bg-green-400/40' : 'bg-ink/5'
+                                    isDone ? 'bg-green-400/40' : 'bg-white/5'
                                 }`} />
                             )}
                         </React.Fragment>

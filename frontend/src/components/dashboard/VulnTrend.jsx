@@ -8,13 +8,13 @@ const CustomTooltip = ({ active, payload, label }) => {
     if (!active || !payload?.length) return null;
     return (
         <div style={{
-            background: '#FFFFFF',
-            border: '1px solid rgba(79,70,229,0.2)',
+            background: 'rgba(0,0,0,0.95)',
+            border: '1px solid rgba(79,142,247,0.2)',
             borderRadius: 6,
             padding: '8px 12px',
         }}>
-            <p style={{ color: '#4F46E5', fontSize: 10, fontWeight: 'bold', margin: 0 }}>{label}</p>
-            <p style={{ color: '#64748B', fontSize: 11, margin: 0 }}>{payload[0].value} vulns</p>
+            <p style={{ color: '#4F8EF7', fontSize: 10, fontWeight: 'bold', margin: 0 }}>{label}</p>
+            <p style={{ color: '#9ca3af', fontSize: 11, margin: 0 }}>{payload[0].value} vulns</p>
         </div>
     );
 };
@@ -41,19 +41,19 @@ const VulnTrend = ({ data = [] }) => {
                         <AreaChart data={chartData} margin={{ top: 4, right: 4, left: -28, bottom: 0 }}>
                             <defs>
                                 <linearGradient id="vulnGrad" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stopColor="#4F46E5" stopOpacity={0.18} />
-                                    <stop offset="100%" stopColor="#4F46E5" stopOpacity={0} />
+                                    <stop offset="0%" stopColor="#4F8EF7" stopOpacity={0.18} />
+                                    <stop offset="100%" stopColor="#4F8EF7" stopOpacity={0} />
                                 </linearGradient>
                             </defs>
                             <XAxis
                                 dataKey="date"
-                                tick={{ fill: '#CBD5E1', fontSize: 8 }}
+                                tick={{ fill: '#374151', fontSize: 8 }}
                                 axisLine={false}
                                 tickLine={false}
                                 interval="preserveStartEnd"
                             />
                             <YAxis
-                                tick={{ fill: '#CBD5E1', fontSize: 9 }}
+                                tick={{ fill: '#374151', fontSize: 9 }}
                                 axisLine={false}
                                 tickLine={false}
                                 allowDecimals={false}
@@ -63,10 +63,10 @@ const VulnTrend = ({ data = [] }) => {
                             <Area
                                 type="monotone"
                                 dataKey="count"
-                                stroke="#4F46E5"
+                                stroke="#4F8EF7"
                                 strokeWidth={2}
                                 fill="url(#vulnGrad)"
-                                dot={{ r: 3, fill: '#4F46E5', strokeWidth: 0 }}
+                                dot={{ r: 3, fill: '#4F8EF7', strokeWidth: 0 }}
                                 activeDot={{ r: 5 }}
                                 isAnimationActive
                                 animationDuration={900}
@@ -76,7 +76,7 @@ const VulnTrend = ({ data = [] }) => {
                         </AreaChart>
                     </ResponsiveContainer>
                 ) : (
-                    <div className="h-full flex items-center justify-center border border-dashed border-ink/5 rounded">
+                    <div className="h-full flex items-center justify-center border border-dashed border-white/5 rounded">
                         <p className="text-[9px] font-black uppercase text-gray-700 tracking-widest">
                             No scan history yet
                         </p>

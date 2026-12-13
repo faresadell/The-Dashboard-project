@@ -47,22 +47,22 @@ export default function SettingsPage() {
     };
 
     return (
-        <div style={{ padding: '1.5rem', color: '#0F172A', maxWidth: 720 }}>
-            <h2 style={{ color: '#4F46E5', marginTop: 0 }}>Settings</h2>
+        <div style={{ padding: '1.5rem', color: '#E6EAF0', maxWidth: 720 }}>
+            <h2 style={{ color: '#4F8EF7', marginTop: 0 }}>Settings</h2>
 
             <section style={{ marginBottom: '2rem' }}>
-                <h3 style={{ color: '#334155', fontSize: 16, marginBottom: '0.5rem' }}>Account</h3>
-                <p style={{ margin: 0, color: '#475569' }}>
-                    {user?.email} — <span style={{ color: '#4F46E5' }}>{user?.role}</span>
+                <h3 style={{ color: '#C5CDD9', fontSize: 16, marginBottom: '0.5rem' }}>Account</h3>
+                <p style={{ margin: 0, color: '#9AA5B5' }}>
+                    {user?.email} — <span style={{ color: '#4F8EF7' }}>{user?.role}</span>
                 </p>
                 <button
                     onClick={logout}
                     style={{
                         marginTop: '0.75rem',
                         padding: '0.5rem 1rem',
-                        background: 'rgba(255,80,80,0.15)',
-                        border: '1px solid #DC2626',
-                        color: '#DC2626',
+                        background: 'rgba(229,72,77,0.15)',
+                        border: '1px solid #E5484D',
+                        color: '#F28B8F',
                         cursor: 'pointer',
                     }}
                 >
@@ -71,7 +71,7 @@ export default function SettingsPage() {
             </section>
 
             <section style={{ marginBottom: '2rem' }}>
-                <h3 style={{ color: '#334155', fontSize: 16, marginBottom: '0.5rem' }}>Change password</h3>
+                <h3 style={{ color: '#C5CDD9', fontSize: 16, marginBottom: '0.5rem' }}>Change password</h3>
                 <form onSubmit={submitPassword} style={{ maxWidth: 320 }}>
                     <input
                         type="password"
@@ -94,24 +94,24 @@ export default function SettingsPage() {
                         disabled={pwLoading}
                         style={{
                             padding: '0.5rem 1rem',
-                            background: 'rgba(79,70,229,0.1)',
-                            border: '1px solid #4F46E5',
-                            color: '#4F46E5',
+                            background: 'rgba(79,142,247,0.1)',
+                            border: '1px solid #4F8EF7',
+                            color: '#4F8EF7',
                             cursor: pwLoading ? 'wait' : 'pointer',
                         }}
                     >
                         {pwLoading ? 'Updating…' : 'Update password'}
                     </button>
                     {pwMsg && (
-                        <p style={{ marginTop: '0.5rem', color: '#475569', fontSize: 13 }}>{pwMsg}</p>
+                        <p style={{ marginTop: '0.5rem', color: '#9AA5B5', fontSize: 13 }}>{pwMsg}</p>
                     )}
                 </form>
             </section>
 
             <RoleGuard allow={['ADMIN']}>
                 <section>
-                    <h3 style={{ color: '#334155', fontSize: 16, marginBottom: '0.5rem' }}>Users</h3>
-                    {users === null && <p style={{ color: '#64748B' }}>Loading…</p>}
+                    <h3 style={{ color: '#C5CDD9', fontSize: 16, marginBottom: '0.5rem' }}>Users</h3>
+                    {users === null && <p style={{ color: '#8A94A3' }}>Loading…</p>}
                     {users?.length === 0 && (
                         <EmptyState
                             title="No users found"
@@ -122,7 +122,7 @@ export default function SettingsPage() {
                     {users && users.length > 0 && (
                         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
                             <thead>
-                                <tr style={{ textAlign: 'left', color: '#64748B' }}>
+                                <tr style={{ textAlign: 'left', color: '#8A94A3' }}>
                                     <th style={cellStyle}>Email</th>
                                     <th style={cellStyle}>Role</th>
                                     <th style={cellStyle}>Status</th>
@@ -135,7 +135,7 @@ export default function SettingsPage() {
                                         <td style={cellStyle}>{u.role}</td>
                                         <td style={cellStyle}>
                                             {u.disabled ? (
-                                                <span style={{ color: '#DC2626' }}>disabled</span>
+                                                <span style={{ color: '#F28B8F' }}>disabled</span>
                                             ) : (
                                                 <span style={{ color: '#80e0a0' }}>active</span>
                                             )}
@@ -156,9 +156,9 @@ const inputStyle = {
     width: '100%',
     marginBottom: '0.5rem',
     padding: '0.5rem',
-    background: '#FFFFFF',
-    border: '1px solid #4F46E5',
-    color: '#0F172A',
+    background: '#0a0a0a',
+    border: '1px solid #4F8EF7',
+    color: '#E6EAF0',
     fontFamily: 'inherit',
 };
 

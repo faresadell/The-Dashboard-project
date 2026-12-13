@@ -50,9 +50,9 @@ const Kbd = ({ children }) => (
     <span
         className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded text-[10px] font-mono font-bold border"
         style={{
-            background: 'rgba(79,70,229,0.06)',
-            borderColor: 'rgba(79,70,229,0.2)',
-            color: '#4F46E5',
+            background: 'rgba(79,142,247,0.06)',
+            borderColor: 'rgba(79,142,247,0.2)',
+            color: '#4F8EF7',
             boxShadow: 'inset 0 -1px 0 rgba(0,0,0,0.3)',
         }}
     >
@@ -108,30 +108,30 @@ export default function ShortcutCheatsheet() {
                 onClick={(e) => e.stopPropagation()}
                 className="w-full max-w-3xl max-h-[85vh] overflow-y-auto custom-scrollbar rounded-xl p-6"
                 style={{
-                    background: '#FFFFFF',
-                    border: '1px solid rgba(79,70,229,0.15)',
-                    boxShadow: '0 24px 60px rgba(15,23,42,0.22)',
+                    background: 'linear-gradient(135deg, rgba(21,26,33,0.96), rgba(11,14,19,0.98))',
+                    border: '1px solid rgba(79,142,247,0.15)',
+                    boxShadow: '0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(79,142,247,0.05)',
                 }}
             >
                 {/* Header */}
-                <div className="flex items-center justify-between mb-5 pb-3 border-b border-ink/5">
+                <div className="flex items-center justify-between mb-5 pb-3 border-b border-white/5">
                     <div className="flex items-center gap-2.5">
                         <div
                             className="p-1.5 rounded-md"
-                            style={{ background: 'rgba(79,70,229,0.1)', border: '1px solid rgba(79,70,229,0.2)' }}
+                            style={{ background: 'rgba(79,142,247,0.1)', border: '1px solid rgba(79,142,247,0.2)' }}
                         >
-                            <Keyboard className="h-4 w-4" style={{ color: '#4F46E5' }} />
+                            <Keyboard className="h-4 w-4" style={{ color: '#4F8EF7' }} />
                         </div>
                         <h2
-                            className="text-sm font-black text-ink uppercase tracking-wider"
+                            className="text-sm font-black text-white uppercase tracking-wider"
                             style={{ fontFamily: 'Inter, system-ui, sans-serif' }}
                         >
-                            Keyboard <span style={{ color: '#4F46E5' }}>Shortcuts</span>
+                            Keyboard <span style={{ color: '#4F8EF7' }}>Shortcuts</span>
                         </h2>
                     </div>
                     <button
                         onClick={() => setOpen(false)}
-                        className="text-gray-500 hover:text-ink transition-colors p-1 rounded hover:bg-ink/5"
+                        className="text-gray-500 hover:text-white transition-colors p-1 rounded hover:bg-white/5"
                         aria-label="Close"
                     >
                         <X className="h-4 w-4" />
@@ -167,7 +167,7 @@ export default function ShortcutCheatsheet() {
                 </div>
 
                 {/* Footer */}
-                <div className="mt-5 pt-3 border-t border-ink/5 flex items-center justify-between">
+                <div className="mt-5 pt-3 border-t border-white/5 flex items-center justify-between">
                     <p className="text-[10px] text-gray-600">
                         Press <Kbd>G</Kbd> then any letter within ~1 s to navigate. Shortcuts ignore your input fields.
                     </p>

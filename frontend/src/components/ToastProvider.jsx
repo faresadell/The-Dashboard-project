@@ -30,9 +30,9 @@ export const ToastProvider = ({ children }) => {
     }, [removeToast]);
 
     const bg = (type) =>
-        type === 'error'   ? '#BE123C' :
-        type === 'success' ? '#047857' :
-                             '#1E1B4B';
+        type === 'error'   ? 'rgba(231,76,60, 0.95)' :
+        type === 'success' ? 'rgba(46,204,113, 0.95)' :
+                             'rgba(30,58,95, 0.95)';
 
     return (
         <ToastContext.Provider value={{ addToast, removeToast }}>
@@ -60,7 +60,7 @@ export const ToastProvider = ({ children }) => {
                             className={`toast toast-${toast.type}`}
                             style={{
                                 padding: '12px 16px', borderRadius: '8px', background: bg(toast.type),
-                                color: 'white', boxShadow: '0 8px 24px rgba(15,23,42,0.18)',
+                                color: 'white', boxShadow: '0 8px 24px rgba(0,0,0,0.45)',
                                 backdropFilter: 'blur(8px)',
                                 display: 'flex', alignItems: 'center', gap: '12px', minWidth: '280px',
                                 pointerEvents: 'auto', cursor: 'grab',
@@ -82,7 +82,7 @@ export const ToastProvider = ({ children }) => {
                                     whileTap={{ scale: 0.95 }}
                                     onClick={() => { toast.action.onClick(); removeToast(toast.id); }}
                                     style={{
-                                        background: 'rgba(255,255,255,0.18)', border: '1px solid rgba(255,255,255,0.35)',
+                                        background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.3)',
                                         color: 'white', borderRadius: '4px', padding: '4px 10px',
                                         fontSize: '12px', fontWeight: 600, cursor: 'pointer',
                                     }}
@@ -97,7 +97,7 @@ export const ToastProvider = ({ children }) => {
                                 whileHover={{ scale: 1.2, color: 'rgba(255,255,255,1)' }}
                                 whileTap={{ scale: 0.9 }}
                                 style={{
-                                    background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.8)',
+                                    background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.7)',
                                     cursor: 'pointer', fontSize: '16px', lineHeight: 1, padding: 0,
                                 }}
                             >×</motion.button>

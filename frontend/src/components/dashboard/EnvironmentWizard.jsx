@@ -133,20 +133,20 @@ const EnvironmentWizard = ({ open, onClose, onCreated }) => {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
             <div className="glass-card w-full max-w-3xl max-h-[90vh] overflow-hidden flex flex-col">
                 {/* Header */}
-                <div className="flex items-center justify-between px-5 py-3 border-b border-ink/5">
+                <div className="flex items-center justify-between px-5 py-3 border-b border-white/5">
                     <div className="flex items-center gap-2">
                         <StepIcon className="text-cyan-400" size={18} />
-                        <h2 className="text-ink text-sm font-semibold uppercase tracking-wider">
+                        <h2 className="text-white text-sm font-semibold uppercase tracking-wider">
                             Add Environment — {STEPS[step].label}
                         </h2>
                     </div>
-                    <button onClick={() => { reset(); onClose(); }} className="p-1 rounded hover:bg-ink/10 text-gray-400">
+                    <button onClick={() => { reset(); onClose(); }} className="p-1 rounded hover:bg-white/10 text-gray-400">
                         <X size={16} />
                     </button>
                 </div>
 
                 {/* Step progress */}
-                <div className="flex items-center gap-1 px-5 py-2 border-b border-ink/5">
+                <div className="flex items-center gap-1 px-5 py-2 border-b border-white/5">
                     {STEPS.map((s, i) => (
                         <React.Fragment key={s.id}>
                             <div className={`flex items-center gap-1 text-[10px] uppercase tracking-wider ${
@@ -155,11 +155,11 @@ const EnvironmentWizard = ({ open, onClose, onCreated }) => {
                                 <span className={`h-5 w-5 rounded-full border flex items-center justify-center font-bold ${
                                     i === step ? 'border-cyan-400 bg-cyan-400/10'
                                         : i < step ? 'border-green-400 bg-green-400/10'
-                                        : 'border-ink/10'
+                                        : 'border-white/10'
                                 }`}>{i + 1}</span>
                                 {s.label}
                             </div>
-                            {i < STEPS.length - 1 && <div className="flex-1 h-px bg-ink/5" />}
+                            {i < STEPS.length - 1 && <div className="flex-1 h-px bg-white/5" />}
                         </React.Fragment>
                     ))}
                 </div>
@@ -181,7 +181,7 @@ const EnvironmentWizard = ({ open, onClose, onCreated }) => {
                                     value={name}
                                     onChange={e => setName(e.target.value)}
                                     placeholder="Production Checkout Service"
-                                    className="bg-ink/5 border border-ink/10 rounded px-3 py-2 text-ink text-sm focus:border-cyan-400 outline-none"
+                                    className="bg-black/40 border border-white/10 rounded px-3 py-2 text-white text-sm focus:border-cyan-400 outline-none"
                                 />
                             </label>
                             <label className="flex flex-col gap-1">
@@ -190,7 +190,7 @@ const EnvironmentWizard = ({ open, onClose, onCreated }) => {
                                     value={baseUrl}
                                     onChange={e => setBaseUrl(e.target.value)}
                                     placeholder="https://checkout.example.com"
-                                    className="bg-ink/5 border border-ink/10 rounded px-3 py-2 text-ink text-sm font-mono focus:border-cyan-400 outline-none"
+                                    className="bg-black/40 border border-white/10 rounded px-3 py-2 text-white text-sm font-mono focus:border-cyan-400 outline-none"
                                 />
                             </label>
                             <label className="flex flex-col gap-1">
@@ -200,7 +200,7 @@ const EnvironmentWizard = ({ open, onClose, onCreated }) => {
                                     onChange={e => setNotes(e.target.value)}
                                     placeholder="Owner team, change window, contact email, known caveats…"
                                     rows={3}
-                                    className="bg-ink/5 border border-ink/10 rounded px-3 py-2 text-ink text-sm focus:border-cyan-400 outline-none"
+                                    className="bg-black/40 border border-white/10 rounded px-3 py-2 text-white text-sm focus:border-cyan-400 outline-none"
                                 />
                             </label>
                         </div>
@@ -219,10 +219,10 @@ const EnvironmentWizard = ({ open, onClose, onCreated }) => {
                                             className={`text-left p-3 rounded border transition-colors ${
                                                 environmentType === e.id
                                                     ? 'bg-cyan-500/10 border-cyan-500/40'
-                                                    : 'bg-ink/5 border-ink/10 hover:border-ink/20'
+                                                    : 'bg-black/20 border-white/10 hover:border-white/20'
                                             }`}
                                         >
-                                            <div className="text-ink text-sm font-semibold uppercase">{e.label}</div>
+                                            <div className="text-white text-sm font-semibold uppercase">{e.label}</div>
                                             <p className="text-gray-400 text-xs mt-1">{e.desc}</p>
                                         </button>
                                     ))}
@@ -238,7 +238,7 @@ const EnvironmentWizard = ({ open, onClose, onCreated }) => {
                                             className={`px-3 py-1.5 rounded text-xs font-semibold uppercase ${
                                                 assetValue === v
                                                     ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                                                    : 'bg-ink/5 text-gray-400 border border-ink/10'
+                                                    : 'bg-white/5 text-gray-400 border border-white/10'
                                             }`}
                                         >{v}</button>
                                     ))}
@@ -254,7 +254,7 @@ const EnvironmentWizard = ({ open, onClose, onCreated }) => {
                                             className={`px-3 py-1.5 rounded text-xs font-semibold uppercase ${
                                                 dataSensitivity === s.id
                                                     ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                                                    : 'bg-ink/5 text-gray-400 border border-ink/10'
+                                                    : 'bg-white/5 text-gray-400 border border-white/10'
                                             }`}
                                         >{s.label}</button>
                                     ))}
@@ -276,7 +276,7 @@ const EnvironmentWizard = ({ open, onClose, onCreated }) => {
                                         <label
                                             key={f.id}
                                             className={`flex items-center gap-2 p-2 rounded border cursor-pointer ${
-                                                checked ? 'bg-cyan-500/10 border-cyan-500/40' : 'bg-ink/5 border-ink/10 hover:border-ink/20'
+                                                checked ? 'bg-cyan-500/10 border-cyan-500/40' : 'bg-black/20 border-white/10 hover:border-white/20'
                                             }`}
                                         >
                                             <input
@@ -285,7 +285,7 @@ const EnvironmentWizard = ({ open, onClose, onCreated }) => {
                                                 onChange={() => toggleTag(f.id)}
                                                 className="accent-cyan-400 w-4 h-4"
                                             />
-                                            <span className="text-ink text-xs font-medium">{f.label}</span>
+                                            <span className="text-white text-xs font-medium">{f.label}</span>
                                         </label>
                                     );
                                 })}
@@ -306,7 +306,7 @@ const EnvironmentWizard = ({ open, onClose, onCreated }) => {
                                     max={500}
                                     value={maxRps}
                                     onChange={e => setMaxRps(e.target.value)}
-                                    className="bg-ink/5 border border-ink/10 rounded px-3 py-2 text-ink text-sm w-32 font-mono focus:border-cyan-400 outline-none"
+                                    className="bg-black/40 border border-white/10 rounded px-3 py-2 text-white text-sm w-32 font-mono focus:border-cyan-400 outline-none"
                                 />
                                 <span className="text-[10px] text-gray-500">
                                     Production targets should stay under 10. Lab targets can go up to ~100.
@@ -330,7 +330,7 @@ const EnvironmentWizard = ({ open, onClose, onCreated }) => {
                                         onKeyDown={e => e.key === 'Enter' && !(!isAdmin) && (e.preventDefault(), addScopeEntry())}
                                         placeholder={isAdmin ? 'example.com or 10.0.0.0/24' : 'admin only — analysts cannot edit the allowlist'}
                                         disabled={!isAdmin}
-                                        className="flex-1 bg-ink/5 border border-ink/10 rounded px-3 py-2 text-ink text-xs font-mono focus:border-cyan-400 outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+                                        className="flex-1 bg-black/40 border border-white/10 rounded px-3 py-2 text-white text-xs font-mono focus:border-cyan-400 outline-none disabled:opacity-50 disabled:cursor-not-allowed"
                                     />
                                     <button
                                         onClick={addScopeEntry}
@@ -380,9 +380,9 @@ const EnvironmentWizard = ({ open, onClose, onCreated }) => {
                                 ['Scope Allowlist', scopeAllowlist.length ? scopeAllowlist.join(', ') : '(base hostname only)'],
                                 ['Notes', notes || '—'],
                             ].map(([k, v]) => (
-                                <div key={k} className="flex items-start justify-between gap-4 p-2 rounded bg-ink/5 border border-ink/5">
+                                <div key={k} className="flex items-start justify-between gap-4 p-2 rounded bg-black/20 border border-white/5">
                                     <span className="text-gray-400 uppercase tracking-wider text-[10px] shrink-0 w-32">{k}</span>
-                                    <span className="text-ink font-mono text-right break-all">{String(v)}</span>
+                                    <span className="text-white font-mono text-right break-all">{String(v)}</span>
                                 </div>
                             ))}
                         </div>
@@ -390,11 +390,11 @@ const EnvironmentWizard = ({ open, onClose, onCreated }) => {
                 </div>
 
                 {/* Footer */}
-                <div className="flex items-center justify-between px-5 py-3 border-t border-ink/5">
+                <div className="flex items-center justify-between px-5 py-3 border-t border-white/5">
                     <button
                         onClick={() => setStep(s => Math.max(0, s - 1))}
                         disabled={step === 0}
-                        className="px-3 py-1.5 rounded bg-ink/5 text-gray-300 text-xs hover:bg-ink/10 disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-1"
+                        className="px-3 py-1.5 rounded bg-white/5 text-gray-300 text-xs hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-1"
                     >
                         <ArrowLeft size={12} /> Back
                     </button>

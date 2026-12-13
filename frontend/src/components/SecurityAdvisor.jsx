@@ -40,11 +40,11 @@ const SecurityAdvisor = () => {
 
     return (
         <div className="card security-advisor" style={{
-            borderLeft: '4px solid #00ff00',
-            background: 'rgba(0, 20, 0, 0.3)',
+            borderLeft: '4px solid #2EB67D',
+            background: 'rgba(0,20,0, 0.3)',
             marginBottom: '20px'
         }}>
-            <h3 style={{ color: '#00ff00', display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <h3 style={{ color: '#2EB67D', display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <span>🧠</span> Gemini Security Advisor
             </h3>
             <div className="terminal-text" style={{

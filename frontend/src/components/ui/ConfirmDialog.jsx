@@ -58,18 +58,18 @@ export default function ConfirmDialog({
                         onClick={(e) => e.stopPropagation()}
                         variants={modalBody}
                         style={{
-                            background: '#FFFFFF',
-                            border: '1px solid rgba(79,70,229, 0.3)',
+                            background: '#0a0a0a',
+                            border: '1px solid rgba(79,142,247, 0.3)',
                             borderRadius: 8,
                             padding: '1.5rem',
                             maxWidth: 460,
                             width: '90%',
-                            color: '#0F172A',
+                            color: '#E6EAF0',
                             fontFamily: 'inherit',
                         }}
                     >
-                        <h3 style={{ margin: 0, marginBottom: '0.5rem', color: '#4F46E5' }}>{title}</h3>
-                        <div style={{ fontSize: 14, color: '#475569', marginBottom: '1.5rem' }}>{message}</div>
+                        <h3 style={{ margin: 0, marginBottom: '0.5rem', color: '#4F8EF7' }}>{title}</h3>
+                        <div style={{ fontSize: 14, color: '#9AA5B5', marginBottom: '1.5rem' }}>{message}</div>
                         <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
                             <motion.button
                                 type="button"
@@ -80,7 +80,7 @@ export default function ConfirmDialog({
                                     padding: '0.5rem 1rem',
                                     background: 'transparent',
                                     border: '1px solid #555',
-                                    color: '#475569',
+                                    color: '#9AA5B5',
                                     cursor: 'pointer',
                                 }}
                             >
@@ -93,9 +93,9 @@ export default function ConfirmDialog({
                                 whileTap={{ scale: 0.96 }}
                                 style={{
                                     padding: '0.5rem 1rem',
-                                    background: 'rgba(255, 80, 80, 0.15)',
-                                    border: '1px solid #DC2626',
-                                    color: '#DC2626',
+                                    background: 'rgba(229,72,77, 0.15)',
+                                    border: '1px solid #E5484D',
+                                    color: '#F28B8F',
                                     cursor: 'pointer',
                                 }}
                             >

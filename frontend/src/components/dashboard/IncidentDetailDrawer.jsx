@@ -10,8 +10,8 @@ import { vulnerabilityService } from '../../services/api';
 import { drawerRight } from '../../lib/motion';
 
 const SEV_CONFIG = {
-    critical: { color: 'text-red-400',    bg: 'bg-red-500/15',    border: 'border-red-500/40',    label: 'CRITICAL', glow: 'shadow-[0_0_30px_rgba(239,68,68,0.15)]'    },
-    high:     { color: 'text-orange-400', bg: 'bg-orange-500/15', border: 'border-orange-500/40', label: 'HIGH',     glow: 'shadow-[0_0_30px_rgba(249,115,22,0.15)]'    },
+    critical: { color: 'text-red-400',    bg: 'bg-red-500/15',    border: 'border-red-500/40',    label: 'CRITICAL', glow: 'shadow-[0_0_30px_rgba(229,72,77,0.15)]'    },
+    high:     { color: 'text-orange-400', bg: 'bg-orange-500/15', border: 'border-orange-500/40', label: 'HIGH',     glow: 'shadow-[0_0_30px_rgba(247,107,21,0.15)]'    },
     medium:   { color: 'text-yellow-400', bg: 'bg-yellow-500/15', border: 'border-yellow-500/40', label: 'MEDIUM',   glow: ''                                            },
     low:      { color: 'text-blue-400',   bg: 'bg-blue-500/15',   border: 'border-blue-500/40',   label: 'LOW',      glow: ''                                            },
     info:     { color: 'text-gray-400',   bg: 'bg-gray-500/15',   border: 'border-gray-500/40',   label: 'INFO',     glow: ''                                            },
@@ -60,7 +60,7 @@ const SectionHeader = ({ icon: Icon, title, badge, badgeColor = 'purple', expand
     <button onClick={onToggle} className="flex items-center justify-between w-full group mb-3">
         <div className="flex items-center gap-2">
             <Icon className={`h-4 w-4 text-${badgeColor}-400`} />
-            <span className="text-sm font-black text-ink uppercase tracking-wider">{title}</span>
+            <span className="text-sm font-black text-white uppercase tracking-wider">{title}</span>
             {badge && (
                 <span className={`text-[9px] px-2 py-0.5 bg-${badgeColor}-500/20 text-${badgeColor}-400 border border-${badgeColor}-500/30 rounded font-bold uppercase`}>
                     {badge}
@@ -180,7 +180,7 @@ const IncidentDetailDrawer = ({ vuln, onClose, onStatusChange, nav }) => {
                 className={`fixed right-0 top-0 bottom-0 z-50 w-full max-w-2xl flex flex-col bg-cyber-dark border-l ${sev.border} ${sev.glow} overflow-hidden`}
             >
                 {/* ── Header ─────────────────────────────────────── */}
-                <div className={`px-6 py-4 border-b border-ink/10 ${sev.bg} shrink-0`}>
+                <div className={`px-6 py-4 border-b border-white/10 ${sev.bg} shrink-0`}>
                     <div className="flex items-start justify-between gap-4">
                         <div className="flex flex-col gap-1 min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
@@ -194,7 +194,7 @@ const IncidentDetailDrawer = ({ vuln, onClose, onStatusChange, nav }) => {
                                     </a>
                                 )}
                             </div>
-                            <h2 id="incident-drawer-title" className="text-ink font-black text-lg tracking-tight mt-1 leading-snug">
+                            <h2 id="incident-drawer-title" className="text-white font-black text-lg tracking-tight mt-1 leading-snug">
                                 {vuln.title || vuln.type || 'Unknown Vulnerability'}
                             </h2>
                             {vuln.url && <p className="text-gray-500 text-xs font-mono mt-0.5 truncate">{vuln.url}</p>}
@@ -208,18 +208,18 @@ const IncidentDetailDrawer = ({ vuln, onClose, onStatusChange, nav }) => {
                             {nav && typeof nav.position === 'number' && nav.total > 0 && (
                                 <div className="flex items-center gap-0.5 mr-1">
                                     <button onClick={() => nav.onPrev?.()} disabled={!nav.onPrev || nav.position <= 1}
-                                        className="p-1.5 rounded-lg hover:bg-ink/10 text-gray-400 hover:text-ink transition-colors disabled:opacity-30 disabled:cursor-not-allowed" title="Previous (K / ↑)">
+                                        className="p-1.5 rounded-lg hover:bg-white/10 text-gray-400 hover:text-white transition-colors disabled:opacity-30 disabled:cursor-not-allowed" title="Previous (K / ↑)">
                                         <ChevronLeft className="h-4 w-4" />
                                     </button>
                                     <span className="text-[10px] font-mono text-gray-400 px-1 tabular-nums">{nav.position} / {nav.total}</span>
                                     <button onClick={() => nav.onNext?.()} disabled={!nav.onNext || nav.position >= nav.total}
-                                        className="p-1.5 rounded-lg hover:bg-ink/10 text-gray-400 hover:text-ink transition-colors disabled:opacity-30 disabled:cursor-not-allowed" title="Next (J / ↓)">
+                                        className="p-1.5 rounded-lg hover:bg-white/10 text-gray-400 hover:text-white transition-colors disabled:opacity-30 disabled:cursor-not-allowed" title="Next (J / ↓)">
                                         <ChevronRight className="h-4 w-4" />
                                     </button>
                                 </div>
                             )}
                             <button ref={closeBtnRef} onClick={onClose}
-                                className="p-2 rounded-lg hover:bg-ink/10 text-gray-400 hover:text-ink transition-colors" aria-label="Close">
+                                className="p-2 rounded-lg hover:bg-white/10 text-gray-400 hover:text-white transition-colors" aria-label="Close">
                                 <X className="h-5 w-5" />
                             </button>
                         </div>
@@ -235,7 +235,7 @@ const IncidentDetailDrawer = ({ vuln, onClose, onStatusChange, nav }) => {
                 <div className="flex-1 overflow-y-auto">
 
                     {/* 1. Quick Meta Row */}
-                    <div className="px-6 py-4 grid grid-cols-2 sm:grid-cols-4 gap-4 border-b border-ink/5">
+                    <div className="px-6 py-4 grid grid-cols-2 sm:grid-cols-4 gap-4 border-b border-white/5">
                         {vuln.cvss_score != null && (
                             <div className="flex flex-col gap-1">
                                 <span className="text-[9px] font-black text-gray-600 uppercase tracking-widest">CVSS Score</span>
@@ -251,7 +251,7 @@ const IncidentDetailDrawer = ({ vuln, onClose, onStatusChange, nav }) => {
                             <div className="flex flex-col gap-1">
                                 <span className="text-[9px] font-black text-gray-600 uppercase tracking-widest">Confidence</span>
                                 <div className="flex items-center gap-2">
-                                    <div className="flex-1 h-1 bg-ink/5 rounded-full overflow-hidden">
+                                    <div className="flex-1 h-1 bg-white/5 rounded-full overflow-hidden">
                                         <div className="h-full bg-gradient-to-r from-cyber-neon to-cyber-vibrant"
                                             style={{ width: `${(vuln.confidence_score * 100).toFixed(0)}%` }} />
                                     </div>
@@ -270,13 +270,13 @@ const IncidentDetailDrawer = ({ vuln, onClose, onStatusChange, nav }) => {
                         {vuln.detected_by && (
                             <div className="flex flex-col gap-1">
                                 <span className="text-[9px] font-black text-gray-600 uppercase tracking-widest">Detected By</span>
-                                <span className="text-xs font-mono text-ink">{vuln.detected_by}</span>
+                                <span className="text-xs font-mono text-white">{vuln.detected_by}</span>
                             </div>
                         )}
                     </div>
 
                     {/* 2. Description */}
-                    <div className="px-6 py-4 border-b border-ink/5">
+                    <div className="px-6 py-4 border-b border-white/5">
                         <div className="flex items-center gap-2 mb-2">
                             <span className="text-[9px] font-black text-gray-600 uppercase tracking-widest">Description</span>
                             {isAiDesc && (
@@ -288,13 +288,13 @@ const IncidentDetailDrawer = ({ vuln, onClose, onStatusChange, nav }) => {
 
                     {/* 3. CVSS Vector Breakdown */}
                     {cvssMetrics && (
-                        <div className="px-6 py-4 border-b border-ink/5">
+                        <div className="px-6 py-4 border-b border-white/5">
                             <SectionHeader icon={Activity} title="CVSS Breakdown" badge="v3.x" badgeColor="cyan"
                                 expanded={cvssExpanded} onToggle={() => setCvssExpanded(v => !v)} />
                             {cvssExpanded && (
                                 <div className="grid grid-cols-2 gap-2">
                                     {cvssMetrics.map(m => (
-                                        <div key={m.key} className="flex items-center justify-between bg-ink/3 rounded-lg px-3 py-2 border border-ink/5">
+                                        <div key={m.key} className="flex items-center justify-between bg-white/3 rounded-lg px-3 py-2 border border-white/5">
                                             <span className="text-[10px] text-gray-500 font-medium">{m.name}</span>
                                             <span className={`text-[10px] font-black ${m.color || 'text-gray-400'}`}>{m.label || m.val}</span>
                                         </div>
@@ -306,7 +306,7 @@ const IncidentDetailDrawer = ({ vuln, onClose, onStatusChange, nav }) => {
 
                     {/* 4. Compliance Tags */}
                     {vuln.control_tags && Object.keys(vuln.control_tags).length > 0 && (
-                        <div className="px-6 py-3 border-b border-ink/5">
+                        <div className="px-6 py-3 border-b border-white/5">
                             <span className="text-[9px] font-black text-gray-600 uppercase tracking-widest mb-2 block">Compliance Mapping</span>
                             <div className="flex flex-wrap gap-2">
                                 {Object.entries(vuln.control_tags).map(([fw, ctrl]) => {
@@ -323,7 +323,7 @@ const IncidentDetailDrawer = ({ vuln, onClose, onStatusChange, nav }) => {
                     )}
 
                     {/* 5. AI Security Brief ─ the main enhanced section */}
-                    <div className="px-6 py-4 border-b border-ink/5">
+                    <div className="px-6 py-4 border-b border-white/5">
                         <SectionHeader icon={Brain} title="AI Security Brief" badge="Gemini AI" badgeColor="purple"
                             expanded={aiExpanded} onToggle={() => setAiExpanded(v => !v)} />
 
@@ -413,17 +413,17 @@ const IncidentDetailDrawer = ({ vuln, onClose, onStatusChange, nav }) => {
                     </div>
 
                     {/* 6. Proof of Concept */}
-                    <div className="px-6 py-4 border-b border-ink/5">
+                    <div className="px-6 py-4 border-b border-white/5">
                         <button onClick={() => setPocExpanded(v => !v)} className="flex items-center justify-between w-full group mb-3">
                             <div className="flex items-center gap-2">
                                 <Code className="h-4 w-4 text-cyber-accent" />
-                                <span className="text-sm font-black text-ink uppercase tracking-wider">Proof of Concept</span>
+                                <span className="text-sm font-black text-white uppercase tracking-wider">Proof of Concept</span>
                                 <span className="text-[9px] px-2 py-0.5 bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 rounded font-bold uppercase">Nuclei</span>
                             </div>
                             <div className="flex items-center gap-2">
                                 {poc?.proof_of_concept && (
                                     <button onClick={(e) => { e.stopPropagation(); copyPoc(); }}
-                                        className="p-1.5 rounded hover:bg-ink/10 text-gray-500 hover:text-ink transition-colors" title="Copy PoC">
+                                        className="p-1.5 rounded hover:bg-white/10 text-gray-500 hover:text-white transition-colors" title="Copy PoC">
                                         {copied ? <Check className="h-3.5 w-3.5 text-green-400" /> : <Copy className="h-3.5 w-3.5" />}
                                     </button>
                                 )}
@@ -437,12 +437,12 @@ const IncidentDetailDrawer = ({ vuln, onClose, onStatusChange, nav }) => {
                                     <span className="text-xs font-mono">Fetching raw payload...</span>
                                 </div>
                             ) : poc?.proof_of_concept ? (
-                                <pre className="bg-black/60 border border-ink/10 rounded-xl p-4 text-[11px] text-green-300 overflow-x-auto leading-5 max-h-72 overflow-y-auto"
+                                <pre className="bg-black/60 border border-white/10 rounded-xl p-4 text-[11px] text-green-300 overflow-x-auto leading-5 max-h-72 overflow-y-auto"
                                     style={{ fontFamily: "'JetBrains Mono', monospace" }}>
                                     {poc.proof_of_concept}
                                 </pre>
                             ) : (
-                                <div className="bg-ink/5 border border-ink/5 rounded-xl p-4 text-center text-gray-600 text-xs font-mono">
+                                <div className="bg-black/30 border border-white/5 rounded-xl p-4 text-center text-gray-600 text-xs font-mono">
                                     No raw payload available for this finding.
                                 </div>
                             )
@@ -450,7 +450,7 @@ const IncidentDetailDrawer = ({ vuln, onClose, onStatusChange, nav }) => {
                     </div>
 
                     {/* 7. Technical Details (collapsible) */}
-                    <div className="px-6 py-4 border-b border-ink/5">
+                    <div className="px-6 py-4 border-b border-white/5">
                         <SectionHeader icon={Lock} title="Technical Details" badgeColor="gray"
                             expanded={techExpanded} onToggle={() => setTechExpanded(v => !v)} />
                         {techExpanded && (
@@ -465,7 +465,7 @@ const IncidentDetailDrawer = ({ vuln, onClose, onStatusChange, nav }) => {
                                     { label: 'First Seen',   value: vuln.first_seen  ? new Date(vuln.first_seen).toLocaleString()  : vuln.created_at ? new Date(vuln.created_at).toLocaleString() : null },
                                     { label: 'Last Seen',    value: vuln.last_seen   ? new Date(vuln.last_seen).toLocaleString()   : null },
                                 ].filter(r => r.value != null && r.value !== '').map(({ label, value }) => (
-                                    <div key={label} className="bg-ink/3 rounded-lg px-3 py-2 border border-ink/5">
+                                    <div key={label} className="bg-white/3 rounded-lg px-3 py-2 border border-white/5">
                                         <div className="text-gray-600 text-[9px] uppercase tracking-wider mb-0.5">{label}</div>
                                         <div className="text-gray-300 font-mono truncate" title={String(value)}>{String(value)}</div>
                                     </div>

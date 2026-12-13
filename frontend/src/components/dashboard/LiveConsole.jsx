@@ -169,7 +169,7 @@ const LiveConsole = () => {
                     style={{ fontFamily: "'JetBrains Mono', monospace" }}
                 >
                     {/* Console Header */}
-                    <div className="flex items-center justify-between px-4 py-2 bg-black/60 border-b border-ink/5 shrink-0">
+                    <div className="flex items-center justify-between px-4 py-2 bg-black/60 border-b border-white/5 shrink-0">
                         <div className="flex items-center gap-3">
                             {/* macOS-style traffic lights */}
                             <div className="flex gap-1.5">
@@ -178,13 +178,13 @@ const LiveConsole = () => {
                                 <div className="h-3 w-3 rounded-full bg-green-500/80 hover:bg-green-400 cursor-pointer" onClick={() => setIsMaximized(!isMaximized)} title="Maximize" />
                             </div>
                             <TerminalSquare className="h-3.5 w-3.5 text-cyber-accent" />
-                            <span className="text-[10px] font-black text-ink uppercase tracking-widest">Live Console</span>
+                            <span className="text-[10px] font-black text-white uppercase tracking-widest">Live Console</span>
                             <span className="text-[9px] font-mono text-gray-600">— Celery Worker Stream</span>
                         </div>
 
                         <div className="flex items-center gap-2">
                             {/* Auto-scroll toggle */}
-                            <label className="flex items-center gap-1.5 text-[9px] font-bold text-gray-500 uppercase cursor-pointer hover:text-ink transition-colors select-none">
+                            <label className="flex items-center gap-1.5 text-[9px] font-bold text-gray-500 uppercase cursor-pointer hover:text-white transition-colors select-none">
                                 <input
                                     type="checkbox"
                                     checked={autoScroll}
@@ -194,19 +194,19 @@ const LiveConsole = () => {
                                 Auto-scroll
                             </label>
                             {/* Copy */}
-                            <button onClick={copyLogs} className="p-1.5 rounded hover:bg-ink/10 text-gray-500 hover:text-ink transition-colors" title="Copy all logs">
+                            <button onClick={copyLogs} className="p-1.5 rounded hover:bg-white/10 text-gray-500 hover:text-white transition-colors" title="Copy all logs">
                                 {copied ? <Check className="h-3.5 w-3.5 text-green-400" /> : <Copy className="h-3.5 w-3.5" />}
                             </button>
                             {/* Clear */}
-                            <button onClick={clearLogs} className="p-1.5 rounded hover:bg-ink/10 text-gray-500 hover:text-ink transition-colors" title="Clear console">
+                            <button onClick={clearLogs} className="p-1.5 rounded hover:bg-white/10 text-gray-500 hover:text-white transition-colors" title="Clear console">
                                 <Trash2 className="h-3.5 w-3.5" />
                             </button>
                             {/* Maximize */}
-                            <button onClick={() => setIsMaximized(!isMaximized)} className="p-1.5 rounded hover:bg-ink/10 text-gray-500 hover:text-ink transition-colors" title={isMaximized ? 'Restore' : 'Maximize'}>
+                            <button onClick={() => setIsMaximized(!isMaximized)} className="p-1.5 rounded hover:bg-white/10 text-gray-500 hover:text-white transition-colors" title={isMaximized ? 'Restore' : 'Maximize'}>
                                 {isMaximized ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
                             </button>
                             {/* Close */}
-                            <button onClick={() => setIsOpen(false)} className="p-1.5 rounded hover:bg-ink/10 text-gray-500 hover:text-red-400 transition-colors" title="Close">
+                            <button onClick={() => setIsOpen(false)} className="p-1.5 rounded hover:bg-white/10 text-gray-500 hover:text-red-400 transition-colors" title="Close">
                                 <X className="h-3.5 w-3.5" />
                             </button>
                         </div>
@@ -215,7 +215,7 @@ const LiveConsole = () => {
                     {/* Log Output */}
                     <div className="flex-1 overflow-y-auto p-4 space-y-0.5 relative" id="console-output">
                         {/* Scanning line effect */}
-                        <div className="absolute top-0 left-0 right-0 h-px bg-cyber-neon/20 shadow-[0_0_8px_rgba(79,70,229,0.4)] animate-scan-line pointer-events-none" />
+                        <div className="absolute top-0 left-0 right-0 h-px bg-cyber-neon/20 shadow-[0_0_8px_rgba(79,142,247,0.4)] animate-scan-line pointer-events-none" />
 
                         {logs.length === 0 && (
                             <div className="flex flex-col items-center justify-center h-full text-gray-700 gap-2">
@@ -240,7 +240,7 @@ const LiveConsole = () => {
                     </div>
 
                     {/* Status Bar */}
-                    <div className="px-4 py-1 bg-black/60 border-t border-ink/5 flex items-center justify-between shrink-0">
+                    <div className="px-4 py-1 bg-black/60 border-t border-white/5 flex items-center justify-between shrink-0">
                         <div className="flex items-center gap-3 text-[9px] font-mono text-gray-600">
                             <span className="flex items-center gap-1">
                                 <span className="h-1.5 w-1.5 rounded-full bg-cyber-success inline-block animate-pulse" />

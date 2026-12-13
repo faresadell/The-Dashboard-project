@@ -4,11 +4,11 @@ import { useRealTime } from '../../context/RealTimeContext';
 import EmptyState from '../ui/EmptyState';
 
 const COLORS = {
-    CRITICAL: '#E11D48',
-    HIGH:     '#EA580C',
-    MEDIUM:   '#D97706',
-    LOW:      '#4F46E5',
-    INFO:     '#64748B',
+    CRITICAL: '#E5484D',
+    HIGH:     '#F76B15',
+    MEDIUM:   '#F5A524',
+    LOW:      '#4F8EF7',
+    INFO:     '#8A94A3',
 };
 
 /**
@@ -59,12 +59,12 @@ export default function SeverityDonut() {
                     </Pie>
                     <Tooltip
                         contentStyle={{
-                            background: '#FFFFFF',
-                            border: '1px solid rgba(79,70,229,0.4)',
-                            color: '#0F172A',
+                            background: '#0a0a0a',
+                            border: '1px solid rgba(79,142,247,0.4)',
+                            color: '#E6EAF0',
                         }}
                     />
-                    <Legend wrapperStyle={{ color: '#475569', fontSize: 12 }} />
+                    <Legend wrapperStyle={{ color: '#9AA5B5', fontSize: 12 }} />
                 </PieChart>
             </ResponsiveContainer>
         </div>
