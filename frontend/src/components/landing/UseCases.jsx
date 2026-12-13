@@ -7,13 +7,13 @@ const CASES = [
     {
         icon: ShieldCheck,
         title: 'Continuous risk reduction',
-        text: 'Replace one-off pentests with always-on scanning. OSC fuses Nmap, Nuclei, and OpenVAS into a single deterministic pipeline so nothing slips through the cracks.',
+        text: 'Replace one-off pentests with always-on scanning. Vigil fuses Nmap, Nuclei, and OpenVAS into a single deterministic pipeline so nothing slips through the cracks.',
         points: ['Automated weekly sweeps', 'Drift detection on new assets', 'Prioritised remediation queue'],
     },
     {
         icon: Zap,
         title: 'Faster incident response',
-        text: 'When something pops, OSC shows you exactly which host, which CVE, and which fix — in plain English. Cut mean-time-to-respond from days to minutes.',
+        text: 'When something pops, Vigil shows you exactly which host, which CVE, and which fix — in plain English. Cut mean-time-to-respond from days to minutes.',
         points: ['Live WebSocket alerts', 'CVE-to-asset mapping', 'One-click remediation playbooks'],
     },
     {
@@ -33,7 +33,7 @@ export default function UseCases() {
                     Security outcomes, not another dashboard.
                 </h2>
                 <p className="text-white/60 text-sm md:text-base mt-4">
-                    From continuous scanning to audit-ready reports, OSC delivers the security wins your team actually needs.
+                    From continuous scanning to audit-ready reports, Vigil delivers the security wins your team actually needs.
                 </p>
             </div>
 

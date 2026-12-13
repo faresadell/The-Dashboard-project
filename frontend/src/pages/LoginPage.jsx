@@ -71,7 +71,7 @@ export default function LoginPage() {
                     animate="animate"
                     className="hidden lg:flex flex-col justify-center px-16 xl:px-24"
                 >
-                    <motion.div variants={staggerItem} className="eyebrow mb-5">Orchestration Security Center</motion.div>
+                    <motion.div variants={staggerItem} className="eyebrow mb-5" style={{ textTransform: 'none' }}>Vigil — AI Security Operations for SMEs</motion.div>
                     <motion.h1
                         variants={staggerItem}
                         className="font-semibold leading-[1.1] tracking-tight"
@@ -120,7 +120,7 @@ export default function LoginPage() {
                                     <Shield className="w-6 h-6 text-cyan-300" />
                                 </div>
                                 <h2 className="text-2xl font-semibold tracking-tight">Sign in</h2>
-                                <p className="mt-1.5 text-sm text-white/55">Use your OSC account to continue</p>
+                                <p className="mt-1.5 text-sm text-white/55">Use your Vigil account to continue</p>
                             </div>
 
                             <AnimatePresence>

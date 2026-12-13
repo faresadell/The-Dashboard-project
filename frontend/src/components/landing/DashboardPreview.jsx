@@ -126,7 +126,7 @@ function MockSidebar() {
                 <div className="h-5 w-5 rounded bg-cyber-accent/10 ring-1 ring-cyber-accent/40 flex items-center justify-center">
                     <ShieldCheck className="h-3 w-3 text-cyber-accent" />
                 </div>
-                <span className="font-display text-[10px] text-cyber-accent font-black tracking-wider">OSC</span>
+                <span className="font-display text-[10px] text-cyber-accent font-black tracking-wider">Vigil</span>
             </div>
 
             {/* Home */}
