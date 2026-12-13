@@ -1289,7 +1289,10 @@ const NetworkTopology = ({ refresh, compact = false }) => {
         // Only hubs, at-risk devices and the selected node are labelled: at 40+
         // nodes the labels used to overlap into an unreadable block, which is
         // what made the canvas look broken.
-        const showLabel = isHub || isRisk || selectedNode?.id === node.id;
+        // In the compact dashboard widget the canvas is small, so even the
+        // at-risk labels collide: only the hub and the selected node are named
+        // there. The full Topology tab keeps hub + at-risk + selection.
+        const showLabel = isHub || selectedNode?.id === node.id || (!compact && isRisk);
         if (!showLabel) return;
 
         const label   = node.name || '';
@@ -1309,7 +1312,7 @@ const NetworkTopology = ({ refresh, compact = false }) => {
 
         ctx.fillStyle = selectedNode?.id === node.id ? '#ffffff' : 'rgba(255,255,255,0.78)';
         ctx.fillText(label, node.x, labelY);
-    }, [selectedNode]);
+    }, [selectedNode, compact]);
 
     // Severity tier counts for the legend chip.
     //
