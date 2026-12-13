@@ -14,6 +14,22 @@ const PIPELINE = [
  * AgentLogViewer Component
  * Real-time console-like view of AI agent actions and reasoning
  */
+/**
+ * Pick the scan whose agent log the console should show: the requested scan if
+ * it has logs, otherwise the newest recent scan that does.
+ */
+async function resolveScanWithLogs(preferredId) {
+    const { data } = await scanService.getScans({ page_size: 20 });
+    const items = data?.items || [];
+    const preferred = preferredId ? items.find(s => s.id === preferredId) : null;
+    const candidates = [preferred, ...items].filter(Boolean).slice(0, 6);
+    for (const s of candidates) {
+        const res = await pentesterService.getAgentLogs(s.id);
+        if ((res.data || []).length > 0) return { scans: items, activeId: s.id };
+    }
+    return { scans: items, activeId: preferredId || items[0]?.id || null };
+}
+
 const AgentLogViewer = ({ scanId, autoRefresh = true }) => {
     const [logs, setLogs] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -29,24 +45,15 @@ const AgentLogViewer = ({ scanId, autoRefresh = true }) => {
     // newest one that actually has logs, and let the user pick another.
     useEffect(() => {
         let cancelled = false;
-        (async () => {
-            try {
-                const { data } = await scanService.getScans({ page_size: 20 });
-                const items = data?.items || [];
+        resolveScanWithLogs(scanId)
+            .then(({ scans: items, activeId }) => {
                 if (cancelled) return;
                 setScans(items);
-                const preferred = scanId ? items.find(s => s.id === scanId) : null;
-                const candidates = [preferred, ...items].filter(Boolean).slice(0, 6);
-                for (const s of candidates) {
-                    const res = await pentesterService.getAgentLogs(s.id);
-                    if (cancelled) return;
-                    if ((res.data || []).length > 0) { setActiveScanId(s.id); return; }
-                }
-                if (!cancelled) setActiveScanId(scanId || items[0]?.id || null);
-            } catch {
+                setActiveScanId(activeId);
+            })
+            .catch(() => {
                 if (!cancelled) setActiveScanId(scanId || null);
-            }
-        })();
+            });
         return () => { cancelled = true; };
     }, [scanId]);
 
