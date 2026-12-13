@@ -11,13 +11,11 @@ Routes:
   POST  /auth/me/avatar        → upload avatar image
   POST  /auth/change-password  → change own password
 """
-import os
 import re
 import secrets
 import string
 import uuid
 from datetime import datetime
-from pathlib import Path
 
 from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile, status
 from pydantic import BaseModel, Field, field_validator
@@ -29,6 +27,7 @@ from app.core.audit import log_action
 from app.core.database import get_db
 from app.core.rate_limit import login_limiter
 from app.core.security import create_access_token, hash_password, verify_password
+from app.core.storage import resolve_avatar_dir
 from app.api.deps import get_current_user
 from app.models.user import User, UserRole
 
@@ -36,7 +35,7 @@ router = APIRouter()
 
 
 # ── Avatar storage config ─────────────────────────────────────────────────────
-AVATAR_DIR = Path(os.environ.get("AVATAR_UPLOAD_DIR", "/app/uploads/avatars"))
+AVATAR_DIR = resolve_avatar_dir()
 AVATAR_MAX_BYTES = 2 * 1024 * 1024  # 2 MB
 AVATAR_ALLOWED_MIME = {"image/png": ".png", "image/jpeg": ".jpg"}
 

@@ -76,3 +76,6 @@ vite.config.ts.timestamp-*
 test.db
 *.db
 coverage/
+
+# Runtime uploads (avatars in a plain checkout, see app/core/storage.py)
+backend/uploads/
