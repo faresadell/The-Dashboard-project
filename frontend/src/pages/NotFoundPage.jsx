@@ -9,7 +9,7 @@ export default function NotFoundPage() {
     const navigate = useNavigate();
     useEffect(() => {
         const prev = document.title;
-        document.title = '404 — OSC';
+        document.title = '404 — Vigil';
         return () => { document.title = prev; };
     }, []);
 

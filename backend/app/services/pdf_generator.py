@@ -67,8 +67,8 @@ class PDFReportGenerator:
             leftMargin=0.75 * inch,
             topMargin=0.75 * inch,
             bottomMargin=0.6 * inch,
-            title=f"Orchestration Security Center Security Report — {scan_data.get('target', 'Unknown')}",
-            author="Orchestration Security Center Security Platform",
+            title=f"Vigil Security Report — {scan_data.get('target', 'Unknown')}",
+            author="Vigil Security Platform",
         )
 
         styles = _build_styles()
@@ -290,7 +290,7 @@ def _executive_summary(scan_data: dict, sev_counts: dict, styles: dict) -> list:
     elements = [Paragraph("1. Executive Summary", styles["h1"])]
 
     lead = (
-        f"On {_fmt_date(scan_data.get('completed_at'))}, Orchestration Security Center completed a "
+        f"On {_fmt_date(scan_data.get('completed_at'))}, Vigil completed a "
         f"<b>{_safe(scan_data.get('scan_type', 'full'))}</b> security assessment of "
         f"<b>{target}</b>. The assessment discovered "
         f"<b>{asset_count}</b> asset(s) and identified <b>{total_vulns}</b> vulnerabilities "
@@ -750,7 +750,7 @@ def _appendix(scan_data: dict, styles: dict, report_id: str, findings_hash: str)
     meta = [
         ["Report ID", report_id or "N/A"],
         ["Scan ID", str(scan_data.get("scan_id", "N/A"))],
-        ["Platform Version", f"Orchestration Security Center v{app_version}"],
+        ["Platform Version", f"Vigil v{app_version}"],
         ["Generated (UTC)", datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")],
         ["Scan Started", _fmt_date(scan_data.get("started_at"))],
         ["Scan Completed", _fmt_date(scan_data.get("completed_at"))],
@@ -776,7 +776,7 @@ def _appendix(scan_data: dict, styles: dict, report_id: str, findings_hash: str)
     elements.append(Paragraph(
         "Methodology: Assessment follows OWASP Testing Guide v4.2 and NIST SP 800-115. "
         "Severity ratings align with CVSS v3.1. All findings were validated by "
-        "Orchestration Security Center's AI orchestration layer before inclusion in this report.",
+        "Vigil's AI orchestration layer before inclusion in this report.",
         styles["muted"]
     ))
     return elements

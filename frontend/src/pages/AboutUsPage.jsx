@@ -83,7 +83,7 @@ export default function AboutUsPage() {
 
     useEffect(() => {
         const prev = document.title;
-        document.title = 'About — OSC';
+        document.title = 'About — Vigil';
         return () => { document.title = prev; };
     }, []);
 

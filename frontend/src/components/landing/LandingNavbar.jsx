@@ -50,15 +50,15 @@ export default function LandingNavbar() {
             }`}
         >
             <div className="mx-auto max-w-7xl px-6 md:px-10 h-16 flex items-center justify-between">
-                <Link to="/" onClick={handleLogoClick} className="flex items-center gap-2 group" aria-label="OSC — scroll to top">
+                <Link to="/" onClick={handleLogoClick} className="flex items-center gap-2 group" aria-label="Vigil — scroll to top">
 
                     <div className="h-9 w-9 rounded-lg bg-cyber-accent/10 ring-1 ring-cyber-accent/40 flex items-center justify-center">
                         <Shield className="h-4.5 w-4.5 text-cyber-accent" />
                     </div>
                     <span className="font-display text-white font-bold text-lg tracking-tight leading-none">
-                        <span className="text-cyber-accent">OSC</span>
+                        <span className="text-cyber-accent">Vigil</span>
                         <span className="hidden sm:block text-[8px] font-bold uppercase tracking-[0.25em] text-white/45 mt-0.5">
-                            Orchestration Security Center
+                            AI Security Operations for SMEs
                         </span>
                     </span>
                 </Link>

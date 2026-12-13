@@ -16,7 +16,7 @@ import LandingFooter from '../components/landing/LandingFooter';
 export default function LandingPage() {
     useEffect(() => {
         const prev = document.title;
-        document.title = 'OSC — Orchestration Security Center';
+        document.title = 'Vigil — AI Security Operations for SMEs';
         return () => { document.title = prev; };
     }, []);
 

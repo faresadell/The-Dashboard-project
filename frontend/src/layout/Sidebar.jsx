@@ -201,9 +201,9 @@ const Sidebar = ({ activeTab, onTabChange }) => {
                                     className="text-lg font-extrabold tracking-wide text-white"
                                     style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: 18 }}
                                 >
-                                    OSC
+                                    Vigil
                                 </h1>
-                                <p className="text-[9px] uppercase tracking-[0.28em] text-gray-500 mt-1 font-semibold">Security Center</p>
+                                <p className="text-[9px] uppercase tracking-[0.1em] text-gray-500 mt-1 font-semibold leading-tight">AI Security Operations for SMEs</p>
                             </div>
                         </div>
                         <button
@@ -291,7 +291,7 @@ const Sidebar = ({ activeTab, onTabChange }) => {
                 className="px-3 py-3 flex-shrink-0 flex flex-col gap-2"
                 style={{ borderTop: '1px solid rgba(255,255,255,0.03)' }}
             >
-                {/* OSC — navigates out to the public landing page */}
+                {/* Vigil — navigates out to the public landing page */}
                 <button
                     type="button"
                     onClick={() => navigate('/')}
@@ -299,12 +299,12 @@ const Sidebar = ({ activeTab, onTabChange }) => {
                     style={{ background: 'transparent', border: '1px solid transparent' }}
                     onMouseEnter={e => { e.currentTarget.style.background = 'rgba(34,211,238,0.06)'; e.currentTarget.style.border = '1px solid rgba(34,211,238,0.2)'; }}
                     onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.border = '1px solid transparent'; }}
-                    title="OSC — landing page"
+                    title="Vigil — landing page"
                 >
                     <ShieldCheck className="h-4 w-4 flex-shrink-0" style={{ color: '#22d3ee' }} />
                     {!collapsed && (
                         <span className="text-[11px] font-black uppercase tracking-widest" style={{ color: '#22d3ee' }}>
-                            OSC
+                            Vigil
                         </span>
                     )}
                 </button>

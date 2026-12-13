@@ -501,4 +501,4 @@ async def websocket_endpoint(websocket: WebSocket):
 # ── Root ──────────────────────────────────────────────────────────────────────
 @app.get("/", tags=["System"])
 def read_root():
-    return {"message": "Orchestration Security Center — SME Cyber Exposure Dashboard API", "version": "2.0.0"}
+    return {"message": "Vigil — AI Security Operations for SMEs API", "version": "2.0.0"}

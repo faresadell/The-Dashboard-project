@@ -17,7 +17,7 @@ const vulnToAlert = (v) => {
         _id: `vuln-${v.id}`,
         '@timestamp': v.created_at || v.discovered_at || new Date().toISOString(),
         rule: {
-            id: v.cve_id || `OSC-${v.id}`,
+            id: v.cve_id || `VIGIL-${v.id}`,
             level,
             description: v.title || v.name || v.cve_id || 'Vulnerability finding',
             groups: ['vulnerability', sev.toLowerCase(), ...(v.tags || [])],

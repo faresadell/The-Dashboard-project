@@ -96,7 +96,7 @@ export default function SignUpPage() {
                     </div>
                     <h1 className="text-2xl font-black uppercase tracking-[0.25em]"
                         style={{ color: '#4dbdb1', textShadow: '0 0 24px rgba(77,189,177,0.4)' }}>
-                        OSC
+                        Vigil
                     </h1>
                     <p className="text-[10px] uppercase tracking-[0.3em] text-gray-500 mt-1 font-bold">
                         Create your account

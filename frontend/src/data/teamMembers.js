@@ -17,8 +17,8 @@ export const driveImage = (idOrUrl, size = 480) => {
 };
 
 export const DEFAULT_ABOUT_COPY = {
-    eyebrow: 'About OSC',
-    heading: 'The team behind Orchestration Security Center',
+    eyebrow: 'About Vigil',
+    heading: 'The team behind Vigil',
     intro:
         'We are a graduation team of five engineers building a deterministic, ' +
         'AI-assisted security platform for small and mid-sized businesses — turning ' +

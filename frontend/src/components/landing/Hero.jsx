@@ -37,7 +37,7 @@ export default function Hero() {
                         </motion.h1>
 
                         <motion.p variants={staggerItem} className="mt-6 text-slate-300 text-lg leading-relaxed max-w-xl">
-                            OSC chains Nmap, Nuclei and OpenVAS into one deterministic pipeline and turns
+                            Vigil chains Nmap, Nuclei and OpenVAS into one deterministic pipeline and turns
                             thousands of raw findings into a short, prioritised list of fixes — without
                             standing up a SOC.
                         </motion.p>
