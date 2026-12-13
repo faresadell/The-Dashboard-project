@@ -20,6 +20,26 @@ from typing import Dict, List
 logger = logging.getLogger(__name__)
 
 
+def normalise_cve_id(value) -> str | None:
+    """
+    Coerce Nuclei's ``classification.cve-id`` into the single string that the
+    ``Vulnerability.cve_id`` column expects.
+
+    Nuclei 3.11 emits a list of CVE ids for templates that cover several CVEs
+    (``["CVE-2024-1234", "CVE-2024-5678"]``), while earlier releases emit a
+    plain string. Writing the list straight to the String column raises at
+    insert time and takes the whole scan down with it, so the list is joined
+    here, before the finding ever reaches the database.
+    """
+    if value is None:
+        return None
+    if isinstance(value, (list, tuple, set)):
+        ids = [str(item).strip() for item in value if item is not None and str(item).strip()]
+        return ", ".join(ids) or None
+    text = str(value).strip()
+    return text or None
+
+
 class NucleiWrapper:
     """Wrapper for ProjectDiscovery Nuclei Vulnerability Scanner."""
 
@@ -149,7 +169,8 @@ class NucleiWrapper:
             "type": info.get("name", "Unknown Vulnerability"),
             "severity": info.get("severity", "info"),
             "description": info.get("description", ""),
-            "cve_id": info.get("classification", {}).get("cve-id"),
+            # Nuclei 3.11 returns a list here; the column is a String.
+            "cve_id": normalise_cve_id(info.get("classification", {}).get("cve-id")),
             "url": finding.get("matched-at", ""),
             "service": finding.get("type", "http"),
             # Nuclei provenance (Phase 1.2)
