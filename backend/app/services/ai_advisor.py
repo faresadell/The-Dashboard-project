@@ -79,7 +79,7 @@ class AIAdvisor:
         detection_advice, verify_fix.
         """
         if not self.model:
-            return self._demo_vuln_insight(vuln)
+            return self._demo_vuln_insight(vuln, reason="no_api_key")
         try:
             title    = getattr(vuln, 'title',    None) or getattr(vuln, 'type', None) or 'Unknown'
             desc     = getattr(vuln, 'simplified_description', None) or getattr(vuln, 'description', None) or ''
@@ -140,20 +140,36 @@ Be specific, technical, and actionable. No placeholders."""
                 text = '\n'.join(text.split('\n')[1:])
                 if text.endswith('```'):
                     text = text[:-3]
-            return json.loads(text)
+            parsed = json.loads(text)
+            # Tell the UI where the text came from, so it never labels a
+            # heuristic summary as model output.
+            parsed["source"] = "gemini"
+            parsed["model"] = self.model
+            parsed["reason"] = None
+            return parsed
         except Exception as exc:
             exc_str = str(exc).lower()
             if "429" in exc_str or "quota" in exc_str or "rate" in exc_str or "resource_exhausted" in exc_str:
                 logger.warning("Gemini rate limit — using demo vuln insight: %s", exc)
-            else:
-                logger.error("Gemini vuln insight error: %s", exc)
-            return self._demo_vuln_insight(vuln)
+                return self._demo_vuln_insight(vuln, reason="rate_limited")
+            logger.error("Gemini vuln insight error: %s", exc)
+            return self._demo_vuln_insight(vuln, reason="model_error")
 
-    def _demo_vuln_insight(self, vuln) -> dict:
+    def _demo_vuln_insight(self, vuln, reason: str = "no_api_key") -> dict:
+        """
+        Fixed-rule brief used when Gemini is unavailable.
+
+        It is built from the finding's own fields by fixed templates, so it
+        reports itself as ``source: heuristic`` and names the reason the model
+        was not used. Nothing downstream should present it as model output.
+        """
         title    = getattr(vuln, 'title', None) or getattr(vuln, 'type', None) or 'Unknown Vulnerability'
         severity = _severity_label(getattr(vuln, 'severity', None))
         target   = getattr(vuln, 'url', None) or getattr(vuln, 'host', None) or 'the target system'
         return {
+            "source": "heuristic",
+            "model": None,
+            "reason": reason,
             "attack_scenario": (
                 f"An attacker probing {target} would identify this {title} exposure through automated scanning "
                 f"or manual reconnaissance. The {severity}-severity nature makes it an attractive entry point "

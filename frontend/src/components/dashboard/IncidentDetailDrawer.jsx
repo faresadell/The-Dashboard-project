@@ -56,20 +56,31 @@ const parseCvssVector = (vector) => {
     ].filter(m => m.val);
 };
 
-const SectionHeader = ({ icon: Icon, title, badge, badgeColor = 'purple', expanded, onToggle }) => (
+// Tailwind only emits classes it can see in full, so the accent is looked up
+// from a map of complete class strings rather than interpolated.
+const BADGE_ACCENT = {
+    purple: { icon: 'text-purple-600', chip: 'bg-purple-500/15 text-purple-700 border-purple-500/30' },
+    gray:   { icon: 'text-gray-500',   chip: 'bg-gray-500/15 text-gray-700 border-gray-500/30' },
+    cyan:   { icon: 'text-sky-600',    chip: 'bg-sky-500/15 text-sky-700 border-sky-500/30' },
+};
+
+const SectionHeader = ({ icon: Icon, title, badge, badgeColor = 'purple', expanded, onToggle }) => {
+    const accent = BADGE_ACCENT[badgeColor] || BADGE_ACCENT.purple;
+    return (
     <button onClick={onToggle} className="flex items-center justify-between w-full group mb-3">
         <div className="flex items-center gap-2">
-            <Icon className={`h-4 w-4 text-${badgeColor}-400`} />
+            <Icon className={`h-4 w-4 ${accent.icon}`} />
             <span className="text-sm font-black text-white uppercase tracking-wider">{title}</span>
             {badge && (
-                <span className={`text-[9px] px-2 py-0.5 bg-${badgeColor}-500/20 text-${badgeColor}-400 border border-${badgeColor}-500/30 rounded font-bold uppercase`}>
+                <span className={`text-[9px] px-2 py-0.5 border rounded font-bold uppercase ${accent.chip}`}>
                     {badge}
                 </span>
             )}
         </div>
         {expanded ? <ChevronUp className="h-4 w-4 text-gray-500" /> : <ChevronDown className="h-4 w-4 text-gray-500" />}
     </button>
-);
+    );
+};
 
 const IncidentDetailDrawer = ({ vuln, onClose, onStatusChange, nav }) => {
     const closeBtnRef = useRef(null);
@@ -84,6 +95,16 @@ const IncidentDetailDrawer = ({ vuln, onClose, onStatusChange, nav }) => {
     const [actionMsg, setActionMsg]       = useState(null);
     const [insight, setInsight]           = useState(null);
     const [insightLoading, setInsightLoading] = useState(false);
+
+    // Where the AI brief actually came from. Only "gemini" means a model wrote
+    // it; anything else is the fixed-rule summary and is labelled as such.
+    const insightFromModel = insight?.source === 'gemini';
+    const insightIsHeuristic = Boolean(insight) && !insightFromModel;
+    const insightNote = {
+        no_api_key: "No Gemini key is configured, so this brief comes from fixed rules applied to this finding's own fields. No model wrote it.",
+        rate_limited: "Gemini's quota was reached, so this brief comes from fixed rules rather than the model. It is not model output. Try again in about a minute.",
+        model_error: 'The model call failed, so this brief comes from fixed rules rather than the model. It is not model output.',
+    }[insight?.reason] || 'This brief comes from fixed rules rather than a model.';
 
     const sev   = SEV_CONFIG[(vuln?.severity || 'info').toLowerCase()] || SEV_CONFIG.info;
     const cveId = vuln?.cve_id || vuln?.type?.match(/CVE-\d{4}-\d+/)?.[0];
@@ -324,8 +345,16 @@ const IncidentDetailDrawer = ({ vuln, onClose, onStatusChange, nav }) => {
 
                     {/* 5. AI Security Brief ─ the main enhanced section */}
                     <div className="px-6 py-4 border-b border-white/5">
-                        <SectionHeader icon={Brain} title="AI Security Brief" badge="Gemini AI" badgeColor="purple"
+                        <SectionHeader icon={Brain} title="AI Security Brief"
+                            badge={insightFromModel ? 'Gemini AI' : insightIsHeuristic ? 'Rule-based' : undefined}
+                            badgeColor={insightFromModel ? 'purple' : 'gray'}
                             expanded={aiExpanded} onToggle={() => setAiExpanded(v => !v)} />
+
+                        {aiExpanded && insightIsHeuristic && (
+                            <p className="mb-3 text-[11px] leading-relaxed text-gray-600 bg-gray-500/[0.06] border border-gray-500/20 rounded-lg px-3 py-2">
+                                {insightNote}
+                            </p>
+                        )}
 
                         {aiExpanded && (
                             insightLoading ? (
