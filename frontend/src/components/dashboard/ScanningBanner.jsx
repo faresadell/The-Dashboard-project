@@ -68,7 +68,7 @@ const ScanningBanner = ({ isScanning, scanStage, onDismiss }) => {
                                             className={`h-7 w-7 rounded-full border-2 flex items-center justify-center transition-colors duration-500 ${
                                                 isActive ? 'border-cyber-accent bg-cyber-accent/20 text-cyber-accent shadow-neon'
                                                 : isDone ? 'border-cyber-success bg-cyber-success/20 text-cyber-success'
-                                                : 'border-white/10 bg-white/5 text-gray-600'
+                                                : 'border-ink/10 bg-ink/5 text-gray-600'
                                             }`}
                                         >
                                             <AnimatePresence mode="wait" initial={false}>
@@ -88,7 +88,7 @@ const ScanningBanner = ({ isScanning, scanStage, onDismiss }) => {
                                         }`}>{stage.label}</span>
                                     </div>
                                     {i < STAGES.length - 1 && (
-                                        <div className="h-px flex-1 mb-4 bg-white/10 relative overflow-hidden">
+                                        <div className="h-px flex-1 mb-4 bg-ink/10 relative overflow-hidden">
                                             <motion.div
                                                 initial={{ scaleX: 0 }}
                                                 animate={{ scaleX: isDone ? 1 : 0 }}
@@ -106,7 +106,7 @@ const ScanningBanner = ({ isScanning, scanStage, onDismiss }) => {
                     {/* Right: Progress bar + dismiss */}
                     <div className="flex items-center gap-4 shrink-0">
                         <div className="hidden sm:flex flex-col gap-1">
-                            <div className="h-1 w-32 bg-white/10 rounded-full overflow-hidden">
+                            <div className="h-1 w-32 bg-ink/10 rounded-full overflow-hidden">
                                 <motion.div
                                     initial={{ width: 0 }}
                                     animate={{ width: `${progressPct}%` }}
@@ -121,7 +121,7 @@ const ScanningBanner = ({ isScanning, scanStage, onDismiss }) => {
                                 whileHover={{ scale: 1.15 }}
                                 whileTap={{ scale: 0.9 }}
                                 onClick={onDismiss}
-                                className="p-1.5 rounded-md hover:bg-white/10 text-gray-500 hover:text-gray-300 transition-colors"
+                                className="p-1.5 rounded-md hover:bg-ink/10 text-gray-500 hover:text-gray-300 transition-colors"
                                 title="Minimize banner"
                             >
                                 <X className="h-3.5 w-3.5" />

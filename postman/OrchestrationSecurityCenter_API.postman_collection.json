@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "Orchestration Security Center API",
-    "description": "Full REST surface for the Orchestration Security Center (FYP 2025–2026). Mirrors the FastAPI router decorators in backend/app/api/v1/.\n\nUsage:\n1. Set environment vars `base_url` (e.g. https://localhost/api/v1) and `admin_email` / `admin_password`.\n2. Run the **Auth → Login** request once — the test script auto-populates `{{token}}`.\n3. Every other request inherits Bearer auth from the collection.\n\nRun in CI with: `newman run postman/OrchestrationSecurityCenter_API.postman_collection.json -e <env>.json`",
+    "name": "Aegis API",
+    "description": "Full REST surface for the Aegis (FYP 2025–2026). Mirrors the FastAPI router decorators in backend/app/api/v1/.\n\nUsage:\n1. Set environment vars `base_url` (e.g. https://localhost/api/v1) and `admin_email` / `admin_password`.\n2. Run the **Auth → Login** request once — the test script auto-populates `{{token}}`.\n3. Every other request inherits Bearer auth from the collection.\n\nRun in CI with: `newman run postman/OrchestrationSecurityCenter_API.postman_collection.json -e <env>.json`",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_postman_id": "8b3a7e2c-orch-sec-2026"
   },

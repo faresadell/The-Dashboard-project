@@ -38,7 +38,7 @@ export default function EmptyState({
             <motion.div
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
-                style={{ fontSize: '2.5rem', marginBottom: '0.75rem', filter: 'drop-shadow(0 0 18px rgba(34,211,238,.35))' }}
+                style={{ fontSize: '2.5rem', marginBottom: '0.75rem', filter: 'drop-shadow(0 0 18px rgba(79,70,229,.35))' }}
             >
                 {icon}
             </motion.div>
@@ -46,7 +46,7 @@ export default function EmptyState({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.15, duration: 0.3 }}
-                style={{ color: '#cfe1f2', fontWeight: 600 }}
+                style={{ color: '#334155', fontWeight: 600 }}
             >
                 {title}
             </motion.div>

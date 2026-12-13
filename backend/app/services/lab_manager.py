@@ -1,5 +1,5 @@
 """
-Living Lab Manager Service — Orchestration Security Center
+Living Lab Manager Service — Aegis
 Manages the lab environment lifecycle and provides status information.
 """
 

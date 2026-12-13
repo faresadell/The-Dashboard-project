@@ -1,6 +1,6 @@
 """
 Fernet symmetric encryption for Target.auth_credentials at rest.
-Phase 3.2 — Orchestration Security Center Hardening Plan.
+Phase 3.2 — Aegis Hardening Plan.
 
 Usage:
     encrypted = encrypt_json({"password": "secret"})   # returns str

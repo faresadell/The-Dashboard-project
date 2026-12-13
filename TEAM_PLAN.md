@@ -1,4 +1,4 @@
-# TEAM_PLAN — Orchestration Security Center
+# TEAM_PLAN — Aegis
 
 This document is the **authoritative team plan**: each member's role, the exact files and folders they own, the critical points they must keep in mind, recent updates affecting their area, and an onboarding Q&A.
 

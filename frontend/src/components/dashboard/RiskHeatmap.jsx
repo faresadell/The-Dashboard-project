@@ -10,22 +10,22 @@ const SEV_ORDER = ['critical', 'high', 'medium', 'low'];
 // Colors kept in lockstep with TopologyLegend.LEGEND_ITEMS and
 // NetworkTopology.SEVERITY so the two widgets on the same screen never
 // disagree about what "Medium" or "Low" looks like.
-//   critical → magenta-red   #f43f5e
-//   high     → orange        #fb923c
-//   medium   → amber/yellow  #fbbf24
-//   low      → cyan          #38bdf8
+//   critical → magenta-red   #E11D48
+//   high     → orange        #EA580C
+//   medium   → amber/yellow  #D97706
+//   low      → cyan          #0284C7
 const SEV_META = {
     critical: {
         label: 'Critical',
-        color: '#f43f5e',
-        glow:  'rgba(244,63,94,0.25)',
-        bg:    'rgba(244,63,94,0.08)',
-        border:'rgba(244,63,94,0.25)',
+        color: '#E11D48',
+        glow:  'rgba(225,29,72,0.25)',
+        bg:    'rgba(225,29,72,0.08)',
+        border:'rgba(225,29,72,0.25)',
         text:  '#ff4477',
     },
     high: {
         label: 'High',
-        color: '#fb923c',
+        color: '#EA580C',
         glow:  'rgba(251,146,60,0.25)',
         bg:    'rgba(251,146,60,0.08)',
         border:'rgba(251,146,60,0.25)',
@@ -33,15 +33,15 @@ const SEV_META = {
     },
     medium: {
         label: 'Medium',
-        color: '#fbbf24',
-        glow:  'rgba(251,191,36,0.25)',
-        bg:    'rgba(251,191,36,0.08)',
-        border:'rgba(251,191,36,0.25)',
+        color: '#D97706',
+        glow:  'rgba(217,119,6,0.25)',
+        bg:    'rgba(217,119,6,0.08)',
+        border:'rgba(217,119,6,0.25)',
         text:  '#ffcc44',
     },
     low: {
         label: 'Low',
-        color: '#38bdf8',
+        color: '#0284C7',
         glow:  'rgba(56,189,248,0.20)',
         bg:    'rgba(56,189,248,0.07)',
         border:'rgba(56,189,248,0.25)',
@@ -135,8 +135,8 @@ const RiskHeatmap = ({ data = [] }) => {
                                 <div
                                     className="flex-1 relative h-5 rounded"
                                     style={{
-                                        background: 'rgba(255,255,255,0.04)',
-                                        border: `1px solid ${isEmpty ? 'rgba(255,255,255,0.05)' : meta.border}`,
+                                        background: 'rgba(15,23,42,0.04)',
+                                        border: `1px solid ${isEmpty ? 'rgba(15,23,42,0.05)' : meta.border}`,
                                         overflow: 'visible',
                                     }}
                                 >
@@ -193,10 +193,10 @@ const RiskHeatmap = ({ data = [] }) => {
                 </div>
             ) : (
                 <div
-                    className="flex flex-col items-center justify-center border border-dashed border-white/5 rounded"
+                    className="flex flex-col items-center justify-center border border-dashed border-ink/5 rounded"
                     style={{ height: 180 }}
                 >
-                    <div className="w-8 h-8 rounded-full border border-dashed border-white/10 flex items-center justify-center mb-2">
+                    <div className="w-8 h-8 rounded-full border border-dashed border-ink/10 flex items-center justify-center mb-2">
                         <span className="text-gray-700 text-lg">✓</span>
                     </div>
                     <p className="text-[9px] font-black uppercase text-gray-700 tracking-widest">

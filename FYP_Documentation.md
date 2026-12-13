@@ -1,5 +1,5 @@
 ---
-title: Orchestration Security Center
+title: Aegis
 description: Consolidated FYP documentation, figures, and references — updated 2026-05-24
 ---
 
@@ -21,7 +21,7 @@ description: Consolidated FYP documentation, figures, and references — updated
 # Part A — Full FYP Documentation
 
 <p align="center">
-  <h1 align="center">Orchestration Security Center</h1>
+  <h1 align="center">Aegis</h1>
   <h3 align="center">AI-Driven Security Orchestration Platform for SMEs</h3>
   <p align="center"><strong>Final Year Project Documentation</strong></p>
 </p>
@@ -30,7 +30,7 @@ description: Consolidated FYP documentation, figures, and references — updated
 
 | | |
 |---|---|
-| **Project Title** | Orchestration Security Center — An AI-Driven Dynamic Application Security Testing and Orchestration Platform for Small-to-Medium Enterprises |
+| **Project Title** | Aegis — An AI-Driven Dynamic Application Security Testing and Orchestration Platform for Small-to-Medium Enterprises |
 | **Student Name** | Omar Abdelaziz Kapil |
 | **Institution** | HITU (Higher Institute of Technology and Information) |
 | **Academic Year** | 2025–2026 |
@@ -106,7 +106,7 @@ description: Consolidated FYP documentation, figures, and references — updated
 
 ## Declaration
 
-I hereby declare that this Final Year Project entitled "Orchestration Security Center — An AI-Driven Dynamic Application Security Testing and Orchestration Platform for Small-to-Medium Enterprises" is the result of my own original work carried out under the supervision of [Supervisor Name]. This project has not been submitted for any other degree or qualification at any other institution. All sources of information and literature used are duly acknowledged in the references section.
+I hereby declare that this Final Year Project entitled "Aegis — An AI-Driven Dynamic Application Security Testing and Orchestration Platform for Small-to-Medium Enterprises" is the result of my own original work carried out under the supervision of [Supervisor Name]. This project has not been submitted for any other degree or qualification at any other institution. All sources of information and literature used are duly acknowledged in the references section.
 
 **Student Signature:** ________________________
 
@@ -116,7 +116,7 @@ I hereby declare that this Final Year Project entitled "Orchestration Security C
 
 ## Approval / Certification
 
-This is to certify that the Final Year Project entitled "Orchestration Security Center — An AI-Driven Dynamic Application Security Testing and Orchestration Platform for Small-to-Medium Enterprises" submitted by Omar Abdelaziz Kapil has been examined and approved for the award of the degree.
+This is to certify that the Final Year Project entitled "Aegis — An AI-Driven Dynamic Application Security Testing and Orchestration Platform for Small-to-Medium Enterprises" submitted by Omar Abdelaziz Kapil has been examined and approved for the award of the degree.
 
 **Supervisor Signature:** ________________________
 
@@ -140,7 +140,7 @@ First and foremost, all praise and gratitude are due to God Almighty for grantin
 
 I extend my sincere gratitude to my supervisor, [Supervisor Name], for their invaluable guidance, constructive feedback, and continuous support throughout the development of this project. Their expertise in cybersecurity and software engineering provided the academic rigor this work required.
 
-I also wish to acknowledge the contributions of the entire Orchestration Security Center project team: Reem Amin (Backend/AI Sub-Leader), Rahma Ebrahem (Frontend Sub-Leader), Shahd Paher (Security Sub-Leader), Yousef Abdel Hady, Mohamed Shaban, Omnia Helmy, Mariz Ehap, Omar Tarek, Yosef Ali, and Mazin Alla. Each member played a vital role in bringing this platform to life.
+I also wish to acknowledge the contributions of the entire Aegis project team: Reem Amin (Backend/AI Sub-Leader), Rahma Ebrahem (Frontend Sub-Leader), Shahd Paher (Security Sub-Leader), Yousef Abdel Hady, Mohamed Shaban, Omnia Helmy, Mariz Ehap, Omar Tarek, Yosef Ali, and Mazin Alla. Each member played a vital role in bringing this platform to life.
 
 Finally, I thank the faculty and staff at HITU for providing a stimulating academic environment and the resources necessary to complete this work.
 
@@ -148,7 +148,7 @@ Finally, I thank the faculty and staff at HITU for providing a stimulating acade
 
 ## Abstract
 
-Cybersecurity remains a critical challenge for Small-to-Medium Enterprises (SMEs) that typically lack the dedicated security teams and financial resources available to large corporations. Existing Dynamic Application Security Testing (DAST) platforms such as Burp Suite Enterprise, Tenable Nessus, and OWASP ZAP offer powerful capabilities but demand specialized expertise, making them impractical for non-technical SME administrators. This project introduces **"Orchestration Security Center,"** an AI-driven security orchestration platform that automates the entire vulnerability assessment lifecycle — from reconnaissance and attack simulation through risk scoring to actionable remediation guidance — within a single, unified dashboard designed for non-expert users.
+Cybersecurity remains a critical challenge for Small-to-Medium Enterprises (SMEs) that typically lack the dedicated security teams and financial resources available to large corporations. Existing Dynamic Application Security Testing (DAST) platforms such as Burp Suite Enterprise, Tenable Nessus, and OWASP ZAP offer powerful capabilities but demand specialized expertise, making them impractical for non-technical SME administrators. This project introduces **"Aegis,"** an AI-driven security orchestration platform that automates the entire vulnerability assessment lifecycle — from reconnaissance and attack simulation through risk scoring to actionable remediation guidance — within a single, unified dashboard designed for non-expert users.
 
 The platform employs a multi-agent orchestration architecture built on FastAPI (Python 3.10) and React 18 (Vite 5), integrating industry-standard security tools including Nmap, Nuclei v3.3.8, OpenVAS/GVM, and Wazuh SIEM through a deterministic, rule-based chaining pipeline organised into four canonical stages (Reconnaissance, Attack, Validation, Scoring) coordinated by an `AgentOrchestrator` with a tamper-evident SHA-256 hash-chained audit log and a checkpoint-resume mechanism. A `UnifiedRiskEngine` calculates quantitative risk and health scores using a CVSS v3.1 environmental adjustment combined with severity penalties, asset criticality multipliers, network exposure modifiers, and Nuclei confidence weights. Google Gemini 2.0 Flash serves in an advisory-only capacity through a redaction-and-budget-guarded `llm_guard`, generating SME-friendly explanations of risk findings, business impact assessments, and prioritised remediation steps. Real-time scan progress and alert streaming are delivered via WebSocket (`/ws/events`) and Redis Pub/Sub, while Docker Compose orchestrates a 6-service lite default stack and 6 additional `profile: full` heavy/optional services (Caddy TLS reverse proxy + FastAPI + React + Celery worker + PostgreSQL 15 + Redis 7 in lite; OpenVAS, Elasticsearch, Kibana, Wazuh, n8n SOAR, and Celery Beat behind the `full` profile). A companion `docker-compose.lab.yml` provisions a Living Lab of eight to eleven intentionally vulnerable containers organised into four /24 subnets (DMZ, Corporate, Data, Management). Authentication is enforced by JWT Bearer tokens and three-role RBAC (VIEWER, ANALYST, ADMIN); credential storage uses Fernet symmetric encryption; vulnerability findings are deduplicated across re-scans by a fingerprint hash and tagged with compliance controls (OWASP Top 10, CWE, ISO 27001 Annex A, NIST CSF, PCI DSS).
 
@@ -300,7 +300,7 @@ Dynamic Application Security Testing (DAST) is a black-box testing methodology t
 
 The emergence of Large Language Models (LLMs) and AI-driven automation presents an opportunity to democratize cybersecurity for resource-constrained organizations. By combining deterministic security scanning tools with AI-powered advisory capabilities, it becomes possible to create platforms that not only discover vulnerabilities but also explain their significance in business terms and provide actionable remediation guidance that non-technical users can follow [5].
 
-This project, "Orchestration Security Center," addresses this gap by developing an AI-driven security orchestration platform that automates the complete vulnerability assessment lifecycle — from network reconnaissance through vulnerability scanning, risk scoring, finding deduplication, compliance tagging, and remediation guidance — within a unified, visually intuitive dashboard designed specifically for SME administrators without specialized cybersecurity training. *(updated 2026-05-24: added finding deduplication and compliance tagging as core capabilities — both shipped after the original draft.)*
+This project, "Aegis," addresses this gap by developing an AI-driven security orchestration platform that automates the complete vulnerability assessment lifecycle — from network reconnaissance through vulnerability scanning, risk scoring, finding deduplication, compliance tagging, and remediation guidance — within a unified, visually intuitive dashboard designed specifically for SME administrators without specialized cybersecurity training. *(updated 2026-05-24: added finding deduplication and compliance tagging as core capabilities — both shipped after the original draft.)*
 
 ## 1.2 Problem Statement
 
@@ -379,7 +379,7 @@ The primary objectives of this project are:
 
 This project holds significant academic and practical value for several reasons:
 
-**Academic Contribution:** The project demonstrates a novel approach to combining deterministic rule-based security tool chaining with AI-driven advisory capabilities in a multi-agent architecture. Unlike fully autonomous AI security systems that risk unpredictable behavior, Orchestration Security Center employs a hybrid model where all scanning and scoring decisions are deterministic and reproducible, with AI confined to a redaction-and-budget-guarded advisory role for generating human-readable explanations. This architecture pattern — *deterministic orchestration with AI advisory augmentation* — represents a pragmatic approach to trustworthy AI integration in security-critical domains. Coupled with a tamper-evident hash chain on every agent action, the platform is auditable end-to-end. *(updated 2026-05-24)*
+**Academic Contribution:** The project demonstrates a novel approach to combining deterministic rule-based security tool chaining with AI-driven advisory capabilities in a multi-agent architecture. Unlike fully autonomous AI security systems that risk unpredictable behavior, Aegis employs a hybrid model where all scanning and scoring decisions are deterministic and reproducible, with AI confined to a redaction-and-budget-guarded advisory role for generating human-readable explanations. This architecture pattern — *deterministic orchestration with AI advisory augmentation* — represents a pragmatic approach to trustworthy AI integration in security-critical domains. Coupled with a tamper-evident hash chain on every agent action, the platform is auditable end-to-end. *(updated 2026-05-24)*
 
 **Practical Impact for SMEs:** The platform directly addresses the cybersecurity gap faced by SMEs by providing:
 
@@ -401,7 +401,7 @@ This report is organized into six chapters:
 | Chapter | Description |
 |---------|-------------|
 | **Chapter 1 — Introduction** | Presents the background, problem statement, objectives, scope, and significance of the project. |
-| **Chapter 2 — Literature Review** | Reviews existing DAST platforms, security orchestration architectures, AI applications in cybersecurity, SOAR tooling, and identifies the research gap that Orchestration Security Center addresses. |
+| **Chapter 2 — Literature Review** | Reviews existing DAST platforms, security orchestration architectures, AI applications in cybersecurity, SOAR tooling, and identifies the research gap that Aegis addresses. |
 | **Chapter 3 — Methodology / System Design** | Describes the Agile SDLC methodology, system architecture, functional and non-functional requirements, use case diagrams, data flow diagrams, database design, RBAC matrix, compliance mapping, and UI wireframes. |
 | **Chapter 4 — Implementation** | Details the development environment, module-by-module implementation with code snippets and screenshots, component integration, feature-flag catalogue, and challenges faced. |
 | **Chapter 5 — Testing & Evaluation** | Presents the testing strategy, test cases and results across unit, integration, system, and UAT levels, and evaluates performance metrics against the Living Lab. |
@@ -417,7 +417,7 @@ This report is organized into six chapters:
 
 ## 2.1 Introduction
 
-This chapter presents a comprehensive review of existing research and commercial solutions in the domains of Dynamic Application Security Testing, security orchestration platforms, AI-driven vulnerability assessment, SOAR (Security Orchestration, Automation and Response), and SME cybersecurity tools. The review establishes the theoretical foundation for the Orchestration Security Center platform and identifies the specific research gap that this project addresses.
+This chapter presents a comprehensive review of existing research and commercial solutions in the domains of Dynamic Application Security Testing, security orchestration platforms, AI-driven vulnerability assessment, SOAR (Security Orchestration, Automation and Response), and SME cybersecurity tools. The review establishes the theoretical foundation for the Aegis platform and identifies the specific research gap that this project addresses.
 
 ## 2.2 Review of Related Existing Systems
 
@@ -478,7 +478,7 @@ Caddy is a modern, open-source web server known for automatic HTTPS via Let's En
 
 > **Table 2.1:** Comparison of Existing DAST and Security Platforms *(updated 2026-05-24 — added Authentication/RBAC, Compliance Mapping, SOAR Hook, and Tamper-Evident Audit columns; numbers reflect 2024–2026 list prices.)*
 
-| Feature | OWASP ZAP | Burp Suite Enterprise | Nessus | OpenVAS | Nuclei | **Orchestration Security Center** |
+| Feature | OWASP ZAP | Burp Suite Enterprise | Nessus | OpenVAS | Nuclei | **Aegis** |
 |---|---|---|---|---|---|---|
 | **License** | Free / OSS | $8,999/yr | $3,990/yr | Free / OSS | Free / OSS | **Free / OSS** |
 | **Web App DAST** | Yes | Yes | No | No | Partial | **Yes** |
@@ -551,7 +551,7 @@ The literature review reveals a clear research gap at the intersection of four d
 
 4. **Accessibility Gap:** Existing platforms are designed for security professionals. No open-source solution provides a complete, real-time security dashboard with interactive visualizations (force-directed topology, risk heatmaps, live orchestration feeds, drill-down drawers) plus a complete JWT + RBAC layer that an SME owner without cybersecurity training can effectively use to understand and improve their security posture.
 
-> **Orchestration Security Center** addresses this gap by combining deterministic, multi-agent security orchestration with AI-driven advisory capabilities, automatic compliance-control tagging, RBAC, and a tamper-evident audit chain inside an SME-optimized dashboard — a combination that does not exist in any reviewed platform.
+> **Aegis** addresses this gap by combining deterministic, multi-agent security orchestration with AI-driven advisory capabilities, automatic compliance-control tagging, RBAC, and a tamper-evident audit chain inside an SME-optimized dashboard — a combination that does not exist in any reviewed platform.
 
 ---
 
@@ -562,7 +562,7 @@ The literature review reveals a clear research gap at the intersection of four d
 
 ## 3.1 Introduction
 
-This chapter describes the development methodology, system architecture, requirements analysis, and design artifacts for the Orchestration Security Center platform. The design follows an iterative Agile approach with four development phases spanning sixteen weeks, informed by the Software Development Life Cycle (SDLC) principles. All Mermaid figures referenced here (Figures 3.1 through 3.16) are maintained in the companion [`FYP_Figures.md`](FYP_Figures.md) and were last audited against the live codebase on 2026-05-24.
+This chapter describes the development methodology, system architecture, requirements analysis, and design artifacts for the Aegis platform. The design follows an iterative Agile approach with four development phases spanning sixteen weeks, informed by the Software Development Life Cycle (SDLC) principles. All Mermaid figures referenced here (Figures 3.1 through 3.16) are maintained in the companion [`FYP_Figures.md`](FYP_Figures.md) and were last audited against the live codebase on 2026-05-24.
 
 ## 3.2 Research / Development Methodology
 
@@ -605,7 +605,7 @@ The project used Git for version control with GitHub as the remote repository. F
 
 ### 3.3.1 High-Level Architecture
 
-Orchestration Security Center follows a client-server architecture with an edge TLS layer and an agentic orchestration layer. The system comprises four main tiers *(updated 2026-05-24: edge tier added)*:
+Aegis follows a client-server architecture with an edge TLS layer and an agentic orchestration layer. The system comprises four main tiers *(updated 2026-05-24: edge tier added)*:
 
 **Edge Tier:**
 A Caddy 2 (Alpine) reverse proxy terminating TLS on ports 80 and 443, forwarding HTTP traffic to the FastAPI backend and serving the React production bundle.
@@ -1092,7 +1092,7 @@ The lab is launched via `docker compose -f docker-compose.lab.yml up` and is rea
 
 ## 4.1 Introduction
 
-This chapter details the implementation of the Orchestration Security Center platform, covering the development environment, module-by-module implementation with code snippets and screenshots, component integration, the feature-flag catalogue, and challenges encountered during development. The implementation now spans approximately **13,500 lines** of Python backend code and **11,000 lines** of React/JavaScript frontend code, reflecting the post-overhaul additions (RBAC, ScopeGuard, ll m_guard, framework tagger, finding deduplication, hash chain, SOAR integration, Caddy edge, lab manager, topology generator). *(updated 2026-05-24)*
+This chapter details the implementation of the Aegis platform, covering the development environment, module-by-module implementation with code snippets and screenshots, component integration, the feature-flag catalogue, and challenges encountered during development. The implementation now spans approximately **13,500 lines** of Python backend code and **11,000 lines** of React/JavaScript frontend code, reflecting the post-overhaul additions (RBAC, ScopeGuard, ll m_guard, framework tagger, finding deduplication, hash chain, SOAR integration, Caddy edge, lab manager, topology generator). *(updated 2026-05-24)*
 
 ## 4.2 Development Environment & Tools
 
@@ -1204,11 +1204,11 @@ The FastAPI application is initialised in `backend/app/main.py` with the followi
 async def lifespan(app: FastAPI):
     global _redis_listener_task
     _redis_listener_task = asyncio.create_task(redis_event_listener())
-    logger.info("Orchestration Security Center API started.")
+    logger.info("Aegis API started.")
     yield
     if _redis_listener_task and not _redis_listener_task.done():
         _redis_listener_task.cancel()
-    logger.info("Orchestration Security Center API shutting down.")
+    logger.info("Aegis API shutting down.")
 ```
 
 The lifespan context manager starts the Redis event listener as a background asyncio task on application startup and gracefully cancels it on shutdown. This ensures WebSocket event bridging operates continuously throughout the application lifecycle.
@@ -1646,7 +1646,7 @@ Hashing every `AgentLog` insert adds a SELECT-then-INSERT round trip. The perfor
 
 ## 5.1 Introduction
 
-This chapter presents the testing strategy, test case design, execution results, and performance evaluation of the Orchestration Security Center platform. Testing was conducted across four levels: unit testing, integration testing, system testing, and user acceptance testing (UAT). All system-level tests were re-baselined against the Living Lab (eight containers in lite mode, eleven in `profile: full-lab`) after the 2026-04 overhaul. *(updated 2026-05-24)*
+This chapter presents the testing strategy, test case design, execution results, and performance evaluation of the Aegis platform. Testing was conducted across four levels: unit testing, integration testing, system testing, and user acceptance testing (UAT). All system-level tests were re-baselined against the Living Lab (eight containers in lite mode, eleven in `profile: full-lab`) after the 2026-04 overhaul. *(updated 2026-05-24)*
 
 ## 5.2 Testing Strategy
 
@@ -1821,7 +1821,7 @@ UAT was conducted with all eleven team members acting as SME administrator perso
 
 ## 5.5 Discussion of Results
 
-The testing results demonstrate that the Orchestration Security Center platform meets its stated objectives:
+The testing results demonstrate that the Aegis platform meets its stated objectives:
 
 1. **Vulnerability Detection Effectiveness:** The platform successfully detected OWASP Top 10 vulnerabilities (SQLi, XSS, BOLA, misconfigurations, weak credentials, plaintext protocols) across all Living Lab targets using the combined Nmap + Nuclei + ValidationAgent + OpenVAS pipeline.
 
@@ -1847,7 +1847,7 @@ The testing results demonstrate that the Orchestration Security Center platform 
 
 ## 6.1 Summary of the Project
 
-The Orchestration Security Center project successfully designed, implemented, and evaluated an AI-driven security orchestration platform tailored for Small-to-Medium Enterprises. The platform integrates a four-stage agent pipeline (Reconnaissance, Attack, Validation, Scoring) with eight concrete agents (`ReconAgent`, `DiscoveryAgent`, `AttackAgent`, `ValidationAgent`, `InfrastructureAgent`, `IntelligenceAgent`, `SIEMAgent`, `ReportingAgent`) and chains industry-standard tools (Nmap, Nuclei v3.3.8, OpenVAS, Wazuh) with AI-powered advisory capabilities (Google Gemini 2.0 Flash through a redaction-and-budget-guarded `llm_guard`). The entire system is deployable as a Docker Compose stack — six always-on services in lite mode plus six additional services under `profile: full` — fronted by a Caddy 2 TLS reverse proxy. The companion `docker-compose.lab.yml` provisions a Living Lab of 8–11 intentionally vulnerable containers across DMZ, Corporate, Data, and Management subnets for safe, reproducible evaluation. *(updated 2026-05-24)*
+The Aegis project successfully designed, implemented, and evaluated an AI-driven security orchestration platform tailored for Small-to-Medium Enterprises. The platform integrates a four-stage agent pipeline (Reconnaissance, Attack, Validation, Scoring) with eight concrete agents (`ReconAgent`, `DiscoveryAgent`, `AttackAgent`, `ValidationAgent`, `InfrastructureAgent`, `IntelligenceAgent`, `SIEMAgent`, `ReportingAgent`) and chains industry-standard tools (Nmap, Nuclei v3.3.8, OpenVAS, Wazuh) with AI-powered advisory capabilities (Google Gemini 2.0 Flash through a redaction-and-budget-guarded `llm_guard`). The entire system is deployable as a Docker Compose stack — six always-on services in lite mode plus six additional services under `profile: full` — fronted by a Caddy 2 TLS reverse proxy. The companion `docker-compose.lab.yml` provisions a Living Lab of 8–11 intentionally vulnerable containers across DMZ, Corporate, Data, and Management subnets for safe, reproducible evaluation. *(updated 2026-05-24)*
 
 Authentication is JWT-based with three RBAC roles (VIEWER, ANALYST, ADMIN), credential storage uses Fernet symmetric encryption, every outbound HTTP request is checked against a per-target ScopeGuard allowlist, and every agent action is recorded in a tamper-evident SHA-256 hash chain that is verifiable via a dedicated `audit/verify` endpoint. Findings are deduplicated across re-scans via a SHA-256 fingerprint and auto-tagged with the OWASP Top 10, CWE, ISO 27001 Annex A, NIST CSF, and PCI DSS controls they violate. An optional `SOAR_ENABLED` mode posts structured events to an n8n webhook, providing a webhook-driven response-automation tier. The dashboard uses URL-driven routing across seven main tabs (with the Users tab visible only to ADMIN) and renders real-time KPIs, force-directed network topology, severity treemap, vulnerability table with drill-down RemediationPanel, and a live agent log viewer with hash-chain badges. *(added 2026-05-24)*
 
@@ -2004,7 +2004,7 @@ The project was developed by a team of eleven members over a sixteen-week period
 
 ## Appendix A: Source Code Repository
 
-The complete source code for the Orchestration Security Center platform is available at:
+The complete source code for the Aegis platform is available at:
 
 **GitHub Repository:** https://github.com/omarkapil/the-dashboard-project-
 

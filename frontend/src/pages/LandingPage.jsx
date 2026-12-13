@@ -16,12 +16,12 @@ import LandingFooter from '../components/landing/LandingFooter';
 export default function LandingPage() {
     useEffect(() => {
         const prev = document.title;
-        document.title = 'OSC — Orchestration Security Center';
+        document.title = 'Aegis';
         return () => { document.title = prev; };
     }, []);
 
     return (
-        <div className="relative min-h-screen bg-cyber-bg text-white overflow-x-hidden">
+        <div className="relative min-h-screen bg-cyber-bg text-ink overflow-x-hidden">
             <AuroraBackground />
             <a href="#main" className="skip-link">Skip to content</a>
             <LandingNavbar />

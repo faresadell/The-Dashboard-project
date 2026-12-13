@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 
-const STORAGE_KEY = 'osc.savedViews';
+const STORAGE_KEY = 'aegis.savedViews';
 const CHANGE_EVENT = 'osc:views-changed';
 
 const load = () => {

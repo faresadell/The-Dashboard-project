@@ -35,7 +35,7 @@ const ScanButton = ({ onScanStarted }) => {
                     <input
                         type="text"
                         placeholder="Target IP (e.g. 192.168.1.5)"
-                        className="bg-gray-800 border border-gray-600 rounded px-3 py-2 text-white text-sm"
+                        className="bg-gray-800 border border-gray-600 rounded px-3 py-2 text-ink text-sm"
                         value={targetIp}
                         onChange={(e) => setTargetIp(e.target.value)}
                     />
@@ -50,7 +50,7 @@ const ScanButton = ({ onScanStarted }) => {
                         </button>
                         <button
                             onClick={() => setShowInput(false)}
-                            className="bg-gray-700 hover:bg-gray-600 text-white px-3 py-2 rounded text-xs"
+                            className="bg-gray-700 hover:bg-gray-600 text-ink px-3 py-2 rounded text-xs"
                         >
                             CANCEL
                         </button>
@@ -67,11 +67,11 @@ const ScanButton = ({ onScanStarted }) => {
         >
             <div className="relative z-10 flex items-center justify-between">
                 <div>
-                    <h3 className="text-xl font-black text-white italic tracking-tighter">ONE-CLICK SCAN</h3>
+                    <h3 className="text-xl font-black text-ink italic tracking-tighter">ONE-CLICK SCAN</h3>
                     <p className="text-blue-100 text-xs font-medium mt-1">Full Network Vulnerability Assessment</p>
                 </div>
-                <div className="bg-white/20 p-3 rounded-full group-hover:bg-white/30 transition-colors">
-                    <Play className="h-6 w-6 text-white fill-white" />
+                <div className="bg-ink/20 p-3 rounded-full group-hover:bg-ink/30 transition-colors">
+                    <Play className="h-6 w-6 text-ink fill-ink" />
                 </div>
             </div>
 

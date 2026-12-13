@@ -50,34 +50,34 @@ export default function SignUpPage() {
         }
     };
 
-    const inputCls = "w-full pl-9 pr-4 py-3 rounded-lg text-sm font-mono text-white placeholder-gray-700 outline-none transition-all";
-    const inputStyle = { background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(77,189,177,0.15)' };
-    const focusOn = (e) => { e.target.style.borderColor = 'rgba(77,189,177,0.5)'; };
-    const focusOff = (e) => { e.target.style.borderColor = 'rgba(77,189,177,0.15)'; };
+    const inputCls = "w-full pl-9 pr-4 py-3 rounded-lg text-sm font-mono text-ink placeholder-gray-700 outline-none transition-all";
+    const inputStyle = { background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(99,102,241,0.15)' };
+    const focusOn = (e) => { e.target.style.borderColor = 'rgba(99,102,241,0.5)'; };
+    const focusOff = (e) => { e.target.style.borderColor = 'rgba(99,102,241,0.15)'; };
 
     return (
         <div className="relative min-h-screen flex items-center justify-center overflow-hidden py-12"
-             style={{ background: 'radial-gradient(ellipse at 60% 20%, #0d2e3a 0%, #10222b 45%, #0a1a22 100%)' }}>
+             style={{ background: 'radial-gradient(ellipse at 60% 20%, #EEF0FF 0%, #F5F6FA 45%, #FFFFFF 100%)' }}>
 
             <div className="pointer-events-none absolute inset-0">
                 <div className="absolute top-[-15%] right-[-10%] w-[520px] h-[520px] rounded-full opacity-[0.07]"
-                     style={{ background: '#4dbdb1', filter: 'blur(120px)' }} />
+                     style={{ background: '#6366F1', filter: 'blur(120px)' }} />
                 <div className="absolute bottom-[-10%] left-[-8%] w-[400px] h-[400px] rounded-full opacity-[0.06]"
                      style={{ background: '#1a4566', filter: 'blur(100px)' }} />
             </div>
 
             <div className="pointer-events-none absolute inset-0 opacity-[0.04]"
                  style={{
-                     backgroundImage: 'linear-gradient(rgba(77,189,177,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(77,189,177,0.6) 1px, transparent 1px)',
+                     backgroundImage: 'linear-gradient(rgba(99,102,241,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(99,102,241,0.6) 1px, transparent 1px)',
                      backgroundSize: '40px 40px'
                  }} />
 
             <Link to="/"
                   className="fixed top-6 left-6 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] uppercase tracking-[0.25em] font-black transition-all hover:gap-2.5"
                   style={{
-                      color: '#4dbdb1',
-                      background: 'rgba(77,189,177,0.06)',
-                      border: '1px solid rgba(77,189,177,0.2)',
+                      color: '#6366F1',
+                      background: 'rgba(99,102,241,0.06)',
+                      border: '1px solid rgba(99,102,241,0.2)',
                       backdropFilter: 'blur(12px)',
                   }}>
                 <ArrowLeft className="w-3 h-3" />
@@ -88,15 +88,15 @@ export default function SignUpPage() {
                 <div className="flex flex-col items-center mb-8">
                     <div className="flex items-center justify-center w-16 h-16 rounded-2xl mb-4"
                          style={{
-                             background: 'linear-gradient(135deg, rgba(77,189,177,0.15) 0%, rgba(26,69,102,0.2) 100%)',
-                             border: '1px solid rgba(77,189,177,0.3)',
-                             boxShadow: '0 0 32px rgba(77,189,177,0.12)',
+                             background: 'linear-gradient(135deg, rgba(99,102,241,0.15) 0%, rgba(26,69,102,0.2) 100%)',
+                             border: '1px solid rgba(99,102,241,0.3)',
+                             boxShadow: '0 0 32px rgba(99,102,241,0.12)',
                          }}>
-                        <Shield className="w-8 h-8" style={{ color: '#4dbdb1' }} />
+                        <Shield className="w-8 h-8" style={{ color: '#6366F1' }} />
                     </div>
                     <h1 className="text-2xl font-black uppercase tracking-[0.25em]"
-                        style={{ color: '#4dbdb1', textShadow: '0 0 24px rgba(77,189,177,0.4)' }}>
-                        OSC
+                        style={{ color: '#6366F1', textShadow: '0 0 24px rgba(99,102,241,0.4)' }}>
+                        Aegis
                     </h1>
                     <p className="text-[10px] uppercase tracking-[0.3em] text-gray-500 mt-1 font-bold">
                         Create your account
@@ -105,9 +105,9 @@ export default function SignUpPage() {
 
                 <div className="rounded-2xl p-8"
                      style={{
-                         background: 'linear-gradient(135deg, rgba(77,189,177,0.06) 0%, rgba(16,34,43,0.7) 40%, rgba(10,26,34,0.8) 100%)',
-                         border: '1px solid rgba(77,189,177,0.18)',
-                         boxShadow: '0 8px 48px rgba(0,0,0,0.4), inset 0 1px 0 rgba(77,189,177,0.08)',
+                         background: 'linear-gradient(135deg, rgba(99,102,241,0.06) 0%, rgba(16,34,43,0.7) 40%, rgba(10,26,34,0.8) 100%)',
+                         border: '1px solid rgba(99,102,241,0.18)',
+                         boxShadow: '0 8px 48px rgba(0,0,0,0.4), inset 0 1px 0 rgba(99,102,241,0.08)',
                          backdropFilter: 'blur(24px)',
                      }}>
 
@@ -120,7 +120,7 @@ export default function SignUpPage() {
                              style={{
                                  background: 'rgba(255,60,60,0.08)',
                                  border: '1px solid rgba(255,60,60,0.25)',
-                                 color: '#ff6b6b',
+                                 color: '#DC2626',
                              }}>
                             <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                             {error}
@@ -176,11 +176,11 @@ export default function SignUpPage() {
                                 className="w-full flex items-center justify-center gap-2 py-3 rounded-lg text-xs font-black uppercase tracking-[0.2em] transition-all mt-2"
                                 style={{
                                     background: loading
-                                        ? 'rgba(77,189,177,0.08)'
-                                        : 'linear-gradient(135deg, rgba(77,189,177,0.18) 0%, rgba(26,69,102,0.25) 100%)',
-                                    border: '1px solid rgba(77,189,177,0.4)',
-                                    color: '#4dbdb1',
-                                    boxShadow: loading ? 'none' : '0 0 20px rgba(77,189,177,0.1)',
+                                        ? 'rgba(99,102,241,0.08)'
+                                        : 'linear-gradient(135deg, rgba(99,102,241,0.18) 0%, rgba(26,69,102,0.25) 100%)',
+                                    border: '1px solid rgba(99,102,241,0.4)',
+                                    color: '#6366F1',
+                                    boxShadow: loading ? 'none' : '0 0 20px rgba(99,102,241,0.1)',
                                 }}>
                             {loading
                                 ? <><Loader2 className="w-3.5 h-3.5 animate-spin" /> Creating account…</>
@@ -188,10 +188,10 @@ export default function SignUpPage() {
                         </button>
                     </form>
 
-                    <div className="mt-6 pt-5 border-t border-white/[0.05] text-center">
+                    <div className="mt-6 pt-5 border-t border-ink/[0.05] text-center">
                         <p className="text-[10px] text-gray-500">
                             Already have an account?{' '}
-                            <Link to="/login" className="font-bold hover:underline" style={{ color: '#4dbdb1' }}>
+                            <Link to="/login" className="font-bold hover:underline" style={{ color: '#6366F1' }}>
                                 Sign in
                             </Link>
                         </p>

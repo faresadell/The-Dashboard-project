@@ -109,7 +109,7 @@ class AssetMonitor:
         Main entry point. Takes scan results and updates the persistent inventory.
         Returns a list of detected events (for action items).
         """
-        # Hostnames of OSC stack containers — skip them from the asset inventory.
+        # Hostnames of Aegis stack containers — skip them from the asset inventory.
         # These appear when backend/celery are connected to the lab subnets for scanning.
         _EXCLUDE_HOSTNAME_FRAGMENTS = (
             'sme_dashboard_backend', 'sme_dashboard_beat',
@@ -140,7 +140,7 @@ class AssetMonitor:
             # Keep known lab containers regardless of anything else
             is_lab = any(hostname.startswith(p) for p in _LAB_PREFIXES)
 
-            # Skip OSC stack containers (backend, celery, beat, caddy…)
+            # Skip Aegis stack containers (backend, celery, beat, caddy…)
             if not is_lab and any(frag in hostname for frag in _EXCLUDE_HOSTNAME_FRAGMENTS):
                 continue
 

@@ -27,7 +27,7 @@ export default function RemediationPanel({ vulnerability }) {
         : [];
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', color: '#cfe1f2' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', color: '#334155' }}>
             <section>
                 <div style={labelStyle}>Recommendation</div>
                 <p style={{ margin: 0 }}>
@@ -38,7 +38,7 @@ export default function RemediationPanel({ vulnerability }) {
             <section>
                 <div style={labelStyle}>Steps</div>
                 {steps.length === 0 ? (
-                    <p style={{ margin: 0, color: '#7e8fa3' }}>
+                    <p style={{ margin: 0, color: '#64748B' }}>
                         No automated steps available for this finding.
                     </p>
                 ) : (
@@ -60,7 +60,7 @@ export default function RemediationPanel({ vulnerability }) {
                                     href={ref}
                                     target="_blank"
                                     rel="noreferrer"
-                                    style={{ color: '#22d3ee' }}
+                                    style={{ color: '#4F46E5' }}
                                 >
                                     {ref}
                                 </a>
@@ -71,12 +71,12 @@ export default function RemediationPanel({ vulnerability }) {
             )}
 
             {(vulnerability.cvss_score !== undefined || vulnerability.severity) && (
-                <section style={{ display: 'flex', gap: '1rem', fontSize: 12, color: '#7e8fa3' }}>
+                <section style={{ display: 'flex', gap: '1rem', fontSize: 12, color: '#64748B' }}>
                     {vulnerability.severity && (
-                        <span>Severity: <strong style={{ color: '#cfe1f2' }}>{vulnerability.severity}</strong></span>
+                        <span>Severity: <strong style={{ color: '#334155' }}>{vulnerability.severity}</strong></span>
                     )}
                     {vulnerability.cvss_score !== undefined && vulnerability.cvss_score !== null && (
-                        <span>CVSS: <strong style={{ color: '#cfe1f2' }}>
+                        <span>CVSS: <strong style={{ color: '#334155' }}>
                             {Number(vulnerability.cvss_score).toFixed(1)}
                         </strong></span>
                     )}
@@ -90,6 +90,6 @@ const labelStyle = {
     fontSize: 11,
     textTransform: 'uppercase',
     letterSpacing: '0.05em',
-    color: '#7e8fa3',
+    color: '#64748B',
     marginBottom: 4,
 };

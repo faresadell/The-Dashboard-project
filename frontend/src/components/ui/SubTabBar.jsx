@@ -10,8 +10,8 @@ const SubTabBar = ({ tabs = [], active, onChange, layoutGroup = 'subtab' }) => (
         role="tablist"
         className="tab-strip p-1 rounded-xl w-fit max-w-full mb-4 gap-0.5 relative"
         style={{
-            background: 'rgba(2,10,14,0.55)',
-            border: '1px solid rgba(255,255,255,0.08)',
+            background: '#F1F3F9',
+            border: '1px solid rgba(15,23,42,0.08)',
             backdropFilter: 'blur(12px)',
         }}
     >
@@ -25,14 +25,14 @@ const SubTabBar = ({ tabs = [], active, onChange, layoutGroup = 'subtab' }) => (
                     aria-selected={isActive}
                     onClick={() => onChange(tab.id)}
                     className={`relative shrink-0 px-3.5 py-2 text-[10px] font-semibold transition-colors rounded-md flex items-center gap-1.5 uppercase tracking-wide ${
-                        isActive ? 'text-[#04202a]' : 'text-gray-400 hover:text-white'
+                        isActive ? 'text-[#FFFFFF]' : 'text-gray-400 hover:text-ink'
                     }`}
                 >
                     {isActive && (
                         <motion.span
                             layoutId={`subtab-pill-${layoutGroup}`}
                             className="absolute inset-0 rounded-lg"
-                            style={{ background: '#22d3ee' }}
+                            style={{ background: '#4F46E5' }}
                             transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
                         />
                     )}

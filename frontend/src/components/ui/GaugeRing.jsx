@@ -16,9 +16,9 @@ export const GaugeRing = ({ score = 0, max = 100, size = 200, label = 'SCORE', c
     const animFrameRef = useRef(0);
 
     const resolvedColor = color || (
-        score >= 70 ? '#34d399' :
-        score >= 40 ? '#fbbf24' :
-        '#f43f5e'
+        score >= 70 ? '#059669' :
+        score >= 40 ? '#D97706' :
+        '#E11D48'
     );
 
     useEffect(() => {
@@ -46,14 +46,14 @@ export const GaugeRing = ({ score = 0, max = 100, size = 200, label = 'SCORE', c
             // Outer ring decoration
             ctx.beginPath();
             ctx.arc(cx, cy, r + 14, 0, 2 * Math.PI);
-            ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+            ctx.strokeStyle = 'rgba(15,23,42,0.03)';
             ctx.lineWidth = 1;
             ctx.stroke();
 
             // Track arc
             ctx.beginPath();
             ctx.arc(cx, cy, r, startAngle, startAngle + 2 * Math.PI, false);
-            ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+            ctx.strokeStyle = 'rgba(15,23,42,0.07)';
             ctx.lineWidth = 10;
             ctx.lineCap = 'round';
             ctx.stroke();
@@ -84,7 +84,7 @@ export const GaugeRing = ({ score = 0, max = 100, size = 200, label = 'SCORE', c
             ctx.fillText(Math.round(currentScore), cx, cy - 8);
 
             ctx.font = `600 ${Math.floor(size * 0.07)}px Inter, sans-serif`;
-            ctx.fillStyle = 'rgba(255,255,255,0.4)';
+            ctx.fillStyle = 'rgba(15,23,42,0.4)';
             ctx.fillText(label, cx, cy + Math.floor(size * 0.14));
         };
 

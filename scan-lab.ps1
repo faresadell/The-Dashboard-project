@@ -1,5 +1,5 @@
 # ============================================================
-# OSC -- Full Lab Scan + Topology Generator
+# Aegis -- Full Lab Scan + Topology Generator
 # Scans all 4 lab subnets and regenerates the network map.
 # Usage:  .\scan-lab.ps1
 #         .\scan-lab.ps1 -ScanType deep        (slower, more vulns)

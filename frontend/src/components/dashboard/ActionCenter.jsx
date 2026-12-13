@@ -3,10 +3,10 @@ import { dashboardService } from '../../services/api';
 import { AlertTriangle, Shield, ShieldAlert } from 'lucide-react';
 
 const PRIORITY_STYLES = {
-    CRITICAL: { border: 'border-l-red-500',    bg: 'bg-red-500/5',    color: '#f43f5e' },
-    HIGH:     { border: 'border-l-orange-500', bg: 'bg-orange-500/5', color: '#fb923c' },
-    MEDIUM:   { border: 'border-l-yellow-500', bg: 'bg-yellow-500/5', color: '#fbbf24' },
-    LOW:      { border: 'border-l-blue-400',   bg: 'bg-blue-500/5',   color: '#22d3ee' },
+    CRITICAL: { border: 'border-l-red-500',    bg: 'bg-red-500/5',    color: '#E11D48' },
+    HIGH:     { border: 'border-l-orange-500', bg: 'bg-orange-500/5', color: '#EA580C' },
+    MEDIUM:   { border: 'border-l-yellow-500', bg: 'bg-yellow-500/5', color: '#D97706' },
+    LOW:      { border: 'border-l-blue-400',   bg: 'bg-blue-500/5',   color: '#4F46E5' },
 };
 
 function formatRelativeTime(ts) {
@@ -19,9 +19,9 @@ function formatRelativeTime(ts) {
 }
 
 const SkeletonRow = () => (
-    <div className="rounded-md border border-white/5 p-2 space-y-1.5 animate-pulse">
-        <div className="h-2 w-16 bg-white/5 rounded" />
-        <div className="h-2.5 w-48 bg-white/5 rounded" />
+    <div className="rounded-md border border-ink/5 p-2 space-y-1.5 animate-pulse">
+        <div className="h-2 w-16 bg-ink/5 rounded" />
+        <div className="h-2.5 w-48 bg-ink/5 rounded" />
     </div>
 );
 
@@ -42,7 +42,7 @@ const ActionCenter = ({ refreshKey = 0 }) => {
     return (
         <div className="glass-card h-full flex flex-col overflow-hidden">
             {/* Header */}
-            <div className="px-3 py-2 border-b border-white/5 flex justify-between items-center bg-white/[0.02] flex-shrink-0">
+            <div className="px-3 py-2 border-b border-ink/5 flex justify-between items-center bg-ink/[0.02] flex-shrink-0">
                 <div className="flex items-center gap-1.5">
                     <ShieldAlert className="h-3.5 w-3.5 text-cyan-400" />
                     <span className="text-[10px] font-black uppercase tracking-widest text-gray-300">
@@ -77,7 +77,7 @@ const ActionCenter = ({ refreshKey = 0 }) => {
                         return (
                             <div
                                 key={action.id}
-                                className={`rounded-md border-l-2 ${style.border} ${style.bg} border border-white/5 p-2 transition-all hover:bg-white/5 cursor-pointer`}
+                                className={`rounded-md border-l-2 ${style.border} ${style.bg} border border-ink/5 p-2 transition-all hover:bg-ink/5 cursor-pointer`}
                             >
                                 <div className="flex items-center justify-between mb-1">
                                     <div className="flex items-center gap-1.5 uppercase font-black text-[8px]" style={{ color: style.color }}>
@@ -88,7 +88,7 @@ const ActionCenter = ({ refreshKey = 0 }) => {
                                         {formatRelativeTime(action.created_at)}
                                     </span>
                                 </div>
-                                <h4 className="text-white text-[10px] font-bold leading-tight line-clamp-2">
+                                <h4 className="text-ink text-[10px] font-bold leading-tight line-clamp-2">
                                     {action.title}
                                 </h4>
                             </div>

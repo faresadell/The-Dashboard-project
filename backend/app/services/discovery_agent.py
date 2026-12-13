@@ -87,7 +87,7 @@ class DiscoveryAgent:
                 if delay:
                     await asyncio.sleep(delay)
                 try:
-                    resp = await client.get(url, headers={"User-Agent": "OSC-Discovery/1.0"})
+                    resp = await client.get(url, headers={"User-Agent": "Aegis-Discovery/1.0"})
                 except httpx.RequestError as e:
                     last_err = f"Could not reach crt.sh: {e}"
                     continue

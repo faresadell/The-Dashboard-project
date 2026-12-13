@@ -6,18 +6,18 @@ import { useRealTime } from '../context/RealTimeContext';
 
 const LAST_SEEN_KEY = 'notif.lastSeenAt';
 
-const BG        = '#0b1623';
+const BG        = '#FFFFFF';
 const BG_HOVER  = '#111e2d';
-const BORDER    = '#1e2d3d';
-const TEXT_DIM  = '#4a5a6a';
-const TEXT_MID  = '#6a7a8a';
+const BORDER    = '#E2E8F0';
+const TEXT_DIM  = '#64748B';
+const TEXT_MID  = '#64748B';
 
 const SEV_COLOR = {
-    critical: '#f43f5e',
-    high:     '#fb923c',
-    medium:   '#fbbf24',
+    critical: '#E11D48',
+    high:     '#EA580C',
+    medium:   '#D97706',
     low:      '#00aaff',
-    info:     '#94a3b8',
+    info:     '#64748B',
 };
 
 const sevColor = (sev) => SEV_COLOR[(sev || 'info').toLowerCase()] || SEV_COLOR.info;
@@ -94,7 +94,7 @@ export default function NotificationsBell() {
                 whileTap={{ scale: 0.9 }}
                 animate={unreadCount > 0 ? { rotate: [0, -10, 10, -6, 6, 0] } : {}}
                 transition={unreadCount > 0 ? { duration: 0.7, repeat: 0 } : {}}
-                className="relative p-1.5 rounded-lg text-gray-400 hover:text-white transition-colors"
+                className="relative p-1.5 rounded-lg text-gray-400 hover:text-ink transition-colors"
                 style={{ background: open ? BG_HOVER : 'transparent' }}
                 aria-label={`Notifications${unreadCount > 0 ? `, ${unreadCount} unread` : ''}`}
                 title="Notifications"
@@ -108,7 +108,7 @@ export default function NotificationsBell() {
                             exit={{ scale: 0, opacity: 0 }}
                             transition={{ type: 'spring', stiffness: 480, damping: 18 }}
                             className="absolute -top-0.5 -right-0.5 text-[8px] font-black rounded-full leading-tight flex items-center justify-center"
-                            style={{ background: '#f43f5e', color: '#fff', minWidth: 14, height: 14, padding: '0 3px' }}
+                            style={{ background: '#E11D48', color: '#fff', minWidth: 14, height: 14, padding: '0 3px' }}
                         >
                             {unreadCount > 99 ? '99+' : unreadCount}
                         </motion.span>
@@ -193,7 +193,7 @@ export default function NotificationsBell() {
                                             <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
                                                 <div style={{ marginTop: 5, width: 8, height: 8, borderRadius: '50%', flexShrink: 0, background: dot }} />
                                                 <div style={{ flex: 1, minWidth: 0 }}>
-                                                    <p style={{ fontSize: 11, fontWeight: 600, color: isUnread ? '#e8f0f8' : '#8899aa', margin: 0, lineHeight: 1.4 }}>
+                                                    <p style={{ fontSize: 11, fontWeight: 600, color: isUnread ? '#0F172A' : '#8899aa', margin: 0, lineHeight: 1.4 }}>
                                                         {alert.title || alert.message || 'Security alert'}
                                                     </p>
                                                     {alert.message && alert.title && (

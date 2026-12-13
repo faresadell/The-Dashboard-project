@@ -9,7 +9,7 @@ export default function FeatureCard({ icon: Icon, title, description }) {
                     <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
             ) : null}
-            <h3 className="text-white text-base font-semibold mb-1.5 tracking-normal">{title}</h3>
+            <h3 className="text-ink text-base font-semibold mb-1.5 tracking-normal">{title}</h3>
             <p className="text-slate-400 text-sm leading-relaxed">{description}</p>
         </SpotlightCard>
     );

@@ -1,11 +1,11 @@
-# Orchestration Security Center: An AI-Driven DAST Platform for SME Security Orchestration
+# Aegis: An AI-Driven DAST Platform for SME Security Orchestration
 ## Academic Research Report | FYP 2025–2026
 
 ---
 
 ## 1. Executive Summary
 
-The Orchestration Security Center (OSC) is a production-ready, AI-driven Dynamic Application Security Testing (DAST) platform designed to reduce security assessment friction for small and medium enterprises (SMEs) lacking dedicated security operations centers. The system unifies vulnerability discovery, intelligent validation, and deterministic risk scoring through a four-stage agent pipeline orchestrated in real time, delivering threat analysis from network reconnaissance through executive reporting in minutes rather than weeks.
+The Aegis is a production-ready, AI-driven Dynamic Application Security Testing (DAST) platform designed to reduce security assessment friction for small and medium enterprises (SMEs) lacking dedicated security operations centers. The system unifies vulnerability discovery, intelligent validation, and deterministic risk scoring through a four-stage agent pipeline orchestrated in real time, delivering threat analysis from network reconnaissance through executive reporting in minutes rather than weeks.
 
 This report documents the complete technical architecture, data flows, and security controls of a deployed system comprising 6 core containerized services, 20+ microservices, a deterministic risk engine powering 100-point health scores, and a React 18 dashboard streaming live scan progress to analysts. The core innovation—an intelligent validation stage leveraging Gemini 2.0 Flash to reduce false positives while remaining cryptographically auditable—enables SMEs to act on findings with confidence. The system is deployed on Docker Compose, operates against isolated lab environments and live targets via allowlist enforcement, and produces digitally signed PDF reports meeting audit retention requirements.
 
@@ -33,7 +33,7 @@ Security operations happen at scan-start and scan-end. No intermediate feedback 
 **Skill & Knowledge Dependency**  
 Writing Nuclei templates or tuning GVM policies requires deep offensive knowledge. Smaller teams outsource assessment entirely; findings land in their hands with no opportunity to understand methodology.
 
-### OSC Value Proposition
+### Aegis Value Proposition
 
 1. **Unified orchestration** — One API, one dashboard, composable pipeline from Nmap → Nuclei → Trivy → LLM validation → Signed PDF.
 2. **Confidence-scored findings** — LLM + deterministic engine = "This SMB vulnerability is CRITICAL *and* internet-facing and exploitable within your network topology" (not just "CRITICAL by spec").
@@ -650,7 +650,7 @@ Analyst clicks "Generate Report" in the dashboard; `ReportGenerator` component c
 ```
 PDF Metadata:
 {
-  "/Subject": "Orchestration Security Center Scan Report",
+  "/Subject": "Aegis Scan Report",
   "/Keywords": "scan-uuid-12345, juice-shop.lab, SIGNED",
   "/Producer": "ReportLab + python-jose RSA",
   "/CreationDate": "D:20260524153000",
@@ -661,7 +661,7 @@ Signature Block:
 {
   "algorithm": "RSA-SHA256",
   "timestamp": "2026-05-24T15:30:00Z",
-  "issuer": "Orchestration Security Center",
+  "issuer": "Aegis",
   "signer_name": "System Reporter",
   "cert_thumbprint": "d8a5f3c..."
 }
@@ -1560,7 +1560,7 @@ def sign_pdf(pdf_bytes: bytes, private_key: rsa.RSAPrivateKey) -> str:
 ### Researcher's Note: Ethical DAST
 
 **Authorization**
-- OSC requires explicit scope allowlist before any scan. Analyst cannot (code prevents) scan out-of-policy targets.
+- Aegis requires explicit scope allowlist before any scan. Analyst cannot (code prevents) scan out-of-policy targets.
 - Rules of engagement stored as `ScopePolicy` in database; linked to user role.
 
 **Rules of Engagement**
@@ -1763,7 +1763,7 @@ useEffect(() => {
 - **Bundle Size**: Tree-shaking removes unused code; production bundles ~100KB gzip.
 
 **Why not Next.js?**
-- Next.js adds server-side rendering overhead; OSC frontend is entirely client-side.
+- Next.js adds server-side rendering overhead; Aegis frontend is entirely client-side.
 - Over-engineered for this use case.
 
 **Why not Vue?**
@@ -1896,7 +1896,7 @@ Lab credentials (e.g., "guest:guest") logged in plaintext; logs exposed via WebS
 - **Authenticated Scans** → Scan web apps that require login. Store credentials in Fernet-encrypted vault; agent auto-authenticates before Nuclei run.
 - **SAML SSO** → Enterprise organizations can federate login via SAML 2.0 (vs. local JWT).
 - **Scan Templates** → Pre-configured scan profiles (e.g., "OWASP Top 10 only", "PCI-DSS scope", "Cloud API endpoints").
-- **Multi-Tenant Isolation** → Multiple organizations on same OSC instance; data segregated by tenant_id.
+- **Multi-Tenant Isolation** → Multiple organizations on same Aegis instance; data segregated by tenant_id.
 
 ### v2.0 (Q4 2026+)
 - **Autonomous Remediation** → SOAR integration expanded: detect common vulns (weak password, default creds) and auto-remediate via n8n (reset password, disable service, apply patch).
@@ -1909,7 +1909,7 @@ Lab credentials (e.g., "guest:guest") logged in plaintext; logs exposed via WebS
 - **Explainable AI for Risk Scoring** → Replace deterministic formula with interpretable ML model; use LIME / SHAP to explain individual score components.
 - **Adversarial Finding Generation** → Train model to generate hypothetical vulnerabilities; test analyst triage accuracy.
 - **Autonomous Payload Crafting** → Extend Intelligence Agent to auto-generate exploit payloads (proof-of-concept); requires strict sandboxing.
-- **Collective Learning** → Federated learning across multiple OSC instances; organizations share anonymized findings (with privacy preservation) to improve detection templates.
+- **Collective Learning** → Federated learning across multiple Aegis instances; organizations share anonymized findings (with privacy preservation) to improve detection templates.
 
 ---
 

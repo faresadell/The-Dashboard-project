@@ -5,7 +5,7 @@ import SectionContainer from './shared/SectionContainer';
 
 const FAQS = [
     {
-        q: 'Do I need a dedicated security analyst to use OSC?',
+        q: 'Do I need a dedicated security analyst to use Aegis?',
         a: 'No. The platform was designed for SME IT admins. Findings are translated into plain-language action items and the AI advisor explains every alert in business terms.',
     },
     {
@@ -25,7 +25,7 @@ const FAQS = [
         a: 'There are three default roles — admin, analyst, and viewer — each with granular permissions for scans, findings, and configuration. Roles can be customized per deployment.',
     },
     {
-        q: 'Is OSC open source?',
+        q: 'Is Aegis open source?',
         a: 'The platform is built on a 100% open-source core (Nmap, Nuclei, OpenVAS, Wazuh, FastAPI, React). The orchestration layer is released under a permissive license — see the docs for details.',
     },
 ];
@@ -33,14 +33,14 @@ const FAQS = [
 function Item({ q, a, defaultOpen }) {
     const [open, setOpen] = useState(!!defaultOpen);
     return (
-        <div className="rounded-2xl border border-white/10 bg-white/[0.025] overflow-hidden">
+        <div className="rounded-2xl border border-ink/10 bg-ink/[0.025] overflow-hidden">
             <button
                 type="button"
                 className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left"
                 onClick={() => setOpen((v) => !v)}
                 aria-expanded={open}
             >
-                <span className="text-white font-medium">{q}</span>
+                <span className="text-ink font-medium">{q}</span>
                 <motion.span
                     animate={{ rotate: open ? 45 : 0 }}
                     transition={{ duration: 0.2 }}
@@ -58,7 +58,7 @@ function Item({ q, a, defaultOpen }) {
                         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden"
                     >
-                        <div className="px-5 pb-5 text-white/65 text-sm leading-relaxed">{a}</div>
+                        <div className="px-5 pb-5 text-ink/65 text-sm leading-relaxed">{a}</div>
                     </motion.div>
                 )}
             </AnimatePresence>
@@ -71,7 +71,7 @@ export default function FAQAccordion() {
         <SectionContainer id="faq">
             <div className="text-center max-w-2xl mx-auto mb-12">
                 <p className="text-xs uppercase tracking-[0.2em] text-cyber-accent/80 mb-3">Questions</p>
-                <h2 className="font-display text-white text-3xl md:text-4xl font-bold leading-tight">
+                <h2 className="font-display text-ink text-3xl md:text-4xl font-bold leading-tight">
                     Frequently asked questions
                 </h2>
             </div>

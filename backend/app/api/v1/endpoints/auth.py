@@ -1,6 +1,6 @@
 """
 Authentication endpoints.
-Phase 3.1 — Orchestration Security Center Hardening Plan.
+Phase 3.1 — Aegis Hardening Plan.
 
 Routes:
   POST  /auth/login            → issue JWT

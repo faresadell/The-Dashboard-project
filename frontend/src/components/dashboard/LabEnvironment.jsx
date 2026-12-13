@@ -49,13 +49,13 @@ const LabStatusHeader = ({ status, onRefresh, isRefreshing }) => {
             <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-3">
                     <Server className="text-cyan-400" size={20} />
-                    <h3 className="text-white font-semibold">Living Lab Environment</h3>
+                    <h3 className="text-ink font-semibold">Living Lab Environment</h3>
                     <span className={`text-sm font-mono ${statusColor[status.overall_status] || 'text-gray-400'}`}>
                         {status.overall_status?.toUpperCase()}
                     </span>
                 </div>
                 <button onClick={onRefresh} disabled={isRefreshing}
-                    className="p-2 rounded hover:bg-white/10 transition-colors disabled:opacity-50">
+                    className="p-2 rounded hover:bg-ink/10 transition-colors disabled:opacity-50">
                     <RefreshCw size={16} className={`text-gray-400 ${isRefreshing ? 'animate-spin' : ''}`} />
                 </button>
             </div>
@@ -91,7 +91,7 @@ const TargetCard = ({ target, onScan, isScanning }) => {
             <div className="flex items-start justify-between mb-2">
                 <div className="flex items-center gap-2">
                     <Icon size={16} className={zone.text} />
-                    <span className="text-white text-sm font-medium">{target.name}</span>
+                    <span className="text-ink text-sm font-medium">{target.name}</span>
                 </div>
                 <div className="flex items-center gap-2">
                     <StatusBadge status={target.status} />
@@ -104,7 +104,7 @@ const TargetCard = ({ target, onScan, isScanning }) => {
             <div className="flex items-center justify-between">
                 <div className="flex flex-wrap gap-1">
                     {(target.vulns || []).slice(0, 3).map((v, i) => (
-                        <span key={i} className="text-[10px] px-1.5 py-0.5 rounded bg-white/5 text-gray-400 border border-white/10">
+                        <span key={i} className="text-[10px] px-1.5 py-0.5 rounded bg-ink/5 text-gray-400 border border-ink/10">
                             {v}
                         </span>
                     ))}
@@ -147,7 +147,7 @@ const EventFeed = ({ events }) => {
 
     return (
         <div className="glass-card p-4 max-h-[300px] overflow-y-auto">
-            <h4 className="text-white text-sm font-semibold mb-3 flex items-center gap-2">
+            <h4 className="text-ink text-sm font-semibold mb-3 flex items-center gap-2">
                 <Activity size={14} className="text-cyan-400" /> Live Event Feed
             </h4>
             <div className="space-y-1">
@@ -155,7 +155,7 @@ const EventFeed = ({ events }) => {
                     const e = evt.event || evt;
                     const sev = e.severity || evt.severity || 'low';
                     return (
-                        <div key={i} className="flex items-center gap-2 text-xs py-1 border-b border-white/5">
+                        <div key={i} className="flex items-center gap-2 text-xs py-1 border-b border-ink/5">
                             <span className={`w-1.5 h-1.5 rounded-full ${severityColor[sev] || 'text-gray-400'} bg-current`} />
                             <span className="text-gray-500 font-mono w-[140px] shrink-0">
                                 {(evt['@timestamp'] || '').slice(11, 19)}

@@ -24,17 +24,17 @@ const MetricCard = ({ label, value, unit, gradient = 'purple', icon, trend }) =>
             className={`${gradientClasses[gradient]} rounded-2xl p-6 shadow-lg cursor-default`}
         >
             <div className="flex justify-between items-start mb-4">
-                <div className="metric-label text-white/80 text-sm uppercase tracking-wider">
+                <div className="metric-label text-ink/80 text-sm uppercase tracking-wider">
                     {label}
                 </div>
                 {icon && <motion.span whileHover={{ rotate: 8, scale: 1.1 }} className="text-2xl opacity-80">{icon}</motion.span>}
             </div>
 
             <div className="flex items-baseline gap-2">
-                <span className="text-4xl md:text-5xl font-bold text-white tabular-nums">
+                <span className="text-4xl md:text-5xl font-bold text-ink tabular-nums">
                     {display}
                 </span>
-                {unit && <span className="text-xl text-white/70">{unit}</span>}
+                {unit && <span className="text-xl text-ink/70">{unit}</span>}
             </div>
 
             {trend != null && (
@@ -47,7 +47,7 @@ const MetricCard = ({ label, value, unit, gradient = 'purple', icon, trend }) =>
                     <span className={`text-sm ${trend > 0 ? 'text-green-300' : 'text-red-300'}`}>
                         {trend > 0 ? '↑' : '↓'} {Math.abs(trend)}%
                     </span>
-                    <span className="text-xs text-white/60">vs last period</span>
+                    <span className="text-xs text-ink/60">vs last period</span>
                 </motion.div>
             )}
         </motion.div>

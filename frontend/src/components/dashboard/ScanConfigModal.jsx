@@ -66,7 +66,7 @@ const TARGET_PATTERN = /^(https?:\/\/)?([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)*[a-z0-9
 
 // ── Presentational helpers ────────────────────────────────────────────────────
 const Stepper = ({ active, visited, onJump }) => (
-    <div className="flex items-center gap-1 px-5 py-3 border-b border-white/5 bg-black/20">
+    <div className="flex items-center gap-1 px-5 py-3 border-b border-ink/5 bg-ink/5">
         {STEPS.map((s, i) => {
             const isActive = s.id === active;
             const isVisited = visited.has(s.id);
@@ -82,12 +82,12 @@ const Stepper = ({ active, visited, onJump }) => (
                             isActive
                                 ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/40'
                                 : isVisited
-                                    ? 'text-gray-300 hover:bg-white/5 border border-transparent'
+                                    ? 'text-gray-300 hover:bg-ink/5 border border-transparent'
                                     : 'text-gray-600 cursor-not-allowed border border-transparent'
                         }`}
                     >
                         <span className={`h-5 w-5 rounded-full flex items-center justify-center text-[10px] ${
-                            isActive ? 'bg-cyan-400 text-gray-900' : isVisited ? 'bg-white/10 text-white' : 'bg-white/5'
+                            isActive ? 'bg-cyan-400 text-gray-900' : isVisited ? 'bg-ink/10 text-white' : 'bg-ink/5'
                         }`}>
                             {isVisited && !isActive ? <Check size={12} /> : i + 1}
                         </span>
@@ -108,7 +108,7 @@ const StepHeader = ({ stepId }) => {
     return (
         <div className="flex items-center gap-2 mb-3">
             <Icon size={14} className="text-cyan-400" />
-            <h3 className="text-white text-sm font-semibold">{step.label}</h3>
+            <h3 className="text-ink text-sm font-semibold">{step.label}</h3>
             <span className="text-gray-500 text-xs">— {step.help}</span>
         </div>
     );
@@ -365,7 +365,7 @@ const ScanConfigModal = ({ open, onClose, onStarted, prefilledTarget }) => {
                     onClick={() => setTargetMode('existing')}
                     className={`px-3 py-1.5 rounded text-xs transition-colors ${targetMode === 'existing'
                         ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                        : 'bg-white/5 text-gray-400 border border-white/10 hover:border-white/20'}`}
+                        : 'bg-ink/5 text-gray-400 border border-ink/10 hover:border-ink/20'}`}
                 >
                     Existing target
                 </button>
@@ -374,7 +374,7 @@ const ScanConfigModal = ({ open, onClose, onStarted, prefilledTarget }) => {
                     onClick={() => setTargetMode('url')}
                     className={`px-3 py-1.5 rounded text-xs transition-colors ${targetMode === 'url'
                         ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                        : 'bg-white/5 text-gray-400 border border-white/10 hover:border-white/20'}`}
+                        : 'bg-ink/5 text-gray-400 border border-ink/10 hover:border-ink/20'}`}
                 >
                     Manual URL / IP
                 </button>
@@ -396,10 +396,10 @@ const ScanConfigModal = ({ open, onClose, onStarted, prefilledTarget }) => {
                         : 'Admin only — analysts and viewers may not launch the whole-lab scan'}
                     className={`px-3 py-1.5 rounded text-xs transition-colors flex items-center gap-1.5 ${
                         !isAdmin
-                            ? 'bg-white/5 text-gray-600 border border-white/5 cursor-not-allowed opacity-60'
+                            ? 'bg-ink/5 text-gray-600 border border-ink/5 cursor-not-allowed opacity-60'
                             : targetMode === 'lab'
                                 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                                : 'bg-white/5 text-gray-400 border border-white/10 hover:border-white/20'
+                                : 'bg-ink/5 text-gray-400 border border-ink/10 hover:border-ink/20'
                     }`}
                 >
                     <Network className="h-3 w-3" />
@@ -430,7 +430,7 @@ const ScanConfigModal = ({ open, onClose, onStarted, prefilledTarget }) => {
                                     key={s.id}
                                     className={`flex items-start gap-2 p-2.5 rounded border cursor-pointer transition-colors ${checked
                                         ? 'bg-emerald-500/10 border-emerald-500/40'
-                                        : 'bg-white/5 border-white/10 hover:border-white/20'}`}
+                                        : 'bg-ink/5 border-ink/10 hover:border-ink/20'}`}
                                 >
                                     <input
                                         type="checkbox"
@@ -442,7 +442,7 @@ const ScanConfigModal = ({ open, onClose, onStarted, prefilledTarget }) => {
                                     />
                                     <div className="flex-1">
                                         <div className="flex items-center justify-between">
-                                            <span className="text-xs font-bold text-white">{s.label}</span>
+                                            <span className="text-xs font-bold text-ink">{s.label}</span>
                                             <span className="text-[10px] font-mono text-emerald-300">{s.cidr}</span>
                                         </div>
                                         <p className="text-[10px] text-gray-500 mt-0.5">{s.zone}</p>
@@ -465,7 +465,7 @@ const ScanConfigModal = ({ open, onClose, onStarted, prefilledTarget }) => {
                     <select
                         value={selectedTargetId}
                         onChange={(e) => setSelectedTargetId(e.target.value)}
-                        className="w-full bg-black/40 border border-white/10 rounded px-3 py-2 text-white text-sm focus:border-cyan-400 outline-none"
+                        className="w-full bg-ink/5 border border-ink/10 rounded px-3 py-2 text-ink text-sm focus:border-cyan-400 outline-none"
                     >
                         <option value="">Select a target…</option>
                         {targets.map(t => (
@@ -485,9 +485,9 @@ const ScanConfigModal = ({ open, onClose, onStarted, prefilledTarget }) => {
                         value={targetUrl}
                         onChange={(e) => setTargetUrl(e.target.value)}
                         placeholder="https://example.com or 10.0.0.1 or 192.168.1.0/24"
-                        className={`w-full bg-black/40 border rounded px-3 py-2 text-white text-sm font-mono focus:outline-none transition-colors ${
+                        className={`w-full bg-ink/5 border rounded px-3 py-2 text-ink text-sm font-mono focus:outline-none transition-colors ${
                             targetUrl.trim() === ''
-                                ? 'border-white/10 focus:border-cyan-400'
+                                ? 'border-ink/10 focus:border-cyan-400'
                                 : targetValid
                                     ? 'border-emerald-500/40 focus:border-emerald-400'
                                     : 'border-red-500/40 focus:border-red-400'
@@ -520,17 +520,17 @@ const ScanConfigModal = ({ open, onClose, onStarted, prefilledTarget }) => {
                             className={`text-left p-3 rounded border transition-colors ${
                                 active
                                     ? 'bg-cyan-500/10 border-cyan-500/40'
-                                    : 'bg-black/20 border-white/10 hover:border-white/20'
+                                    : 'bg-ink/5 border-ink/10 hover:border-ink/20'
                             }`}
                         >
                             <div className="flex items-center justify-between mb-1">
-                                <span className="text-white text-sm font-semibold uppercase">{p.label}</span>
+                                <span className="text-ink text-sm font-semibold uppercase">{p.label}</span>
                                 <span className="text-gray-500 text-[10px]">{p.duration}</span>
                             </div>
                             <p className="text-gray-400 text-xs">{p.blurb}</p>
                             <div className="mt-2 flex flex-wrap gap-1">
                                 {p.tools.map(t => (
-                                    <span key={t} className="text-[9px] px-1.5 py-0.5 rounded bg-white/5 text-gray-400 font-mono uppercase">
+                                    <span key={t} className="text-[9px] px-1.5 py-0.5 rounded bg-ink/5 text-gray-400 font-mono uppercase">
                                         {t}
                                     </span>
                                 ))}
@@ -541,11 +541,11 @@ const ScanConfigModal = ({ open, onClose, onStarted, prefilledTarget }) => {
             </div>
 
             {/* Advanced — collapsed by default */}
-            <div className="border border-white/10 rounded bg-black/20">
+            <div className="border border-ink/10 rounded bg-ink/5">
                 <button
                     type="button"
                     onClick={() => setAdvancedOpen(v => !v)}
-                    className="w-full flex items-center justify-between px-3 py-2 text-xs text-gray-300 hover:text-white"
+                    className="w-full flex items-center justify-between px-3 py-2 text-xs text-gray-300 hover:text-ink"
                 >
                     <span className="flex items-center gap-2">
                         <Sparkles size={12} className="text-cyan-400" />
@@ -558,7 +558,7 @@ const ScanConfigModal = ({ open, onClose, onStarted, prefilledTarget }) => {
                 </button>
 
                 {advancedOpen && (
-                    <div className="px-3 pb-3 space-y-3 border-t border-white/5">
+                    <div className="px-3 pb-3 space-y-3 border-t border-ink/5">
                         <div className="space-y-1 mt-2">
                             <span className="text-[10px] text-gray-500 uppercase tracking-wider">Tools</span>
                             <p className="text-[11px] text-gray-500">
@@ -572,14 +572,14 @@ const ScanConfigModal = ({ open, onClose, onStarted, prefilledTarget }) => {
                                         key={id}
                                         className={`flex items-start justify-between p-2 rounded border gap-3 ${
                                             available
-                                                ? 'bg-black/30 border-white/10 cursor-pointer hover:border-white/20'
-                                                : 'bg-black/40 border-white/5 opacity-50 cursor-not-allowed'
+                                                ? 'bg-ink/5 border-ink/10 cursor-pointer hover:border-ink/20'
+                                                : 'bg-ink/5 border-ink/5 opacity-50 cursor-not-allowed'
                                         }`}
                                     >
                                         <div className="flex items-start gap-2">
                                             <Icon size={14} className="text-cyan-400 mt-0.5" />
                                             <div>
-                                                <div className="text-white text-xs font-medium">{label}</div>
+                                                <div className="text-ink text-xs font-medium">{label}</div>
                                                 <div className="text-gray-500 text-[11px]">{desc}</div>
                                                 {!available && <div className="text-yellow-400 text-[10px] mt-0.5">Disabled in Settings</div>}
                                             </div>
@@ -598,12 +598,12 @@ const ScanConfigModal = ({ open, onClose, onStarted, prefilledTarget }) => {
 
                         <div className="space-y-1">
                             <span className="text-[10px] text-gray-500 uppercase tracking-wider">Post-scan actions</span>
-                            <label className="flex items-center justify-between p-2 rounded bg-black/30 border border-white/10">
-                                <span className="text-white text-xs flex items-center gap-2"><FileText size={12} /> Auto-generate PDF report</span>
+                            <label className="flex items-center justify-between p-2 rounded bg-ink/5 border border-ink/10">
+                                <span className="text-ink text-xs flex items-center gap-2"><FileText size={12} /> Auto-generate PDF report</span>
                                 <input type="checkbox" checked={autoReport} onChange={e => setAutoReport(e.target.checked)} className="accent-cyan-400 w-4 h-4" />
                             </label>
-                            <label className={`flex items-center justify-between p-2 rounded bg-black/30 border border-white/10 ${!cfg.siem_enabled ? 'opacity-50' : ''}`}>
-                                <span className="text-white text-xs flex items-center gap-2"><Activity size={12} /> Forward findings to SIEM</span>
+                            <label className={`flex items-center justify-between p-2 rounded bg-ink/5 border border-ink/10 ${!cfg.siem_enabled ? 'opacity-50' : ''}`}>
+                                <span className="text-ink text-xs flex items-center gap-2"><Activity size={12} /> Forward findings to SIEM</span>
                                 <input type="checkbox" checked={siemForward} disabled={!cfg.siem_enabled} onChange={e => setSiemForward(e.target.checked)} className="accent-cyan-400 w-4 h-4" />
                             </label>
                         </div>
@@ -633,7 +633,7 @@ const ScanConfigModal = ({ open, onClose, onStarted, prefilledTarget }) => {
                             } ${
                                 schedulePreset === p.id
                                     ? 'bg-cyan-500/10 border-cyan-500/40'
-                                    : 'bg-black/20 border-white/10 hover:border-white/20'
+                                    : 'bg-ink/5 border-ink/10 hover:border-ink/20'
                             }`}
                             title={isLocked ? 'Recurring schedules require admin role' : undefined}
                             onClick={(e) => {
@@ -654,7 +654,7 @@ const ScanConfigModal = ({ open, onClose, onStarted, prefilledTarget }) => {
                                 onChange={() => !isLocked && setSchedulePreset(p.id)}
                                 className="accent-cyan-400"
                             />
-                            <span className={`text-xs ${isLocked ? 'text-gray-500' : 'text-white'}`}>{p.label}</span>
+                            <span className={`text-xs ${isLocked ? 'text-gray-500' : 'text-ink'}`}>{p.label}</span>
                             {isLocked && <span className="text-[9px] uppercase tracking-widest text-gray-600 ml-2">admin</span>}
                             {p.cron && <span className="text-gray-500 text-[10px] font-mono ml-auto">{p.cron}</span>}
                         </label>
@@ -669,7 +669,7 @@ const ScanConfigModal = ({ open, onClose, onStarted, prefilledTarget }) => {
                         value={customCron}
                         onChange={(e) => setCustomCron(e.target.value)}
                         placeholder="*/30 * * * *  (every 30 minutes)"
-                        className="w-full bg-black/40 border border-white/10 rounded px-3 py-2 text-white text-sm font-mono focus:border-cyan-400 outline-none"
+                        className="w-full bg-ink/5 border border-ink/10 rounded px-3 py-2 text-ink text-sm font-mono focus:border-cyan-400 outline-none"
                     />
                     <FieldHint>Standard five-field cron. Validated by the backend scheduler.</FieldHint>
                 </div>
@@ -682,40 +682,40 @@ const ScanConfigModal = ({ open, onClose, onStarted, prefilledTarget }) => {
             <StepHeader stepId="review" />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div className="p-3 rounded border border-white/10 bg-black/30 space-y-2">
+                <div className="p-3 rounded border border-ink/10 bg-ink/5 space-y-2">
                     <div className="text-[10px] uppercase tracking-wider text-gray-500">Target</div>
-                    <div className="text-white text-sm font-mono break-all">{resolvedTargetDisplay || '—'}</div>
+                    <div className="text-ink text-sm font-mono break-all">{resolvedTargetDisplay || '—'}</div>
                 </div>
-                <div className="p-3 rounded border border-white/10 bg-black/30 space-y-2">
+                <div className="p-3 rounded border border-ink/10 bg-ink/5 space-y-2">
                     <div className="text-[10px] uppercase tracking-wider text-gray-500">Profile</div>
-                    <div className="text-white text-sm uppercase">{scanType}</div>
+                    <div className="text-ink text-sm uppercase">{scanType}</div>
                     <div className="flex flex-wrap gap-1">
                         {effectiveTools.map(t => (
-                            <span key={t} className="text-[10px] px-1.5 py-0.5 rounded bg-white/5 text-gray-300 font-mono uppercase">
+                            <span key={t} className="text-[10px] px-1.5 py-0.5 rounded bg-ink/5 text-gray-300 font-mono uppercase">
                                 {t}
                             </span>
                         ))}
                     </div>
                 </div>
-                <div className="p-3 rounded border border-white/10 bg-black/30 space-y-2">
+                <div className="p-3 rounded border border-ink/10 bg-ink/5 space-y-2">
                     <div className="text-[10px] uppercase tracking-wider text-gray-500">Schedule</div>
-                    <div className="text-white text-sm">
+                    <div className="text-ink text-sm">
                         {effectiveCron
                             ? <>Recurring: <span className="font-mono text-cyan-300">{effectiveCron}</span></>
                             : 'Run once, now.'}
                     </div>
                 </div>
-                <div className="p-3 rounded border border-white/10 bg-black/30 space-y-2">
+                <div className="p-3 rounded border border-ink/10 bg-ink/5 space-y-2">
                     <div className="text-[10px] uppercase tracking-wider text-gray-500">Post-scan</div>
-                    <div className="text-white text-xs space-y-0.5">
+                    <div className="text-ink text-xs space-y-0.5">
                         <div>PDF report: <span className={autoReport ? 'text-emerald-300' : 'text-gray-500'}>{autoReport ? 'yes' : 'no'}</span></div>
                         <div>SIEM forward: <span className={siemForward ? 'text-emerald-300' : 'text-gray-500'}>{siemForward ? 'yes' : 'no'}</span></div>
                     </div>
                 </div>
             </div>
 
-            <details className="rounded border border-white/10 bg-black/30">
-                <summary className="px-3 py-2 text-[11px] uppercase tracking-wider text-gray-400 cursor-pointer hover:text-white">
+            <details className="rounded border border-ink/10 bg-ink/5">
+                <summary className="px-3 py-2 text-[11px] uppercase tracking-wider text-gray-400 cursor-pointer hover:text-ink">
                     Exact request payload
                 </summary>
                 <pre className="px-3 pb-3 text-[11px] font-mono text-gray-300 whitespace-pre-wrap">
@@ -749,12 +749,12 @@ const ScanConfigModal = ({ open, onClose, onStarted, prefilledTarget }) => {
                 onClick={(e) => e.stopPropagation()}
                 className="glass-card w-full max-w-3xl max-h-[90vh] overflow-hidden flex flex-col">
                 {/* Header */}
-                <div className="flex items-center justify-between px-5 py-3 border-b border-white/5">
+                <div className="flex items-center justify-between px-5 py-3 border-b border-ink/5">
                     <div className="flex items-center gap-2">
                         <Activity className="text-cyan-400" size={18} />
-                        <h2 className="text-white text-sm font-semibold uppercase tracking-wider">New Scan</h2>
+                        <h2 className="text-ink text-sm font-semibold uppercase tracking-wider">New Scan</h2>
                     </div>
-                    <button onClick={onClose} className="p-1 rounded hover:bg-white/10 text-gray-400">
+                    <button onClick={onClose} className="p-1 rounded hover:bg-ink/10 text-gray-400">
                         <X size={16} />
                     </button>
                 </div>
@@ -769,7 +769,7 @@ const ScanConfigModal = ({ open, onClose, onStarted, prefilledTarget }) => {
                 </div>
 
                 {/* Footer */}
-                <div className="flex items-center justify-between px-5 py-3 border-t border-white/5">
+                <div className="flex items-center justify-between px-5 py-3 border-t border-ink/5">
                     <div className="text-gray-500 text-[11px] font-mono">
                         {scanType.toUpperCase()} · {effectiveTools.length} tool{effectiveTools.length !== 1 ? 's' : ''}
                         {effectiveCron && ` · scheduled`}
@@ -778,12 +778,12 @@ const ScanConfigModal = ({ open, onClose, onStarted, prefilledTarget }) => {
                         {activeStep !== 'target' && (
                             <button
                                 onClick={goBack}
-                                className="px-3 py-1.5 rounded bg-white/5 text-gray-300 text-xs hover:bg-white/10"
+                                className="px-3 py-1.5 rounded bg-ink/5 text-gray-300 text-xs hover:bg-ink/10"
                             >
                                 Back
                             </button>
                         )}
-                        <button onClick={onClose} className="px-3 py-1.5 rounded bg-white/5 text-gray-300 text-xs hover:bg-white/10">
+                        <button onClick={onClose} className="px-3 py-1.5 rounded bg-ink/5 text-gray-300 text-xs hover:bg-ink/10">
                             Cancel
                         </button>
                         {!isLastStep ? (

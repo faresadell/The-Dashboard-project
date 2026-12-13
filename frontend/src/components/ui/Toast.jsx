@@ -10,10 +10,10 @@ const ICONS = {
     info:    <Info className="h-4 w-4" />,
 };
 const COLORS = {
-    success: { bg:'rgba(52,211,153,0.1)',  border:'rgba(52,211,153,0.4)',  color:'#34d399' },
-    warning: { bg:'rgba(251,191,36,0.1)',  border:'rgba(251,191,36,0.4)',  color:'#fbbf24' },
-    error:   { bg:'rgba(244,63,94,0.12)',  border:'rgba(244,63,94,0.45)',  color:'#f43f5e' },
-    info:    { bg:'rgba(34,211,238,0.08)', border:'rgba(34,211,238,0.35)', color:'#22d3ee' },
+    success: { bg:'rgba(5,150,105,0.1)',  border:'rgba(5,150,105,0.4)',  color:'#059669' },
+    warning: { bg:'rgba(217,119,6,0.1)',  border:'rgba(217,119,6,0.4)',  color:'#D97706' },
+    error:   { bg:'rgba(225,29,72,0.12)',  border:'rgba(225,29,72,0.45)',  color:'#E11D48' },
+    info:    { bg:'rgba(79,70,229,0.08)', border:'rgba(79,70,229,0.35)', color:'#4F46E5' },
 };
 
 /**
@@ -44,7 +44,7 @@ export const Toast = ({ id, message, severity = 'info', autoClose = 4000, onClos
             }}
             whileTap={{ cursor: 'grabbing' }}
             className="flex items-center gap-3 px-4 py-3 rounded-xl shadow-2xl cursor-grab"
-            style={{ background: cfg.bg, border: `1px solid ${cfg.border}`, color: cfg.color, minWidth: 280, backdropFilter: 'blur(12px)' }}
+            style={{ background: `linear-gradient(${cfg.bg},${cfg.bg}), #fff`, border: `1px solid ${cfg.border}`, color: cfg.color, minWidth: 280, boxShadow: '0 8px 24px rgba(15,23,42,0.12)' }}
             role="alert"
         >
             <motion.span
@@ -55,7 +55,7 @@ export const Toast = ({ id, message, severity = 'info', autoClose = 4000, onClos
             >
                 {ICONS[severity]}
             </motion.span>
-            <p className="text-sm font-medium flex-1 leading-snug" style={{ color:'rgba(255,255,255,0.9)' }}>{message}</p>
+            <p className="text-sm font-medium flex-1 leading-snug" style={{ color:'rgba(15,23,42,0.9)' }}>{message}</p>
             <motion.button
                 onClick={() => onClose?.(id)}
                 whileHover={{ opacity: 1, scale: 1.15 }}

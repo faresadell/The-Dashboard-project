@@ -235,26 +235,26 @@ const ScanHistory = ({ refresh }) => {
                 </h3>
 
                 {/* target type-ahead */}
-                <label className="flex items-center gap-2 bg-black/40 border border-white/10 rounded px-2 py-1">
+                <label className="flex items-center gap-2 bg-ink/5 border border-ink/10 rounded px-2 py-1">
                     <Search className="h-3.5 w-3.5 text-gray-500" />
                     <input
                         type="text"
                         placeholder="Target…"
                         value={q}
                         onChange={(e) => { setQ(e.target.value); setPage(1); }}
-                        className="bg-transparent text-white text-xs outline-none w-40 font-mono placeholder:text-gray-600"
+                        className="bg-transparent text-ink text-xs outline-none w-40 font-mono placeholder:text-gray-600"
                     />
                 </label>
 
                 <select value={status}   onChange={(e) => { setStatus(e.target.value); setPage(1); }}
-                        className="bg-black/40 border border-white/10 rounded px-2 py-1 text-white text-xs">
+                        className="bg-ink/5 border border-ink/10 rounded px-2 py-1 text-ink text-xs">
                     {STATUS_OPTIONS.map(o =>
                         <option key={o || 'any-status'} value={o}>{o ? o[0].toUpperCase() + o.slice(1) : 'Any status'}</option>
                     )}
                 </select>
 
                 <select value={profile}  onChange={(e) => { setProfile(e.target.value); setPage(1); }}
-                        className="bg-black/40 border border-white/10 rounded px-2 py-1 text-white text-xs">
+                        className="bg-ink/5 border border-ink/10 rounded px-2 py-1 text-ink text-xs">
                     {PROFILE_OPTIONS.map(o =>
                         <option key={o || 'any-profile'} value={o}>{o ? o[0].toUpperCase() + o.slice(1) : 'Any profile'}</option>
                     )}
@@ -263,15 +263,15 @@ const ScanHistory = ({ refresh }) => {
                 <label className="flex items-center gap-1 text-xs text-gray-500">
                     <Calendar className="h-3.5 w-3.5" />
                     <input type="date" value={from} onChange={(e) => { setFrom(e.target.value); setPage(1); }}
-                           className="bg-black/40 border border-white/10 rounded px-2 py-1 text-white font-mono" />
+                           className="bg-ink/5 border border-ink/10 rounded px-2 py-1 text-ink font-mono" />
                     <span className="text-gray-600">→</span>
                     <input type="date" value={to}   onChange={(e) => { setTo(e.target.value); setPage(1); }}
-                           className="bg-black/40 border border-white/10 rounded px-2 py-1 text-white font-mono" />
+                           className="bg-ink/5 border border-ink/10 rounded px-2 py-1 text-ink font-mono" />
                 </label>
 
                 <button
                     onClick={() => setDensity(d => d === 'compact' ? 'comfortable' : 'compact')}
-                    className="text-xs px-2 py-1 rounded border border-white/10 text-gray-400 hover:text-white hover:border-white/20"
+                    className="text-xs px-2 py-1 rounded border border-ink/10 text-gray-400 hover:text-ink hover:border-ink/20"
                     title="Toggle row density"
                 >
                     {density === 'compact' ? 'Comfortable' : 'Compact'}
@@ -279,13 +279,13 @@ const ScanHistory = ({ refresh }) => {
 
                 {hasFilters && (
                     <button onClick={resetFilters}
-                        className="text-xs px-2 py-1 rounded border border-white/10 text-gray-400 hover:text-white inline-flex items-center gap-1">
+                        className="text-xs px-2 py-1 rounded border border-ink/10 text-gray-400 hover:text-ink inline-flex items-center gap-1">
                         <XIcon className="h-3 w-3" /> Clear
                     </button>
                 )}
 
                 <button onClick={fetchPage}
-                    className="text-xs px-2 py-1 rounded border border-white/10 text-gray-400 hover:text-white inline-flex items-center gap-1"
+                    className="text-xs px-2 py-1 rounded border border-ink/10 text-gray-400 hover:text-ink inline-flex items-center gap-1"
                     title="Refresh"
                 >
                     <RefreshCw className={`h-3 w-3 ${loading ? 'animate-spin' : ''}`} /> Refresh
@@ -366,7 +366,7 @@ const ScanHistory = ({ refresh }) => {
                                                 {relativeTime(scan.started_at)}
                                             </div>
                                         </td>
-                                        <td className={`${rowPadding} text-white truncate max-w-[240px]`}>
+                                        <td className={`${rowPadding} text-ink truncate max-w-[240px]`}>
                                             {scan.target_display || scan.target_url || 'Unknown'}
                                         </td>
                                         <td className={`${rowPadding} uppercase text-xs font-bold text-gray-400`}>
@@ -439,7 +439,7 @@ const ScanHistory = ({ refresh }) => {
                         <select
                             value={pageSize}
                             onChange={(e) => { setPageSize(parseInt(e.target.value, 10)); setPage(1); }}
-                            className="bg-black/40 border border-white/10 rounded px-1.5 py-0.5 text-white"
+                            className="bg-ink/5 border border-ink/10 rounded px-1.5 py-0.5 text-ink"
                         >
                             {[10, 25, 50, 100].map(n => <option key={n} value={n}>{n}</option>)}
                         </select>
@@ -447,12 +447,12 @@ const ScanHistory = ({ refresh }) => {
                     <button
                         disabled={page <= 1}
                         onClick={() => setPage(p => Math.max(1, p - 1))}
-                        className="px-2 py-1 rounded border border-white/10 disabled:opacity-40 hover:text-white"
+                        className="px-2 py-1 rounded border border-ink/10 disabled:opacity-40 hover:text-ink"
                     >Prev</button>
                     <button
                         disabled={page >= totalPages}
                         onClick={() => setPage(p => Math.min(totalPages, p + 1))}
-                        className="px-2 py-1 rounded border border-white/10 disabled:opacity-40 hover:text-white"
+                        className="px-2 py-1 rounded border border-ink/10 disabled:opacity-40 hover:text-ink"
                     >Next</button>
                 </div>
             </div>
@@ -472,7 +472,7 @@ const SortableTh = ({ label, col, sort, order, onClick, padding = 'px-6 py-4' })
     return (
         <th
             onClick={onClick}
-            className={`${padding} cursor-pointer select-none hover:text-white ${active ? 'text-white' : ''}`}
+            className={`${padding} cursor-pointer select-none hover:text-ink ${active ? 'text-ink' : ''}`}
             title={`Sort by ${label}`}
         >
             <span className="inline-flex items-center gap-1">
@@ -518,7 +518,7 @@ const RowDetail = ({ scan }) => {
             </div>
             <div>
                 <h4 className="text-gray-400 uppercase tracking-widest text-[10px] font-bold mb-2">Command Preview</h4>
-                <pre className="bg-black/60 border border-white/10 rounded p-2 text-[11px] text-green-300 overflow-x-auto leading-5">
+                <pre className="bg-black/60 border border-ink/10 rounded p-2 text-[11px] text-green-300 overflow-x-auto leading-5">
 {`POST /api/v1/scans/
 ${JSON.stringify({
     target_url: scan.target_url,

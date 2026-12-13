@@ -52,12 +52,12 @@ export default function LoginPage() {
     };
 
     return (
-        <div className="relative min-h-screen overflow-hidden text-white" style={{ background: '#060d12' }}>
+        <div className="relative min-h-screen overflow-hidden text-ink" style={{ background: '#060d12' }}>
             <AuroraBackground />
 
             <Link
                 to="/"
-                className="absolute top-6 left-6 z-30 flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 glass-pro hover:text-white transition-colors"
+                className="absolute top-6 left-6 z-30 flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-300 glass-pro hover:text-ink transition-colors"
             >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Home
@@ -71,7 +71,7 @@ export default function LoginPage() {
                     animate="animate"
                     className="hidden lg:flex flex-col justify-center px-16 xl:px-24"
                 >
-                    <motion.div variants={staggerItem} className="eyebrow mb-5">Orchestration Security Center</motion.div>
+                    <motion.div variants={staggerItem} className="eyebrow mb-5">Aegis</motion.div>
                     <motion.h1
                         variants={staggerItem}
                         className="font-semibold leading-[1.1] tracking-tight"
@@ -90,8 +90,8 @@ export default function LoginPage() {
                                     <Icon className="h-5 w-5 text-cyber-accent" />
                                 </span>
                                 <span>
-                                    <span className="block font-semibold text-white">{title}</span>
-                                    <span className="block text-sm text-white/55">{text}</span>
+                                    <span className="block font-semibold text-ink">{title}</span>
+                                    <span className="block text-sm text-ink/55">{text}</span>
                                 </span>
                             </motion.li>
                         ))}
@@ -115,12 +115,12 @@ export default function LoginPage() {
                             <div className="flex flex-col items-center mb-8">
                                 <div
                                     className="grid place-items-center w-12 h-12 rounded-lg mb-5"
-                                    style={{ background: 'rgba(34,211,238,0.12)', border: '1px solid rgba(34,211,238,0.3)' }}
+                                    style={{ background: 'rgba(79,70,229,0.12)', border: '1px solid rgba(79,70,229,0.3)' }}
                                 >
                                     <Shield className="w-6 h-6 text-cyan-300" />
                                 </div>
                                 <h2 className="text-2xl font-semibold tracking-tight">Sign in</h2>
-                                <p className="mt-1.5 text-sm text-white/55">Use your OSC account to continue</p>
+                                <p className="mt-1.5 text-sm text-ink/55">Use your Aegis account to continue</p>
                             </div>
 
                             <AnimatePresence>
@@ -142,11 +142,11 @@ export default function LoginPage() {
 
                             <form onSubmit={handleSubmit} className="space-y-5" noValidate={false}>
                                 <div>
-                                    <label htmlFor="login-user" className="block text-xs font-semibold text-white/70 mb-2">
+                                    <label htmlFor="login-user" className="block text-xs font-semibold text-ink/70 mb-2">
                                         Username or email
                                     </label>
                                     <div className="relative">
-                                        <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/35 pointer-events-none" />
+                                        <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink/35 pointer-events-none" />
                                         <input
                                             id="login-user"
                                             type="text"
@@ -162,11 +162,11 @@ export default function LoginPage() {
                                 </div>
 
                                 <div>
-                                    <label htmlFor="login-pass" className="block text-xs font-semibold text-white/70 mb-2">
+                                    <label htmlFor="login-pass" className="block text-xs font-semibold text-ink/70 mb-2">
                                         Password
                                     </label>
                                     <div className="relative">
-                                        <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/35 pointer-events-none" />
+                                        <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink/35 pointer-events-none" />
                                         <input
                                             id="login-pass"
                                             type={showPw ? 'text' : 'password'}
@@ -182,7 +182,7 @@ export default function LoginPage() {
                                             type="button"
                                             onClick={() => setShowPw(v => !v)}
                                             aria-label={showPw ? 'Hide password' : 'Show password'}
-                                            className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-white/40 hover:text-cyan-300 hover:bg-white/5 transition-colors"
+                                            className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-ink/40 hover:text-cyan-300 hover:bg-ink/5 transition-colors"
                                         >
                                             {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                                         </button>
@@ -221,10 +221,10 @@ export default function LoginPage() {
                                 </motion.button>
                             </form>
 
-                            <div className="mt-7 pt-6 border-t border-white/[0.07] text-center">
-                                <p className="text-sm text-white/55">
+                            <div className="mt-7 pt-6 border-t border-ink/[0.07] text-center">
+                                <p className="text-sm text-ink/55">
                                     Need an account?{' '}
-                                    <Link to="/signup" className="font-semibold text-cyber-accent hover:text-white transition-colors">
+                                    <Link to="/signup" className="font-semibold text-cyber-accent hover:text-ink transition-colors">
                                         Create one
                                     </Link>
                                 </p>
@@ -232,10 +232,10 @@ export default function LoginPage() {
                         </motion.div>
 
                         <motion.div variants={staggerItem} className="mt-6 text-center space-y-1">
-                            <p className="text-[11px] uppercase tracking-[0.25em] text-white/40 font-semibold">
+                            <p className="text-[11px] uppercase tracking-[0.25em] text-ink/40 font-semibold">
                                 Authorized personnel only
                             </p>
-                            <p className="text-[11px] text-white/30 font-mono">
+                            <p className="text-[11px] text-ink/30 font-mono">
                                 All actions are logged and monitored
                             </p>
                         </motion.div>

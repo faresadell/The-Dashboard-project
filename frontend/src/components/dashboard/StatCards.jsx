@@ -7,10 +7,10 @@ import { stagger } from '../../lib/motion';
 import SpotlightCard from '../ui/SpotlightCard';
 
 const SEV_COLORS = {
-    CRITICAL: '#f43f5e',
-    HIGH:     '#fb923c',
-    MEDIUM:   '#fbbf24',
-    LOW:      '#22d3ee',
+    CRITICAL: '#E11D48',
+    HIGH:     '#EA580C',
+    MEDIUM:   '#D97706',
+    LOW:      '#4F46E5',
     INFO:     '#888888',
 };
 
@@ -25,7 +25,7 @@ const SLA_WINDOWS_HOURS = {
 };
 
 // "#rrggbb" -> "r,g,b" so the spotlight can tint itself per-card
-const hexToRgb = (hex = '#22d3ee') => {
+const hexToRgb = (hex = '#4F46E5') => {
     const h = hex.replace('#', '');
     const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16);
     return Number.isNaN(n) ? '34,211,238' : `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
@@ -61,7 +61,7 @@ const KPICard = ({ title, value, sub, icon, color, bar, barSegments, pulse, badg
             </div>
 
             {bar !== undefined && (
-                <div className="h-1 w-full rounded-full overflow-hidden bg-white/[0.06]">
+                <div className="h-1 w-full rounded-full overflow-hidden bg-ink/[0.06]">
                     {barSegments ? (
                         <div className="flex h-full gap-px">
                             {barSegments.map(({ pct, c }, i) =>
@@ -134,11 +134,11 @@ const StatCards = ({ latestScan, isScanning }) => {
 
     // Engine status
     let engineStatus = 'IDLE', engineColor = '#64748b';
-    if (isScanning)                                { engineStatus = 'RUN';  engineColor = '#22d3ee'; }
-    else if (latestScan?.status === 'completed')   { engineStatus = 'OK';   engineColor = '#34d399'; }
-    else if (latestScan?.status === 'failed')      { engineStatus = 'FAIL'; engineColor = '#f43f5e'; }
+    if (isScanning)                                { engineStatus = 'RUN';  engineColor = '#4F46E5'; }
+    else if (latestScan?.status === 'completed')   { engineStatus = 'OK';   engineColor = '#059669'; }
+    else if (latestScan?.status === 'failed')      { engineStatus = 'FAIL'; engineColor = '#E11D48'; }
 
-    const slaColor = overdueCount > 0 ? '#f43f5e' : '#34d399';
+    const slaColor = overdueCount > 0 ? '#E11D48' : '#059669';
 
     return (
         <motion.div
@@ -152,7 +152,7 @@ const StatCards = ({ latestScan, isScanning }) => {
                 value={healthScore}
                 sub="/ 100"
                 icon={<ShieldCheck />}
-                color="#34d399"
+                color="#059669"
                 bar={healthScore}
             />
             <KPICard
@@ -160,7 +160,7 @@ const StatCards = ({ latestScan, isScanning }) => {
                 value={vulnCount}
                 sub="Found"
                 icon={<Bug />}
-                color={vulnCount === 0 ? '#34d399' : vulnCount > 5 ? '#f43f5e' : '#fbbf24'}
+                color={vulnCount === 0 ? '#059669' : vulnCount > 5 ? '#E11D48' : '#D97706'}
                 bar={vulnCount > 0 ? 100 : 0}
                 barSegments={sevSegments}
             />
@@ -169,7 +169,7 @@ const StatCards = ({ latestScan, isScanning }) => {
                 value={inProgressCount}
                 sub={inProgressCount === 1 ? 'Being fixed' : 'Being fixed'}
                 icon={<Wrench />}
-                color={inProgressCount > 0 ? '#a78bfa' : '#374151'}
+                color={inProgressCount > 0 ? '#7C3AED' : '#CBD5E1'}
                 bar={inProgressCount > 0 ? 100 : 0}
             />
             <KPICard
@@ -187,7 +187,7 @@ const StatCards = ({ latestScan, isScanning }) => {
                 value={assetCount}
                 sub="Hosts"
                 icon={<Monitor />}
-                color="#22d3ee"
+                color="#4F46E5"
                 bar={Math.min(assetCount * 5, 100)}
             />
             <KPICard

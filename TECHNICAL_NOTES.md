@@ -1,4 +1,4 @@
-# TECHNICAL_NOTES — Orchestration Security Center
+# TECHNICAL_NOTES — Aegis
 
 Technical reference for the platform: architectural decisions, API contracts, data model, environment variables, security posture, integrations, performance, and known limitations.
 

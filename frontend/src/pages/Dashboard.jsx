@@ -219,7 +219,7 @@ const Dashboard = () => {
                 className="flex flex-wrap items-end justify-between gap-3 mb-6"
             >
                 <div>
-                                        <h1 className="page-title text-2xl text-white leading-tight">
+                                        <h1 className="page-title text-2xl text-ink leading-tight">
                         Security Operations
                     </h1>
                     <p className="mt-2 text-sm text-gray-400">
@@ -231,12 +231,12 @@ const Dashboard = () => {
                     role="status"
                     className="px-4 py-2 rounded-full flex items-center gap-2.5 text-[11px] font-bold tracking-wider"
                     style={{
-                        background: isScanning ? 'rgba(34,211,238,0.08)' : 'rgba(52,211,153,0.08)',
-                        border:     isScanning ? '1px solid rgba(34,211,238,0.3)' : '1px solid rgba(52,211,153,0.25)',
-                        color:      isScanning ? '#67e8f9' : '#6ee7b7',
+                        background: isScanning ? 'rgba(79,70,229,0.08)' : 'rgba(5,150,105,0.08)',
+                        border:     isScanning ? '1px solid rgba(79,70,229,0.3)' : '1px solid rgba(5,150,105,0.25)',
+                        color:      isScanning ? '#67e8f9' : '#10B981',
                     }}
                 >
-                    <span className="live-dot" style={isScanning ? { background: '#22d3ee' } : undefined} />
+                    <span className="live-dot" style={isScanning ? { background: '#4F46E5' } : undefined} />
                     {isScanning ? 'Scan in progress' : 'Monitoring'}
                 </div>
             </motion.div>

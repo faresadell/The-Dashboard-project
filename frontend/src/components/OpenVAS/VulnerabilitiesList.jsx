@@ -70,14 +70,14 @@ const VulnerabilitiesList = ({ taskId, scanId }) => {
                                     <AlertTriangle className="h-5 w-5" />
                                 </div>
                                 <div>
-                                    <h4 className="text-white font-bold text-sm">{vuln.name}</h4>
+                                    <h4 className="text-ink font-bold text-sm">{vuln.name}</h4>
                                     <p className="text-gray-400 text-xs">{vuln.host} • {vuln.severity}</p>
                                 </div>
                             </div>
                             {expandedFull === index ? <ChevronUp className="h-4 w-4 text-gray-500" /> : <ChevronDown className="h-4 w-4 text-gray-500" />}
                         </div>
                         {expandedFull === index && (
-                            <div className="px-4 pb-4 border-t border-white/5 bg-black/20">
+                            <div className="px-4 pb-4 border-t border-ink/5 bg-ink/5">
                                 <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div>
                                         <h5 className="text-cyber-neon text-xs uppercase font-bold mb-1">Description</h5>
@@ -113,7 +113,7 @@ const VulnerabilitiesList = ({ taskId, scanId }) => {
                                 <AlertTriangle className="h-5 w-5" />
                             </div>
                             <div>
-                                <h4 className="text-white font-bold text-sm">{vuln.name}</h4>
+                                <h4 className="text-ink font-bold text-sm">{vuln.name}</h4>
                                 <p className="text-gray-400 text-xs">{vuln.host} • {vuln.severity}</p>
                             </div>
                         </div>
@@ -121,7 +121,7 @@ const VulnerabilitiesList = ({ taskId, scanId }) => {
                     </div>
 
                     {expandedFull === index && (
-                        <div className="px-4 pb-4 border-t border-white/5 bg-black/20">
+                        <div className="px-4 pb-4 border-t border-ink/5 bg-ink/5">
                             <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <h5 className="text-cyber-neon text-xs uppercase font-bold mb-1">Description</h5>

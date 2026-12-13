@@ -340,11 +340,11 @@ async def lifespan(app: FastAPI):
 
     # ── 2. Start Redis → WebSocket event bridge ───────────────────────────────
     _redis_listener_task = asyncio.create_task(redis_event_listener())
-    logger.info("Orchestration Security Center API started.")
+    logger.info("Aegis API started.")
     yield
     if _redis_listener_task and not _redis_listener_task.done():
         _redis_listener_task.cancel()
-    logger.info("Orchestration Security Center API shutting down.")
+    logger.info("Aegis API shutting down.")
 
 
 
@@ -493,4 +493,4 @@ async def websocket_endpoint(websocket: WebSocket):
 # ── Root ──────────────────────────────────────────────────────────────────────
 @app.get("/", tags=["System"])
 def read_root():
-    return {"message": "Orchestration Security Center — SME Cyber Exposure Dashboard API", "version": "2.0.0"}
+    return {"message": "Aegis — SME Cyber Exposure Dashboard API", "version": "2.0.0"}

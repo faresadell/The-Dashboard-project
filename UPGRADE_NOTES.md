@@ -1,4 +1,4 @@
-# OSC — Design & Backend Upgrade Notes
+# Aegis — Design & Backend Upgrade Notes
 
 ## 1. Build fix (important)
 `frontend/src/lib/motion.js` was imported by 14 files but **never committed** —

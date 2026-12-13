@@ -1,5 +1,5 @@
 """
-Living Lab Log Shipper — Orchestration Security Center
+Living Lab Log Shipper — Aegis
 Reads structured JSON events from the traffic generator's log file and
 ships them to Elasticsearch in Wazuh-compatible format.
 

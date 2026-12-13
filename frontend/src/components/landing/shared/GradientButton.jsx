@@ -12,11 +12,11 @@ const SIZES = {
 
 const VARIANTS = {
     primary:
-        'text-[#04202a] bg-cyan-400 hover:bg-cyan-300',
+        'text-[#FFFFFF] bg-cyan-400 hover:bg-cyan-300',
     secondary:
-        'text-white/90 bg-white/[0.04] border border-white/15 hover:border-cyan-400/60 hover:text-cyan-300',
+        'text-ink/90 bg-ink/[0.04] border border-ink/15 hover:border-cyan-400/60 hover:text-cyan-300',
     ghost:
-        'text-white/80 hover:text-cyber-accent',
+        'text-ink/80 hover:text-cyber-accent',
 };
 
 export default function GradientButton({

@@ -1,4 +1,4 @@
-# Orchestration Security Center — FYP Figures
+# Aegis — FYP Figures
 
 > All figures are rendered as Mermaid.js code blocks for native rendering in Markdown-compatible environments (GitHub, GitLab, VS Code, Obsidian).
 > Visual style: minimalist, professional, consistent with IEEE/ACM academic standards.
@@ -468,7 +468,7 @@ flowchart LR
     ANALYST["<b>ANALYST</b><br/>(scans + vuln triage)"]
     ADMIN["<b>ADMIN</b><br/>(full + user mgmt)"]
 
-    SYSTEM(["<b>Orchestration Security Center<br/>Platform</b>"])
+    SYSTEM(["<b>Aegis<br/>Platform</b>"])
 
     NMAP_E["<b>Nmap</b>"]
     NUCLEI_E["<b>Nuclei v3.3.8</b>"]
@@ -521,7 +521,7 @@ flowchart LR
     style SUBF_E fill:#374151,stroke:#6b7280,color:#e0e0e0
 ```
 
-**Figure 3.5:** *Data Flow Diagram — Level 0 (Context) — The Orchestration Security Center represented as a single process interacting with three role-based human actors (VIEWER, ANALYST, ADMIN) and seven external tool/service entities. The VIEWER role consumes dashboard data and audit logs read-only; ANALYST initiates scans, updates vulnerability status, and downloads signed reports; ADMIN additionally performs target/user CRUD and reviews the audit trail. External integrations include Nmap (port scanning), Nuclei v3.3.8 (template-driven attack), OpenVAS/GVM (optional deep vuln scan), Google Gemini 2.0 Flash (LLM validation + advisory text via redacted prompts), Wazuh 4.7.2 (optional SIEM forwarding), n8n (optional SOAR webhooks), and Subfinder (EASM via DiscoveryAgent).*
+**Figure 3.5:** *Data Flow Diagram — Level 0 (Context) — The Aegis represented as a single process interacting with three role-based human actors (VIEWER, ANALYST, ADMIN) and seven external tool/service entities. The VIEWER role consumes dashboard data and audit logs read-only; ANALYST initiates scans, updates vulnerability status, and downloads signed reports; ADMIN additionally performs target/user CRUD and reviews the audit trail. External integrations include Nmap (port scanning), Nuclei v3.3.8 (template-driven attack), OpenVAS/GVM (optional deep vuln scan), Google Gemini 2.0 Flash (LLM validation + advisory text via redacted prompts), Wazuh 4.7.2 (optional SIEM forwarding), n8n (optional SOAR webhooks), and Subfinder (EASM via DiscoveryAgent).*
 
 > **Updated 2026-05-24:** Split the single "SME Administrator" actor into three RBAC roles (VIEWER, ANALYST, ADMIN) to match `UserRole` enum. Added Subfinder (DiscoveryAgent) and n8n SOAR as external entities. Annotated LLM prompts as "redacted" (via `llm_guard.py`). Marked Wazuh, OpenVAS, and n8n with the optional flag tied to environment-variable feature toggles (`SIEM_ENABLED`, `OPENVAS_ENABLED`, `SOAR_ENABLED`).
 
@@ -533,7 +533,7 @@ flowchart LR
 flowchart TB
     ADMIN["<b>ADMIN / ANALYST / VIEWER</b>"]
 
-    subgraph System["<b>Orchestration Security Center — Internal Processes</b>"]
+    subgraph System["<b>Aegis — Internal Processes</b>"]
         P0["<b>P0</b><br/>Auth / JWT / RBAC<br/>(security.py)"]
         P1["<b>P1</b><br/>Target & User<br/>Management"]
         P2["<b>P2</b><br/>Scan<br/>Orchestration<br/>(Celery)"]
@@ -639,7 +639,7 @@ flowchart LR
     ANALYST_A["<b>ANALYST</b>"]
     ADMIN_A["<b>ADMIN</b>"]
 
-    subgraph UseCases["<b>Orchestration Security Center — System Boundary</b>"]
+    subgraph UseCases["<b>Aegis — System Boundary</b>"]
         UC1["UC1: Login / Logout<br/><i>JWT, bcrypt, force-rotate</i>"]
         UC2["UC2: View Dashboard<br/><i>KPIs · Health · Trends</i>"]
         UC3["UC3: Monitor Scan Progress<br/><i>Real-time via /ws/events</i>"]

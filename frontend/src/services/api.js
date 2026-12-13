@@ -100,7 +100,7 @@ export const targetService = {
 
 export const pentesterService = {
     /**
-     * OSC API Service
+     * Aegis API Service
      * Handles all communication with the backend
      */
     startAIScan: (targetId, config = {}) => api.post('/scans/ai', {

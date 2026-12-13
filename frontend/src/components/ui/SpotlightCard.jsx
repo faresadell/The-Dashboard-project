@@ -16,7 +16,7 @@ const SpotlightCard = ({
     lift,   // eslint-disable-line no-unused-vars
     ...rest
 }) => (
-    <Tag variants={variants} className={`glass-pro hover:border-white/20 ${className}`} {...rest}>
+    <Tag variants={variants} className={`glass-pro hover:border-ink/20 ${className}`} {...rest}>
         {children}
     </Tag>
 );

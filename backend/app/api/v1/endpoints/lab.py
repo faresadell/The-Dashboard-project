@@ -1,5 +1,5 @@
 """
-Living Lab API Endpoints — Orchestration Security Center
+Living Lab API Endpoints — Aegis
 Manage, monitor, and interact with the SME simulation lab.
 """
 

@@ -4,19 +4,19 @@ import { Terminal, Brain, Shield, AlertTriangle, Bug, Info, CheckCircle } from '
 
 // ── Log level / agent colour map ─────────────────────────────────────────────
 const AGENT_META = {
-    recon:    { icon: <Shield    className="h-3 w-3" />, color: '#22d3ee' },
-    attack:   { icon: <AlertTriangle className="h-3 w-3" />, color: '#fb923c' },
-    validate: { icon: <Brain     className="h-3 w-3" />, color: '#a78bfa' },
-    report:   { icon: <CheckCircle  className="h-3 w-3" />, color: '#34d399' },
-    vuln:     { icon: <Bug       className="h-3 w-3" />, color: '#f43f5e' },
-    system:   { icon: <Info      className="h-3 w-3" />, color: '#4b5563' },
+    recon:    { icon: <Shield    className="h-3 w-3" />, color: '#4F46E5' },
+    attack:   { icon: <AlertTriangle className="h-3 w-3" />, color: '#EA580C' },
+    validate: { icon: <Brain     className="h-3 w-3" />, color: '#7C3AED' },
+    report:   { icon: <CheckCircle  className="h-3 w-3" />, color: '#059669' },
+    vuln:     { icon: <Bug       className="h-3 w-3" />, color: '#E11D48' },
+    system:   { icon: <Info      className="h-3 w-3" />, color: '#64748B' },
 };
 
 const LEVEL_COLORS = {
-    error: '#f43f5e',
-    warn:  '#fbbf24',
-    info:  '#22d3ee',
-    debug: '#4b5563',
+    error: '#E11D48',
+    warn:  '#D97706',
+    info:  '#4F46E5',
+    debug: '#64748B',
 };
 
 function resolveAgent(msg = '') {
@@ -53,20 +53,20 @@ const LogRow = ({ index, style, data }) => {
     return (
         <div
             style={style}
-            className="px-3 py-1.5 flex items-start gap-2.5 border-b border-white/[0.02] hover:bg-white/[0.02] transition-colors"
+            className="px-3 py-1.5 flex items-start gap-2.5 border-b border-ink/[0.02] hover:bg-ink/[0.02] transition-colors"
         >
             <div className="mt-0.5 flex-shrink-0" style={{ color: meta.color }}>
                 {meta.icon}
             </div>
             <div className="flex-grow min-w-0 flex items-baseline gap-2">
                 {time && (
-                    <span className="text-[9px] font-mono flex-shrink-0" style={{ color: '#374151' }}>
+                    <span className="text-[9px] font-mono flex-shrink-0" style={{ color: '#CBD5E1' }}>
                         {time}
                     </span>
                 )}
                 <span
                     className="text-[10px] font-mono break-all leading-relaxed"
-                    style={{ color: level === 'info' ? '#9ca3af' : color }}
+                    style={{ color: level === 'info' ? '#64748B' : color }}
                 >
                     {msg}
                 </span>
@@ -96,8 +96,8 @@ const OrchestrationFeed = ({ logs = [] }) => {
     return (
         <div ref={containerRef} className="glass-card flex flex-col h-full overflow-hidden">
             {/* Header */}
-            <div className="px-4 py-2.5 border-b border-white/[0.05] flex items-center justify-between flex-shrink-0">
-                <h3 className="text-[10px] font-black text-white uppercase tracking-widest flex items-center gap-2">
+            <div className="px-4 py-2.5 border-b border-ink/[0.05] flex items-center justify-between flex-shrink-0">
+                <h3 className="text-[10px] font-black text-ink uppercase tracking-widest flex items-center gap-2">
                     <Terminal className="h-3.5 w-3.5 text-cyan-400" />
                     Orchestration Log
                 </h3>

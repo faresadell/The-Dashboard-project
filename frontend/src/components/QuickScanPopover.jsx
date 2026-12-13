@@ -7,10 +7,10 @@ import { scanService, targetService } from '../services/api';
 import ScanConfigModal from './dashboard/ScanConfigModal';
 import { useActionGuard } from '../hooks/useActionGuard';
 
-const BG       = '#0b1623';
-const BORDER   = '#1e2d3d';
-const TEXT_DIM = '#4a5a6a';
-const TEXT_MID = '#6a7a8a';
+const BG       = '#FFFFFF';
+const BORDER   = '#E2E8F0';
+const TEXT_DIM = '#64748B';
+const TEXT_MID = '#64748B';
 
 export default function QuickScanPopover({ isScanning, onScanStarted }) {
     const [open, setOpen] = useState(false);
@@ -125,8 +125,8 @@ export default function QuickScanPopover({ isScanning, onScanStarted }) {
                     onClick={() => !isScanning && setOpen((p) => !p)}
                     disabled={isScanning}
                     style={isScanning
-                        ? { background: '#0d2030', border: '1px solid #1a4055', color: '#00cccc', cursor: 'not-allowed', padding: '6px 16px', borderRadius: 12, fontSize: 11, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', display: 'flex', alignItems: 'center', gap: 8 }
-                        : { background: '#00e5e5', color: '#0a1520', padding: '6px 16px', borderRadius: 12, fontSize: 11, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', border: 'none' }
+                        ? { background: '#EEF0F7', border: '1px solid #C7D2FE', color: '#4338CA', cursor: 'not-allowed', padding: '6px 16px', borderRadius: 12, fontSize: 11, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', display: 'flex', alignItems: 'center', gap: 8 }
+                        : { background: '#4F46E5', color: '#FFFFFF', padding: '6px 16px', borderRadius: 12, fontSize: 11, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', border: 'none' }
                     }
                 >
                     <Zap size={14} />
@@ -148,8 +148,8 @@ export default function QuickScanPopover({ isScanning, onScanStarted }) {
                     >
                         {/* Header */}
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12, paddingBottom: 10, borderBottom: `1px solid ${BORDER}` }}>
-                            <Zap size={13} color="#00cccc" />
-                            <span style={{ fontSize: 10, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.2em', color: '#e8f0f8' }}>Confirm Scan</span>
+                            <Zap size={13} color="#4338CA" />
+                            <span style={{ fontSize: 10, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.2em', color: '#0F172A' }}>Confirm Scan</span>
                         </div>
 
                         {targetsLoading && (
@@ -167,7 +167,7 @@ export default function QuickScanPopover({ isScanning, onScanStarted }) {
                                 <p style={{ color: TEXT_MID, fontSize: 11, marginBottom: 12 }}>Add a target before running a scan.</p>
                                 <button
                                     onClick={() => { setOpen(false); window.dispatchEvent(new CustomEvent('dashboard:navigate', { detail: { tab: 'operations', sub: 'targets' } })); }}
-                                    style={{ width: '100%', padding: '7px 12px', borderRadius: 8, background: '#00e5e5', color: '#0a1520', fontSize: 10, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', border: 'none', cursor: 'pointer' }}
+                                    style={{ width: '100%', padding: '7px 12px', borderRadius: 8, background: '#4F46E5', color: '#FFFFFF', fontSize: 10, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', border: 'none', cursor: 'pointer' }}
                                 >
                                     Add a target
                                 </button>
@@ -180,7 +180,7 @@ export default function QuickScanPopover({ isScanning, onScanStarted }) {
                                     <div>
                                         <p style={labelStyle}>Target</p>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                                            <span style={{ fontSize: 10, fontFamily: 'monospace', padding: '2px 8px', borderRadius: 6, background: '#0d2535', color: '#66ddee', border: `1px solid #1a4055`, maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                            <span style={{ fontSize: 10, fontFamily: 'monospace', padding: '2px 8px', borderRadius: 6, background: '#FFFFFF', color: '#6366F1', border: `1px solid #C7D2FE`, maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                                 {primaryTarget.name || primaryTarget.base_url}
                                             </span>
                                             {targets.length > 1 && (
@@ -191,12 +191,12 @@ export default function QuickScanPopover({ isScanning, onScanStarted }) {
                                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                                         <div>
                                             <p style={labelStyle}>Profile</p>
-                                            <p style={{ fontSize: 11, color: '#e8f0f8', fontWeight: 600, margin: 0 }}>Quick</p>
+                                            <p style={{ fontSize: 11, color: '#0F172A', fontWeight: 600, margin: 0 }}>Quick</p>
                                             <p style={{ fontSize: 9, color: TEXT_MID, margin: 0 }}>nmap top-1000 ports</p>
                                         </div>
                                         <div>
                                             <p style={labelStyle}>ETA</p>
-                                            <p style={{ fontSize: 11, color: '#e8f0f8', fontWeight: 600, margin: 0 }}>~2 min</p>
+                                            <p style={{ fontSize: 11, color: '#0F172A', fontWeight: 600, margin: 0 }}>~2 min</p>
                                         </div>
                                     </div>
                                 </div>
@@ -208,7 +208,7 @@ export default function QuickScanPopover({ isScanning, onScanStarted }) {
                                         onClick={handleRun}
                                         disabled={submitting || readOnly}
                                         title={readOnly ? 'admin / analyst only' : undefined}
-                                        style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '7px 12px', borderRadius: 8, background: '#00e5e5', color: '#0a1520', fontSize: 10, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', border: 'none', cursor: (submitting || readOnly) ? 'not-allowed' : 'pointer', opacity: (submitting || readOnly) ? 0.4 : 1 }}
+                                        style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '7px 12px', borderRadius: 8, background: '#4F46E5', color: '#FFFFFF', fontSize: 10, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', border: 'none', cursor: (submitting || readOnly) ? 'not-allowed' : 'pointer', opacity: (submitting || readOnly) ? 0.4 : 1 }}
                                     >
                                         {submitting ? <Loader2 size={13} className="animate-spin" /> : <><Zap size={13} /> Run</>}
                                     </button>
@@ -216,13 +216,13 @@ export default function QuickScanPopover({ isScanning, onScanStarted }) {
                                         onClick={handleConfigure}
                                         disabled={submitting || readOnly}
                                         title={readOnly ? 'admin / analyst only' : 'Open the full scan configuration modal (C)'}
-                                        style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 12px', borderRadius: 8, background: '#0d2535', color: '#66ddee', border: `1px solid #1a4055`, fontSize: 10, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', cursor: (submitting || readOnly) ? 'not-allowed' : 'pointer', opacity: (submitting || readOnly) ? 0.4 : 1 }}
+                                        style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '7px 12px', borderRadius: 8, background: '#FFFFFF', color: '#6366F1', border: `1px solid #C7D2FE`, fontSize: 10, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em', cursor: (submitting || readOnly) ? 'not-allowed' : 'pointer', opacity: (submitting || readOnly) ? 0.4 : 1 }}
                                     >
                                         <Settings size={12} /> Configure
                                     </button>
                                 </div>
                                 {readOnly && (
-                                    <p style={{ fontSize: 9, color: '#fbbf24', textTransform: 'uppercase', letterSpacing: '0.15em', marginTop: 8, textAlign: 'center', fontWeight: 700 }}>
+                                    <p style={{ fontSize: 9, color: '#D97706', textTransform: 'uppercase', letterSpacing: '0.15em', marginTop: 8, textAlign: 'center', fontWeight: 700 }}>
                                         admin / analyst only
                                     </p>
                                 )}

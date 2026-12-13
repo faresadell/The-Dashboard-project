@@ -6,11 +6,11 @@ import { dashboardService } from '../../services/api';
 import { backdrop as backdropV, drawerRight } from '../../lib/motion';
 
 const SEV_COLOR = {
-    critical: '#f43f5e',
-    high:     '#fb923c',
-    medium:   '#fbbf24',
+    critical: '#E11D48',
+    high:     '#EA580C',
+    medium:   '#D97706',
     low:      '#00aaff',
-    info:     '#94a3b8',
+    info:     '#64748B',
 };
 
 const sevColor = (sev) => SEV_COLOR[(sev || 'info').toLowerCase()] || SEV_COLOR.info;
@@ -49,7 +49,7 @@ export default function RiskBreakdownDrawer({ scanId, vulnCount = null, onClose 
     // the bars fill 0–100% relative to the largest contributor.
     const maxContribution = Math.max(0.0001, ...breakdown.map(b => b.contribution || 0));
 
-    const scoreColor = score >= 80 ? '#f43f5e' : score >= 60 ? '#fb923c' : score >= 30 ? '#fbbf24' : '#34d399';
+    const scoreColor = score >= 80 ? '#E11D48' : score >= 60 ? '#EA580C' : score >= 30 ? '#D97706' : '#059669';
 
     return (
         <AnimatePresence>
@@ -83,25 +83,25 @@ export default function RiskBreakdownDrawer({ scanId, vulnCount = null, onClose 
                 onDragEnd={(_, info) => { if (info.offset.x > 120 || info.velocity.x > 600) onClose?.(); }}
                 className="fixed right-0 top-0 bottom-0 z-50 flex flex-col w-full max-w-[480px]"
                 style={{
-                    background: 'linear-gradient(180deg, rgba(15,30,40,0.98), rgba(10,20,28,0.99))',
-                    borderLeft: '1px solid rgba(34,211,238,0.15)',
+                    background: '#FFFFFF',
+                    borderLeft: '1px solid rgba(79,70,229,0.15)',
                     boxShadow: '-12px 0 40px rgba(0,0,0,0.6)',
                 }}
             >
                 {/* Header */}
-                <div className="px-5 py-4 border-b border-white/5 shrink-0">
+                <div className="px-5 py-4 border-b border-ink/5 shrink-0">
                     <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                             <p className="text-[8px] font-black uppercase tracking-[0.3em] text-gray-600 mb-1">
                                 Risk Breakdown
                             </p>
-                            <h2 className="text-sm font-mono text-white truncate" title={scanId}>
+                            <h2 className="text-sm font-mono text-ink truncate" title={scanId}>
                                 {scanId}
                             </h2>
                         </div>
                         <button
                             onClick={onClose}
-                            className="p-1.5 rounded hover:bg-white/10 text-gray-400 hover:text-white shrink-0"
+                            className="p-1.5 rounded hover:bg-ink/10 text-gray-400 hover:text-ink shrink-0"
                             aria-label="Close"
                         >
                             <X className="h-4 w-4" />
@@ -173,7 +173,7 @@ export default function RiskBreakdownDrawer({ scanId, vulnCount = null, onClose 
                     )}
 
                     {!isLoading && !error && breakdown.length > 0 && (
-                        <ul className="divide-y divide-white/5">
+                        <ul className="divide-y divide-ink/5">
                             {[...breakdown]
                                 .sort((a, b) => (b.contribution || 0) - (a.contribution || 0))
                                 .map((item, idx) => {
@@ -203,7 +203,7 @@ export default function RiskBreakdownDrawer({ scanId, vulnCount = null, onClose 
                                             </div>
 
                                             {/* Bar — width proportional to share of the largest contributor */}
-                                            <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden mb-2">
+                                            <div className="h-1 w-full bg-ink/5 rounded-full overflow-hidden mb-2">
                                                 <div
                                                     className="h-full rounded-full transition-all duration-500"
                                                     style={{ width: `${pct}%`, background: c }}
@@ -240,7 +240,7 @@ export default function RiskBreakdownDrawer({ scanId, vulnCount = null, onClose 
                 </div>
 
                 {/* Footer */}
-                <div className="px-5 py-3 border-t border-white/5 shrink-0 flex items-center justify-between">
+                <div className="px-5 py-3 border-t border-ink/5 shrink-0 flex items-center justify-between">
                     <span className="text-[9px] text-gray-600 font-mono">
                         UnifiedRiskEngine · CVSSv3 environmental
                     </span>

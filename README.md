@@ -1,4 +1,4 @@
-# Orchestration Security Center
+# Aegis
 
 > A deterministic cybersecurity orchestration dashboard for Small and Medium Enterprises (SMEs).
 > Codename: **Found 404** — Final Year Project, Helwan Institute of Technology.
@@ -30,7 +30,7 @@
 
 ## What is this?
 
-**Orchestration Security Center** is a unified web dashboard that automatically chains multiple open-source security tools (Nmap, Nuclei, OpenVAS) through a **4-stage deterministic pipeline**, scores risk in **business terms (0–100)**, and presents findings with **AI-assisted remediation guidance**.
+**Aegis** is a unified web dashboard that automatically chains multiple open-source security tools (Nmap, Nuclei, OpenVAS) through a **4-stage deterministic pipeline**, scores risk in **business terms (0–100)**, and presents findings with **AI-assisted remediation guidance**.
 
 It is designed for SMEs that lack a dedicated Security Operations Center (SOC) and cannot afford enterprise SIEM/SOAR licenses.
 

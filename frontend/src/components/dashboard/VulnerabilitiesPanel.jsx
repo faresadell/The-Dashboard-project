@@ -423,7 +423,7 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                             )}
                         </span>
                     </div>
-                    <div className="flex h-2.5 rounded-full overflow-hidden gap-0.5 bg-white/5">
+                    <div className="flex h-2.5 rounded-full overflow-hidden gap-0.5 bg-ink/5">
                         {SEV_ORDER.map((sev, i) => {
                             const pct = ((sevCounts[sev] || 0) / total) * 100;
                             if (pct === 0) return null;
@@ -448,13 +448,13 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                                     title={active ? 'Clear severity filter' : `Show only ${sev}`}
                                     className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border transition-all hover:-translate-y-px"
                                     style={{
-                                        borderColor: active ? `rgba(${SEV_GLOW[sev]},0.7)` : 'rgba(255,255,255,0.08)',
-                                        background: active ? `rgba(${SEV_GLOW[sev]},0.15)` : 'rgba(255,255,255,0.03)',
+                                        borderColor: active ? `rgba(${SEV_GLOW[sev]},0.7)` : 'rgba(15,23,42,0.08)',
+                                        background: active ? `rgba(${SEV_GLOW[sev]},0.15)` : 'rgba(15,23,42,0.03)',
                                     }}
                                 >
                                     <span className={`h-2 w-2 rounded-full ${SEV_COLORS_BAR[sev]}`} />
                                     <span className="text-[11px] font-mono text-gray-300 capitalize">{sev}</span>
-                                    <span className="text-[11px] font-mono font-bold text-white">{sevCounts[sev]}</span>
+                                    <span className="text-[11px] font-mono font-bold text-ink">{sevCounts[sev]}</span>
                                 </button>
                             );
                         })}
@@ -465,14 +465,14 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
             <div className="flex gap-3 items-center flex-wrap">
                 <Filter className="h-4 w-4 text-gray-500 shrink-0" />
                 {/* Search */}
-                <div className="flex items-center gap-2 bg-black/40 border border-white/10 rounded-lg px-3 py-1.5 focus-within:border-cyber-accent/40 transition-all">
+                <div className="flex items-center gap-2 bg-ink/5 border border-ink/10 rounded-lg px-3 py-1.5 focus-within:border-cyber-accent/40 transition-all">
                     <Search className="h-3.5 w-3.5 text-gray-500" />
                     <input
                         type="text"
                         placeholder="Search CVE, type, URL..."
                         value={search}
                         onChange={e => setSearch(e.target.value)}
-                        className="bg-transparent text-white text-xs outline-none placeholder:text-gray-600 w-40 font-mono"
+                        className="bg-transparent text-ink text-xs outline-none placeholder:text-gray-600 w-40 font-mono"
                     />
                 </div>
                 {/* Phase 6.3: minimum-severity threshold (default medium). */}
@@ -481,7 +481,7 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                     <select
                         value={minSeverity}
                         onChange={(e) => setMinSeverity(e.target.value)}
-                        className="px-2 py-1 bg-black/40 border border-white/10 rounded text-white text-xs"
+                        className="px-2 py-1 bg-ink/5 border border-ink/10 rounded text-ink text-xs"
                     >
                         <option value="">All</option>
                         <option value="low">Low+</option>
@@ -507,7 +507,7 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                 <select
                     value={filter.severity}
                     onChange={(e) => setFilter({ ...filter, severity: e.target.value })}
-                    className="px-3 py-2 bg-black/40 border border-white/10 rounded-lg text-white text-xs focus:outline-none focus:border-cyber-accent/40 transition-colors"
+                    className="px-3 py-2 bg-ink/5 border border-ink/10 rounded-lg text-ink text-xs focus:outline-none focus:border-cyber-accent/40 transition-colors"
                 >
                     <option value="">All Severities</option>
                     <option value="critical">Critical</option>
@@ -518,7 +518,7 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                 <select
                     value={filter.status}
                     onChange={(e) => setFilter({ ...filter, status: e.target.value })}
-                    className="px-3 py-2 bg-black/40 border border-white/10 rounded-lg text-white text-xs focus:outline-none focus:border-cyber-accent/40 transition-colors"
+                    className="px-3 py-2 bg-ink/5 border border-ink/10 rounded-lg text-ink text-xs focus:outline-none focus:border-cyber-accent/40 transition-colors"
                 >
                     <option value="">All Statuses</option>
                     <option value="open">Open</option>
@@ -532,7 +532,7 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                     {savedViews.length > 0 && (
                         <button
                             onClick={() => { setShowViewsMenu(m => !m); setShowSaveInput(false); }}
-                            className="flex items-center gap-1 px-2 py-1 rounded text-[9px] font-bold uppercase tracking-wider border border-white/10 bg-black/30 text-gray-400 hover:text-white hover:border-white/20 transition-colors"
+                            className="flex items-center gap-1 px-2 py-1 rounded text-[9px] font-bold uppercase tracking-wider border border-ink/10 bg-ink/5 text-gray-400 hover:text-ink hover:border-ink/20 transition-colors"
                             title="Saved views"
                         >
                             <Bookmark className="h-3 w-3" />
@@ -545,7 +545,7 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                     {!showSaveInput && (
                         <button
                             onClick={() => { setShowSaveInput(true); setShowViewsMenu(false); }}
-                            className="flex items-center gap-1 px-2 py-1 rounded text-[9px] font-bold uppercase tracking-wider border border-dashed border-white/10 text-gray-600 hover:text-cyan-400 hover:border-cyan-400/30 transition-colors"
+                            className="flex items-center gap-1 px-2 py-1 rounded text-[9px] font-bold uppercase tracking-wider border border-dashed border-ink/10 text-gray-600 hover:text-cyan-400 hover:border-cyan-400/30 transition-colors"
                             title="Save current filter as a view"
                         >
                             <Bookmark className="h-3 w-3" />
@@ -573,7 +573,7 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                                         setShowSaveInput(false);
                                     }
                                 }}
-                                className="bg-black/40 border border-cyan-400/30 rounded px-2 py-1 text-[11px] text-white outline-none placeholder:text-gray-600 w-28 font-mono"
+                                className="bg-ink/5 border border-cyan-400/30 rounded px-2 py-1 text-[11px] text-ink outline-none placeholder:text-gray-600 w-28 font-mono"
                             />
                             <button
                                 onClick={() => {
@@ -589,7 +589,7 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                             </button>
                             <button
                                 onClick={() => { setSavingViewName(''); setShowSaveInput(false); }}
-                                className="text-[9px] px-1.5 py-1 rounded text-gray-600 hover:text-white transition-colors"
+                                className="text-[9px] px-1.5 py-1 rounded text-gray-600 hover:text-ink transition-colors"
                             >
                                 ✕
                             </button>
@@ -599,8 +599,8 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                     {/* Views dropdown menu */}
                     {showViewsMenu && savedViews.length > 0 && (
                         <div
-                            className="absolute top-full left-0 mt-1 z-50 min-w-[180px] rounded-lg border border-white/10 shadow-2xl overflow-hidden"
-                            style={{ background: 'linear-gradient(180deg, rgba(15,30,40,0.98), rgba(10,20,28,0.99))' }}
+                            className="absolute top-full left-0 mt-1 z-50 min-w-[180px] rounded-lg border border-ink/10 shadow-2xl overflow-hidden"
+                            style={{ background: '#FFFFFF' }}
                         >
                             <p className="text-[8px] font-black uppercase tracking-[0.3em] text-gray-600 px-3 pt-2.5 pb-1">
                                 Pinned Views
@@ -608,14 +608,14 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                             {savedViews.map(v => (
                                 <div
                                     key={v.name}
-                                    className="flex items-center gap-2 px-3 py-2 hover:bg-white/5 group"
+                                    className="flex items-center gap-2 px-3 py-2 hover:bg-ink/5 group"
                                 >
                                     <button
                                         onClick={() => {
                                             applyViewPayload(v.payload);
                                             setShowViewsMenu(false);
                                         }}
-                                        className="flex-1 text-left text-xs text-gray-300 hover:text-white font-mono truncate"
+                                        className="flex-1 text-left text-xs text-gray-300 hover:text-ink font-mono truncate"
                                         title={`Load: ${v.name}`}
                                     >
                                         {v.name}
@@ -639,7 +639,7 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                     <select
                         value={sortField}
                         onChange={(e) => setSortField(e.target.value)}
-                        className="px-2 py-1 bg-black/40 border border-white/10 rounded text-cyber-accent text-[10px] font-bold uppercase focus:outline-none focus:border-cyber-accent/40 transition-colors cursor-pointer"
+                        className="px-2 py-1 bg-ink/5 border border-ink/10 rounded text-cyber-accent text-[10px] font-bold uppercase focus:outline-none focus:border-cyber-accent/40 transition-colors cursor-pointer"
                         title="Sort findings by"
                     >
                         <option value="severity">Severity</option>
@@ -648,7 +648,7 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                     </select>
                     <button
                         onClick={() => setSortDir(d => d === 'asc' ? 'desc' : 'asc')}
-                        className="flex items-center justify-center w-7 h-7 rounded border border-white/10 bg-black/40 text-cyber-accent hover:border-cyber-accent/40 transition-colors"
+                        className="flex items-center justify-center w-7 h-7 rounded border border-ink/10 bg-ink/5 text-cyber-accent hover:border-cyber-accent/40 transition-colors"
                         title={sortDir === 'asc' ? 'Ascending — click to flip' : 'Descending — click to flip'}
                     >
                         {sortDir === 'asc' ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
@@ -662,25 +662,25 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
             {/* ── Bulk action toolbar ──────────────────────────────────── */}
             {selectedIds.size > 0 && (
                 <div className="sticky top-0 z-20 flex items-center gap-2 flex-wrap px-4 py-2.5 rounded-xl border border-cyan-400/20 backdrop-blur-md"
-                    style={{ background: 'rgba(34,211,238,0.05)' }}>
+                    style={{ background: 'rgba(79,70,229,0.05)' }}>
                     <span className="text-xs font-black text-cyan-400 tabular-nums shrink-0">
                         {selectedIds.size} selected
                     </span>
                     <button
                         onClick={selectAll}
-                        className="text-[9px] font-bold uppercase tracking-wider text-gray-400 hover:text-white transition-colors px-2 py-1 rounded hover:bg-white/10"
+                        className="text-[9px] font-bold uppercase tracking-wider text-gray-400 hover:text-ink transition-colors px-2 py-1 rounded hover:bg-ink/10"
                     >
                         All ({displayed.length})
                     </button>
                     <button
                         onClick={clearSelection}
-                        className="p-1 rounded text-gray-600 hover:text-white hover:bg-white/10 transition-colors"
+                        className="p-1 rounded text-gray-600 hover:text-ink hover:bg-ink/10 transition-colors"
                         title="Clear selection"
                     >
                         <XIcon className="h-3 w-3" />
                     </button>
 
-                    <div className="w-px h-4 bg-white/10 shrink-0" />
+                    <div className="w-px h-4 bg-ink/10 shrink-0" />
 
                     {/* Status change */}
                     <select
@@ -688,7 +688,7 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                         defaultValue=""
                         title={readOnly ? 'admin / analyst only' : undefined}
                         onChange={(e) => { if (e.target.value) { bulkUpdate(e.target.value); e.target.value = ''; } }}
-                        className="px-2 py-1 bg-black/40 border border-white/10 rounded text-xs text-white focus:outline-none focus:border-cyan-400/40 disabled:opacity-40 disabled:cursor-not-allowed"
+                        className="px-2 py-1 bg-ink/5 border border-ink/10 rounded text-xs text-ink focus:outline-none focus:border-cyan-400/40 disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                         <option value="" disabled>{readOnly ? 'admin / analyst only' : 'Change status…'}</option>
                         <option value="open">Open</option>
@@ -707,13 +707,13 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                         <span className="text-[9px] text-gray-600 uppercase font-black tracking-widest mr-1">Export:</span>
                         <button
                             onClick={() => exportSelected('csv')}
-                            className="flex items-center gap-1 px-2 py-1 rounded text-[9px] font-bold uppercase tracking-wider border border-white/10 text-gray-400 hover:text-cyan-300 hover:border-cyan-400/30 transition-colors"
+                            className="flex items-center gap-1 px-2 py-1 rounded text-[9px] font-bold uppercase tracking-wider border border-ink/10 text-gray-400 hover:text-cyan-300 hover:border-cyan-400/30 transition-colors"
                         >
                             <Download className="h-2.5 w-2.5" /> CSV
                         </button>
                         <button
                             onClick={() => exportSelected('json')}
-                            className="flex items-center gap-1 px-2 py-1 rounded text-[9px] font-bold uppercase tracking-wider border border-white/10 text-gray-400 hover:text-cyan-300 hover:border-cyan-400/30 transition-colors"
+                            className="flex items-center gap-1 px-2 py-1 rounded text-[9px] font-bold uppercase tracking-wider border border-ink/10 text-gray-400 hover:text-cyan-300 hover:border-cyan-400/30 transition-colors"
                         >
                             <Download className="h-2.5 w-2.5" /> JSON
                         </button>
@@ -775,7 +775,7 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                             <div className="flex-1 min-w-0">
                                 <div className="flex items-center gap-2 mb-1 flex-wrap">
                                     {getStatusIcon(vuln.status)}
-                                    <h4 className="text-white font-semibold truncate">
+                                    <h4 className="text-ink font-semibold truncate">
                                         {vuln.title || vuln.type || (vuln.host ? `${vuln.type || 'Issue'} — ${vuln.host}${vuln.port ? ':' + vuln.port : ''}` : 'Unknown Vulnerability')}
                                     </h4>
                                     {isNew && (
@@ -788,7 +788,7 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                                     )}
                                     {dupCount > 1 && groupDups && (
                                         <span
-                                            className="text-[9px] px-1.5 py-0.5 rounded bg-white/5 text-gray-300 border border-white/10 font-mono"
+                                            className="text-[9px] px-1.5 py-0.5 rounded bg-ink/5 text-gray-300 border border-ink/10 font-mono"
                                             title={`${dupCount} observations of the same finding`}
                                         >
                                             ×{dupCount}
@@ -834,9 +834,9 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                                     {vuln.confidence_score != null && (
                                         <div className="flex items-center gap-1.5">
                                             <span className="text-gray-500 text-[9px] font-black uppercase tracking-widest">Confidence</span>
-                                            <div className="w-[80px] h-1 bg-white/5 rounded-full overflow-hidden">
+                                            <div className="w-[80px] h-1 bg-ink/5 rounded-full overflow-hidden">
                                                 <div
-                                                    className="h-full bg-gradient-to-r from-cyber-neon to-cyber-vibrant shadow-[0_0_8px_rgba(34,211,238,0.5)]"
+                                                    className="h-full bg-gradient-to-r from-cyber-neon to-cyber-vibrant shadow-[0_0_8px_rgba(79,70,229,0.5)]"
                                                     style={{ width: `${vuln.confidence_score * 100}%` }}
                                                 />
                                             </div>
@@ -895,7 +895,7 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                                             console.error('Status update failed:', err);
                                         }
                                     }}
-                                    className="text-xs px-2 py-1 rounded bg-gray-800 border border-gray-600 text-white w-full"
+                                    className="text-xs px-2 py-1 rounded bg-gray-800 border border-gray-600 text-ink w-full"
                                 >
                                     <option value="open">Open</option>
                                     <option value="in_progress">In Progress</option>
@@ -983,7 +983,7 @@ const VulnerabilitiesPanel = ({ scanId = null, refresh = 0 }) => {
                                     <button
                                         onClick={seedAndRefresh}
                                         disabled={seeding}
-                                        className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white/5 border border-cyan-400/30 text-cyan-400 text-xs font-black uppercase tracking-wider hover:bg-cyan-400/10 transition-colors disabled:opacity-50"
+                                        className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-ink/5 border border-cyan-400/30 text-cyan-400 text-xs font-black uppercase tracking-wider hover:bg-cyan-400/10 transition-colors disabled:opacity-50"
                                     >
                                         {seeding && <Loader2 className="h-3 w-3 animate-spin" />}
                                         Seed lab demo data

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Orchestration Security Center — Cybersecurity Analysis and Response   DEPI Round 5 2026</title>
+<title>Aegis — Cybersecurity Analysis and Response   DEPI Round 5 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
 /* ============================================================
-   Orchestration Security Center —
+   Aegis —
    Tokens verbatim from frontend/tailwind.config.js
    ============================================================ */
 :root{
@@ -366,7 +366,7 @@ table.t td.score{color:var(--neon);font-weight:600}
 <body>
 
 <div class="chrome">
-  <div class="brand"><span class="blob"></span><span>OSC · HITU FYP 2025–2026</span></div>
+  <div class="brand"><span class="blob"></span><span>Aegis · HITU FYP 2025–2026</span></div>
   <div class="hint">S · script &nbsp; T · timer &nbsp; F · fullscreen &nbsp; B · blank &nbsp; ← → · navigate</div>
   <div class="secbar" id="secbar"></div>
   <div class="counter">
@@ -1808,7 +1808,7 @@ do: slack + scan</div>
     </div>
   </div>
   <div class="glass anim delay-7" style="margin-top:18px;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px">
-    <p style="font-size:13.5px;color:#cfe9ec">We also run our own platform <strong style="color:#fff">against itself</strong> in CI — the OSC scans the OSC. Self-application is the strongest correctness test.</p>
+    <p style="font-size:13.5px;color:#cfe9ec">We also run our own platform <strong style="color:#fff">against itself</strong> in CI — the Aegis scans the Aegis. Self-application is the strongest correctness test.</p>
     <span class="tag s">CI self-scan green</span>
   </div>
 </section>
@@ -1987,7 +1987,7 @@ const TEAM = {
 
 const SCRIPTS = [
   /* 0 · 1.1 Title — Mohamed Mahmoud Ibrahim */
-  "Good morning. I am Mohamed Mahmoud Ibrahim, speaking on behalf of our five-engineer team, led by Mohamed Ezzat Ahmed, presenting our final year project, the Orchestration Security Center.\n\nThis is an AI-driven dynamic application security testing — or DAST — platform, built specifically for small and medium businesses. Over the next twenty-five minutes, every member of my team will walk you through the part of the system they personally built. We will close with five minutes for your questions.",
+  "Good morning. I am Mohamed Mahmoud Ibrahim, speaking on behalf of our five-engineer team, led by Mohamed Ezzat Ahmed, presenting our final year project, the Aegis.\n\nThis is an AI-driven dynamic application security testing — or DAST — platform, built specifically for small and medium businesses. Over the next twenty-five minutes, every member of my team will walk you through the part of the system they personally built. We will close with five minutes for your questions.",
 
   /* 1 · 1.2 Team grid — Mohamed Mahmoud Ibrahim */
   "Here is our team. Five engineers, each owning a different layer of the platform — from frontend architecture and visualization, to orchestration engineering, AI integration, SIEM monitoring, and end-to-end testing.\n\nAs we move through the deck, the presenter for each slide is named in the chip at the top right. You will always know who built what you are seeing — and you can direct your questions accordingly during Q&A.",
@@ -2107,7 +2107,7 @@ const SCRIPTS = [
   "The optional SIEM and SOAR layer is three more containers.\n\nWazuh four-point-seven-point-two is the SIEM agent and manager — it watches host logs and emits alerts on brute-force attempts, file-integrity drift, and rootkit indicators. Elasticsearch eight-point-eleven-point-one stores those alerts, indexed by timestamp and agent name. The Unified Inbox queries Elasticsearch for the SIEM stream.\n\nN8N is our SOAR — it consumes Elasticsearch events and orchestrates response workflows. Example: if a brute-force is detected, n8n sends a Slack alert and triggers an automatic rescan.\n\nCritically, every one of these containers is feature-flagged. If you do not start them, the platform degrades gracefully — the Unified Inbox just shows zero SIEM events instead of crashing. That is what makes the SIEM truly optional.",
 
   /* 36 · 6.8 Security posture — Fares Adel Atta Ahmed */
-  "We hold the platform itself to the same bar we hold the targets.\n\nAuthentication: JWT with bcrypt password hashing and refresh-token rotation. Secrets: Fernet symmetric encryption for stored target credentials, keys in environment variables, never committed.\n\nAuthorization: a per-target scope allowlist, so a misconfigured scan cannot scan something outside the agreed perimeter. LLM safety: token budget per user, request rate limit, prompt-injection-aware input sanitization.\n\nContainer hygiene: non-root user inside every container, read-only root filesystem where possible, minimal base images, pinned versions.\n\nAnd in CI, we run the platform against itself — the OSC scans the OSC. Self-application is the strongest correctness test we have.",
+  "We hold the platform itself to the same bar we hold the targets.\n\nAuthentication: JWT with bcrypt password hashing and refresh-token rotation. Secrets: Fernet symmetric encryption for stored target credentials, keys in environment variables, never committed.\n\nAuthorization: a per-target scope allowlist, so a misconfigured scan cannot scan something outside the agreed perimeter. LLM safety: token budget per user, request rate limit, prompt-injection-aware input sanitization.\n\nContainer hygiene: non-root user inside every container, read-only root filesystem where possible, minimal base images, pinned versions.\n\nAnd in CI, we run the platform against itself — the Aegis scans the Aegis. Self-application is the strongest correctness test we have.",
 
   /* 37 · Divider → 7 */
   "We close now with what is shipped, what is next, and what we learned.",

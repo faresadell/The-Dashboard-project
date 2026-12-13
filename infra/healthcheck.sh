@@ -23,7 +23,7 @@ check() {
     fi
 }
 
-echo "Orchestration Security Center — health check"
+echo "Aegis — health check"
 echo "--------------------------------------------"
 
 check "Backend /health"        'curl -fsS http://localhost:8000/health'

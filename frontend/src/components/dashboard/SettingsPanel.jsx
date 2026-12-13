@@ -48,10 +48,10 @@ const Toggle = ({ checked, onChange, disabled }) => (
 
 // ── Section header ───────────────────────────────────────────────────────────
 const SectionTitle = ({ icon: Icon, title, subtitle }) => (
-    <div className="flex items-center gap-3 mb-4 pb-2 border-b border-white/5">
+    <div className="flex items-center gap-3 mb-4 pb-2 border-b border-ink/5">
         <Icon className="text-cyan-400" size={18} />
         <div>
-            <h3 className="text-white font-semibold text-sm uppercase tracking-wider">{title}</h3>
+            <h3 className="text-ink font-semibold text-sm uppercase tracking-wider">{title}</h3>
             {subtitle && <p className="text-gray-500 text-xs">{subtitle}</p>}
         </div>
     </div>
@@ -65,11 +65,11 @@ const ToolToggles = ({ flags, onToggle, busy }) => {
             <SectionTitle icon={SettingsIcon} title="Tool Toggles" subtitle="Enable or disable scan tools and integrations at runtime" />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {TOOL_TOGGLES.map(({ key, label, icon: Icon, desc }) => (
-                    <div key={key} className="flex items-center justify-between p-3 rounded bg-black/20 border border-white/5">
+                    <div key={key} className="flex items-center justify-between p-3 rounded bg-ink/5 border border-ink/5">
                         <div className="flex items-center gap-3">
                             <Icon size={16} className="text-cyan-400" />
                             <div>
-                                <div className="text-white text-sm font-medium">{label}</div>
+                                <div className="text-ink text-sm font-medium">{label}</div>
                                 <div className="text-gray-500 text-xs">{desc}</div>
                             </div>
                         </div>
@@ -107,7 +107,7 @@ const ScanDefaults = ({ flags, onUpdate }) => {
                         value={daily}
                         onChange={(e) => setDaily(Number(e.target.value))}
                         onBlur={() => onUpdate('LLM_DAILY_TOKEN_BUDGET', daily)}
-                        className="bg-black/40 border border-white/10 rounded px-3 py-2 text-white text-sm focus:border-cyan-400 outline-none"
+                        className="bg-ink/5 border border-ink/10 rounded px-3 py-2 text-ink text-sm focus:border-cyan-400 outline-none"
                     />
                 </label>
                 <label className="flex flex-col gap-1">
@@ -117,7 +117,7 @@ const ScanDefaults = ({ flags, onUpdate }) => {
                         value={perScan}
                         onChange={(e) => setPerScan(Number(e.target.value))}
                         onBlur={() => onUpdate('LLM_PER_SCAN_TOKEN_BUDGET', perScan)}
-                        className="bg-black/40 border border-white/10 rounded px-3 py-2 text-white text-sm focus:border-cyan-400 outline-none"
+                        className="bg-ink/5 border border-ink/10 rounded px-3 py-2 text-ink text-sm focus:border-cyan-400 outline-none"
                     />
                 </label>
             </div>
@@ -147,25 +147,25 @@ const LabControls = ({ flags, onUpdate }) => {
         <div className="glass-card p-4">
             <SectionTitle icon={FlaskConical} title="Lab Environment Controls" subtitle="Living lab container lifecycle" />
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
-                <div className="p-3 rounded bg-black/20 border border-white/5">
+                <div className="p-3 rounded bg-ink/5 border border-ink/5">
                     <div className="text-xs text-gray-400 uppercase tracking-wider">Containers</div>
                     <div className="text-2xl font-bold text-cyan-400">
                         {running}
                         <span className="text-xs text-gray-500 ml-1.5 font-medium uppercase tracking-wider">Running</span>
                     </div>
                 </div>
-                <div className="p-3 rounded bg-black/20 border border-white/5">
+                <div className="p-3 rounded bg-ink/5 border border-ink/5">
                     <div className="text-xs text-gray-400 uppercase tracking-wider">Overall</div>
                     <div className={`text-lg font-mono ${status?.overall_status === 'healthy' ? 'text-green-400' : 'text-yellow-400'}`}>
                         {(status?.overall_status || 'unknown').toUpperCase()}
                     </div>
                 </div>
-                <label className="p-3 rounded bg-black/20 border border-white/5 flex flex-col">
+                <label className="p-3 rounded bg-ink/5 border border-ink/5 flex flex-col">
                     <span className="text-xs text-gray-400 uppercase tracking-wider">Traffic Intensity</span>
                     <select
                         value={intensity}
                         onChange={(e) => onUpdate('LAB_TRAFFIC_INTENSITY', e.target.value)}
-                        className="bg-black/40 border border-white/10 rounded px-2 py-1 mt-1 text-white text-sm focus:border-cyan-400 outline-none"
+                        className="bg-ink/5 border border-ink/10 rounded px-2 py-1 mt-1 text-ink text-sm focus:border-cyan-400 outline-none"
                     >
                         <option value="low">low</option>
                         <option value="medium">medium</option>
@@ -184,7 +184,7 @@ const LabControls = ({ flags, onUpdate }) => {
                 <button
                     onClick={() => refetch()}
                     disabled={isFetching}
-                    className="px-3 py-1.5 rounded bg-white/5 border border-white/10 text-gray-300 text-xs flex items-center gap-1.5 hover:bg-white/10 disabled:opacity-50"
+                    className="px-3 py-1.5 rounded bg-ink/5 border border-ink/10 text-gray-300 text-xs flex items-center gap-1.5 hover:bg-ink/10 disabled:opacity-50"
                 >
                     <RefreshCw size={12} className={isFetching ? 'animate-spin' : ''} /> Refresh Status
                 </button>
@@ -210,18 +210,18 @@ const IntegrationStatus = () => {
 
     return (
         <div className="glass-card p-4">
-            <div className="flex items-center justify-between mb-4 pb-2 border-b border-white/5">
+            <div className="flex items-center justify-between mb-4 pb-2 border-b border-ink/5">
                 <div className="flex items-center gap-3">
                     <Database className="text-cyan-400" size={18} />
                     <div>
-                        <h3 className="text-white font-semibold text-sm uppercase tracking-wider">Integration Health</h3>
+                        <h3 className="text-ink font-semibold text-sm uppercase tracking-wider">Integration Health</h3>
                         <p className="text-gray-500 text-xs">Live reachability probe of every configured service</p>
                     </div>
                 </div>
                 <button
                     onClick={() => refetch()}
                     disabled={isFetching}
-                    className="p-1.5 rounded hover:bg-white/10 disabled:opacity-50"
+                    className="p-1.5 rounded hover:bg-ink/10 disabled:opacity-50"
                 >
                     <RefreshCw size={14} className={`text-gray-400 ${isFetching ? 'animate-spin' : ''}`} />
                 </button>
@@ -233,7 +233,7 @@ const IntegrationStatus = () => {
                     return (
                         <div key={name} className={`flex items-center justify-between p-2.5 rounded ${style.bg} border ${style.border}`}>
                             <div>
-                                <div className="text-white text-sm font-mono uppercase">{name}</div>
+                                <div className="text-ink text-sm font-mono uppercase">{name}</div>
                                 <div className="text-gray-400 text-xs truncate max-w-xs">{info.detail}</div>
                             </div>
                             <div className={`flex items-center gap-1.5 text-[10px] font-bold ${style.color}`}>
@@ -261,11 +261,11 @@ const ReadOnlyConfig = ({ config }) => (
                 const configKey = key.toLowerCase();
                 const enabled = config[configKey] ?? false;
                 return (
-                    <div key={key} className="flex items-center justify-between p-3 rounded bg-black/20 border border-white/5">
+                    <div key={key} className="flex items-center justify-between p-3 rounded bg-ink/5 border border-ink/5">
                         <div className="flex items-center gap-3">
                             <Icon size={16} className={enabled ? 'text-cyan-400' : 'text-gray-600'} />
                             <div>
-                                <div className={`text-sm font-medium ${enabled ? 'text-white' : 'text-gray-500'}`}>{label}</div>
+                                <div className={`text-sm font-medium ${enabled ? 'text-ink' : 'text-gray-500'}`}>{label}</div>
                                 <div className="text-gray-500 text-xs">{desc}</div>
                             </div>
                         </div>
@@ -280,9 +280,9 @@ const ReadOnlyConfig = ({ config }) => (
                 );
             })}
         </div>
-        <div className="mt-3 p-3 rounded bg-black/20 border border-white/5">
+        <div className="mt-3 p-3 rounded bg-ink/5 border border-ink/5">
             <div className="text-xs text-gray-400 uppercase tracking-wider mb-1">Version</div>
-            <div className="text-white text-sm font-mono">{config.version || 'unknown'}</div>
+            <div className="text-ink text-sm font-mono">{config.version || 'unknown'}</div>
         </div>
     </div>
 );

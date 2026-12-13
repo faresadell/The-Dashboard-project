@@ -252,14 +252,14 @@ export default function CommandPalette() {
                 onClick={(e) => e.stopPropagation()}
                 className="w-full max-w-2xl rounded-xl overflow-hidden flex flex-col"
                 style={{
-                    background: 'linear-gradient(135deg, rgba(15,30,40,0.98), rgba(10,20,28,0.99))',
-                    border: '1px solid rgba(34,211,238,0.2)',
-                    boxShadow: '0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(34,211,238,0.05)',
+                    background: '#FFFFFF',
+                    border: '1px solid rgba(79,70,229,0.2)',
+                    boxShadow: '0 24px 60px rgba(15,23,42,0.22)',
                     maxHeight: '70vh',
                 }}
             >
                 {/* Input */}
-                <div className="flex items-center gap-3 px-4 py-3 border-b border-white/5">
+                <div className="flex items-center gap-3 px-4 py-3 border-b border-ink/5">
                     <Search className="h-4 w-4 text-gray-500 shrink-0" />
                     <input
                         ref={inputRef}
@@ -274,14 +274,14 @@ export default function CommandPalette() {
                         onChange={(e) => { setQ(e.target.value); setActiveIdx(0); }}
                         onKeyDown={onInputKey}
                         placeholder="Search actions, scans, targets, findings…"
-                        className="bg-transparent flex-1 text-sm text-white outline-none placeholder:text-gray-600 font-mono"
+                        className="bg-transparent flex-1 text-sm text-ink outline-none placeholder:text-gray-600 font-mono"
                     />
-                    <span className="text-[9px] text-gray-600 font-mono border border-white/10 rounded px-1.5 py-0.5 shrink-0">
+                    <span className="text-[9px] text-gray-600 font-mono border border-ink/10 rounded px-1.5 py-0.5 shrink-0">
                         {isMac ? '⌘' : 'Ctrl'} K
                     </span>
                     <button
                         onClick={() => setOpen(false)}
-                        className="p-1 rounded hover:bg-white/5 text-gray-500 hover:text-white transition-colors"
+                        className="p-1 rounded hover:bg-ink/5 text-gray-500 hover:text-ink transition-colors"
                         aria-label="Close"
                     >
                         <X className="h-3.5 w-3.5" />
@@ -321,15 +321,15 @@ export default function CommandPalette() {
                                             onMouseEnter={() => setActiveIdx(item._flatIdx)}
                                             onClick={() => runItem(item)}
                                             className={`w-full flex items-center gap-3 px-4 py-2 text-left transition-colors ${
-                                                isActive ? 'bg-cyan-400/10' : 'hover:bg-white/[0.02]'
+                                                isActive ? 'bg-cyan-400/10' : 'hover:bg-ink/[0.02]'
                                             }`}
-                                            style={isActive ? { borderLeft: '2px solid #22d3ee' } : { borderLeft: '2px solid transparent' }}
+                                            style={isActive ? { borderLeft: '2px solid #4F46E5' } : { borderLeft: '2px solid transparent' }}
                                         >
                                             <span className={`shrink-0 ${isActive ? 'text-cyan-400' : 'text-gray-500'}`}>
                                                 {item.icon}
                                             </span>
                                             <div className="flex-1 min-w-0">
-                                                <div className={`text-xs font-semibold truncate ${isActive ? 'text-white' : 'text-gray-300'}`}>
+                                                <div className={`text-xs font-semibold truncate ${isActive ? 'text-ink' : 'text-gray-300'}`}>
                                                     {item.label}
                                                 </div>
                                                 {item.hint && (
@@ -346,20 +346,20 @@ export default function CommandPalette() {
                 </div>
 
                 {/* Footer */}
-                <div className="px-4 py-2 border-t border-white/5 flex items-center justify-between text-[9px] text-gray-600 font-mono">
+                <div className="px-4 py-2 border-t border-ink/5 flex items-center justify-between text-[9px] text-gray-600 font-mono">
                     <span>{flatLen} result{flatLen === 1 ? '' : 's'}</span>
                     <div className="flex items-center gap-3">
                         <span className="flex items-center gap-1">
-                            <kbd className="px-1 rounded bg-white/5 border border-white/10">↑</kbd>
-                            <kbd className="px-1 rounded bg-white/5 border border-white/10">↓</kbd>
+                            <kbd className="px-1 rounded bg-ink/5 border border-ink/10">↑</kbd>
+                            <kbd className="px-1 rounded bg-ink/5 border border-ink/10">↓</kbd>
                             navigate
                         </span>
                         <span className="flex items-center gap-1">
-                            <kbd className="px-1 rounded bg-white/5 border border-white/10">↵</kbd>
+                            <kbd className="px-1 rounded bg-ink/5 border border-ink/10">↵</kbd>
                             run
                         </span>
                         <span className="flex items-center gap-1">
-                            <kbd className="px-1 rounded bg-white/5 border border-white/10">Esc</kbd>
+                            <kbd className="px-1 rounded bg-ink/5 border border-ink/10">Esc</kbd>
                             close
                         </span>
                     </div>

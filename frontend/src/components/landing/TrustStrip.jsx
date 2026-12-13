@@ -4,8 +4,8 @@ const TOOLS = ['Nmap', 'Nuclei', 'OpenVAS', 'Wazuh', 'Elasticsearch', 'FastAPI',
 
 export default function TrustStrip() {
     return (
-        <section className="relative border-y border-white/5 bg-white/[0.015] py-10" aria-label="Technology stack">
-            <p className="text-center text-xs uppercase tracking-[0.2em] text-white/45 mb-7 px-6">
+        <section className="relative border-y border-ink/5 bg-ink/[0.015] py-10" aria-label="Technology stack">
+            <p className="text-center text-xs uppercase tracking-[0.2em] text-ink/45 mb-7 px-6">
                 Powered by trusted open-source security tooling
             </p>
             <div className="marquee" role="presentation">
@@ -15,7 +15,7 @@ export default function TrustStrip() {
                         {TOOLS.map((t) => (
                             <span
                                 key={`${n}-${t}`}
-                                className="font-mono text-white/45 hover:text-cyber-accent transition-colors text-base md:text-lg tracking-wide whitespace-nowrap"
+                                className="font-mono text-ink/45 hover:text-cyber-accent transition-colors text-base md:text-lg tracking-wide whitespace-nowrap"
                             >
                                 {t}
                             </span>

@@ -115,14 +115,14 @@ const TargetsManager = ({ onScanStarted }) => {
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                     <Target className="h-6 w-6 text-cyan-400" />
-                    <h3 className="text-xl font-bold text-white">Scan Targets</h3>
+                    <h3 className="text-xl font-bold text-ink">Scan Targets</h3>
                 </div>
                 <div className="flex gap-2">
                     <button
                         onClick={() => setActiveTab(activeTab === 'discover' ? 'list' : 'discover')}
                         disabled={noDelete}
                         title={noDelete ? 'Asset Discovery — admin only' : 'Open Asset Discovery'}
-                        className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${activeTab === 'discover' ? 'bg-gray-700 text-white' : 'bg-gray-800 text-gray-300 hover:text-white'}`}
+                        className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${activeTab === 'discover' ? 'bg-gray-700 text-ink' : 'bg-gray-800 text-gray-300 hover:text-ink'}`}
                     >
                         <Globe className="h-4 w-4" />
                         Asset Discovery
@@ -144,7 +144,7 @@ const TargetsManager = ({ onScanStarted }) => {
             {activeTab === 'discover' && (
                 <div className="bg-cyber-light p-6 rounded-xl border border-gray-700 animate-fade-in">
                     <div className="flex items-center gap-2 mb-2 flex-wrap">
-                        <h4 className="text-lg font-semibold text-white">Automated Asset Discovery</h4>
+                        <h4 className="text-lg font-semibold text-ink">Automated Asset Discovery</h4>
                         {/* Permanent admin-only badge — surfaces the role requirement
                             regardless of the signed-in user's actual role. */}
                         <span
@@ -191,7 +191,7 @@ const TargetsManager = ({ onScanStarted }) => {
                             onChange={(e) => setDiscoveryDomain(e.target.value)}
                             placeholder={noDelete ? 'Read-only — admin only' : 'example.com'}
                             disabled={noDelete}
-                            className="flex-1 px-4 py-2 bg-gray-800 border border-gray-600 rounded-lg text-white disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="flex-1 px-4 py-2 bg-gray-800 border border-gray-600 rounded-lg text-ink disabled:opacity-50 disabled:cursor-not-allowed"
                             required={!noDelete}
                         />
                         <button
@@ -201,7 +201,7 @@ const TargetsManager = ({ onScanStarted }) => {
                             className="px-6 py-2 bg-purple-500 hover:bg-purple-600 text-white rounded-lg disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2 min-w-[140px] justify-center"
                         >
                             {discovering ? (
-                                <Loader2 className="h-5 w-5 animate-spin text-white" />
+                                <Loader2 className="h-5 w-5 animate-spin text-ink" />
                             ) : (
                                 <>
                                     <Search className="h-4 w-4" />
@@ -237,8 +237,8 @@ const TargetsManager = ({ onScanStarted }) => {
                                         )}
                                     </div>
                                     <div className="space-y-1 text-sm text-gray-300">
-                                        <p>Found <span className="text-white font-bold">{discoveryResult.total_found}</span> subdomains.</p>
-                                        <p>Created <span className="text-white font-bold">{discoveryResult.new_targets_created}</span> new targets.</p>
+                                        <p>Found <span className="text-ink font-bold">{discoveryResult.total_found}</span> subdomains.</p>
+                                        <p>Created <span className="text-ink font-bold">{discoveryResult.new_targets_created}</span> new targets.</p>
                                     </div>
                                     {discoveryResult.new_targets?.length > 0 && (
                                         <div className="mt-3">
@@ -278,7 +278,7 @@ const TargetsManager = ({ onScanStarted }) => {
                         )}
 
                         <div className="flex items-start justify-between mb-3">
-                            <h4 className="text-lg font-semibold text-white">{target.name}</h4>
+                            <h4 className="text-lg font-semibold text-ink">{target.name}</h4>
                             <button
                                 onClick={() => handleDeleteTarget(target.id)}
                                 disabled={noDelete}
