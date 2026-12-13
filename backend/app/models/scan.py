@@ -130,9 +130,11 @@ class Scan(Base):
     # ── Phase 2 reliability fields ─────────────────────────────────────────────
     failure_reason = Column(String(128), nullable=True)
     # Known values:
-    #   "orphaned_on_restart"  — set by scan_reaper on startup
-    #   "concurrency_limit"    — set by scan_tasks when Redis lock not acquired
-    #   "<exception message>"  — first 120 chars of unexpected exception
+    #   "orphaned_on_restart"     — set by scan_reaper on startup
+    #   "concurrency_limit"       — set by scan_tasks when Redis lock not acquired
+    #   "tool_unavailable:<tool>" — no requested scanner could run (status FAILED)
+    #   "partial:<tool>"          — some requested scanners failed (status COMPLETED)
+    #   "<exception message>"     — first 120 chars of unexpected exception
 
     checkpoint = Column(String(32), nullable=True)
     # Ordered values (None → set sequentially as each phase completes):
@@ -144,6 +146,25 @@ class Scan(Base):
     # explicitly set, so this is safe even before the migration has been applied.
     environment_type = Column(String(32), nullable=True)
     # One of: lab | development | staging | production
+
+    # ── Derived scan outcome (read-only, not columns) ─────────────────────────
+    @property
+    def partial(self) -> bool:
+        """True when the scan finished but one of its tools never ran."""
+        return bool(self.failure_reason and str(self.failure_reason).startswith("partial:"))
+
+    @property
+    def tool_errors(self) -> list[str]:
+        """Human-readable tool failures recorded during the scan."""
+        cfg = self.configuration if isinstance(self.configuration, dict) else {}
+        errors = cfg.get("tool_errors") or []
+        out = []
+        for err in errors:
+            if isinstance(err, dict):
+                out.append(f"{err.get('tool', 'tool')}: {err.get('error', '')}".strip())
+            else:
+                out.append(str(err))
+        return out
 
     # Relationships
     target = relationship("Target", back_populates="scans")

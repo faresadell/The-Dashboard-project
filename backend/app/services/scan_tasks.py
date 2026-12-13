@@ -95,6 +95,17 @@ def _make_async_session():
 
 # ── URL / host sanitiser ──────────────────────────────────────────────────────
 
+def _tool_error_message(exc: Exception) -> str:
+    """Short, readable reason a scanner could not run (shown in the UI)."""
+    text = str(exc).strip()
+    low = text.lower()
+    if "nmap program was not found" in low:
+        return "nmap binary not found on PATH (install nmap or set NMAP_PATH)"
+    if "nuclei" in low and "not found" in low:
+        return "nuclei binary not found on PATH (install nuclei or set NUCLEI_PATH)"
+    return text[:160]
+
+
 def _sanitise_target(raw: str) -> str:
     """
     Extract a clean hostname or IP from a URL string.
@@ -281,6 +292,13 @@ def run_scan_task(self, scan_id: str, mode: str = "nmap"):
         cfg["resolved_tools"] = {"nmap": run_nmap, "nuclei": run_nuclei, "ai_validation": run_ai}
         scan.configuration = cfg
 
+        # A scan that could not run its tool is not a clean scan. Collect every
+        # tool failure here and fold it into the final status: a run where no
+        # requested tool worked ends FAILED, one where only some failed is
+        # marked partial (failure_reason="partial:<tools>").
+        tool_errors: list[dict] = []
+        requested_tools = [name for name, on in (("nmap", run_nmap), ("nuclei", run_nuclei)) if on]
+
         # ── Phase 1: Nmap ────────────────────────────────────────────────────
         results: list = []
         if run_nmap:
@@ -303,6 +321,7 @@ def run_scan_task(self, scan_id: str, mode: str = "nmap"):
                     "timestamp": datetime.utcnow().isoformat(),
                 })
                 results = []
+                tool_errors.append({"tool": "nmap", "error": _tool_error_message(_nmap_err)})
                 logger.warning("[Scan %s] Nmap failed: %s", scan_id, _nmap_err)
         else:
             logger.info("[Scan %s] Phase 1: Nmap skipped (disabled)", scan_id)
@@ -544,6 +563,7 @@ def run_scan_task(self, scan_id: str, mode: str = "nmap"):
                             "timestamp": datetime.utcnow().isoformat(),
                         })
             except Exception as exc:
+                tool_errors.append({"tool": "nuclei", "error": _tool_error_message(exc)})
                 logger.warning("[Scan %s] Nuclei scan skipped: %s", scan_id, exc)
                 publisher.publish_sync("ALERT_NEW", {
                     "title": "Tool Error — Nuclei Web Scanner Failed",
@@ -623,8 +643,36 @@ def run_scan_task(self, scan_id: str, mode: str = "nmap"):
             output_data={"hosts": len(seen_hosts), "total_findings": len(all_vulns)},
         )
 
-        # ── Finalise: COMPLETED ────────────────────────────────────────────
-        scan.status = ScanStatus.COMPLETED
+        # ── Tool availability gate ─────────────────────────────────────────
+        # A scan whose tool never ran must not read as a clean scan. When no
+        # requested tool worked the run is FAILED; when only some failed it is
+        # completed but marked partial. The error text is kept on the scan so
+        # the UI can show it next to the status instead of hiding it in logs.
+        if tool_errors:
+            cfg = dict(scan.configuration or {})
+            cfg["tool_errors"] = tool_errors
+            scan.configuration = cfg
+            failed_names = [e["tool"] for e in tool_errors]
+            ran_any = any(t not in failed_names for t in requested_tools)
+            scan.failure_reason = (
+                ("partial:" if ran_any else "tool_unavailable:") + ",".join(failed_names)
+            )[:128]
+            if not ran_any:
+                scan.status = ScanStatus.FAILED
+            publisher.publish_sync("LOG_STREAM", {
+                "agent": "orchestrator",
+                "level": "warning",
+                "message": (
+                    f"[TOOLS] {', '.join(failed_names)} could not run — "
+                    + ("scan marked failed" if not ran_any else "results are partial")
+                    + f": {tool_errors[0]['error'][:120]}"
+                ),
+                "scan_id": scan_id,
+            })
+
+        # ── Finalise ───────────────────────────────────────────────────────
+        if scan.status != ScanStatus.FAILED:
+            scan.status = ScanStatus.COMPLETED
         scan.completed_at = datetime.utcnow()
         if scan.target_id:
             _tgt = db.query(Target).filter(Target.id == scan.target_id).first()
@@ -690,7 +738,7 @@ def run_scan_task(self, scan_id: str, mode: str = "nmap"):
             "timestamp": _now_iso,
         })
 
-        publisher.publish_sync("SCAN_STATUS", {"scan_id": scan.id, "status": "COMPLETED"})
+        publisher.publish_sync("SCAN_STATUS", {"scan_id": scan.id, "status": scan.status.value.upper()})
         publisher.publish_sync("RISK_UPDATE", {
             "scan_id": scan.id,
             "overall_score": round(scan.risk_score or 0.0, 2),
