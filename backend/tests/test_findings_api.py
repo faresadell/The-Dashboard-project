@@ -1,8 +1,11 @@
 """
 Integration tests for GET /api/v1/findings/
 """
-import allure
 import uuid
+
+import allure
+import pytest
+
 from app.models.scan import (
     Finding, FindingStatus, SeverityLevel,
     Target, Scan, ScanStatus, Vulnerability, VulnStatus,
@@ -261,3 +264,67 @@ def test_offset_works(client, admin_headers, db_session):
     ids0 = {i["id"] for i in r0.json()["items"]}
     ids1 = {i["id"] for i in r1.json()["items"]}
     assert ids0.isdisjoint(ids1)
+
+
+# ── Enum serialization ────────────────────────────────────────────────────────
+# Regression: severity/status used to come back as the enum repr
+# ("SeverityLevel.HIGH" / "FindingStatus.OPEN") because the endpoint called
+# str() on the column instead of reading the stored value.
+
+@allure.epic("API")
+@allure.feature("Findings API")
+@allure.story("Response Shape")
+@allure.title("severity and status are plain values, not enum reprs")
+@allure.severity(allure.severity_level.CRITICAL)
+def test_enum_fields_are_plain_values(client, admin_headers, db_session):
+    _seed_finding(db_session, title="Enum Shape", severity=SeverityLevel.HIGH,
+                  status=FindingStatus.OPEN)
+    r = client.get("/api/v1/findings/", headers=admin_headers)
+    assert r.status_code == 200
+    item = next(i for i in r.json()["items"] if i["title"] == "Enum Shape")
+    assert item["severity"] == "high"
+    assert item["status"] == "open"
+    assert "SeverityLevel" not in item["severity"]
+    assert "FindingStatus" not in item["status"]
+
+
+@allure.epic("API")
+@allure.feature("Findings API")
+@allure.story("Response Shape")
+@allure.title("Every SeverityLevel serializes to its own value")
+@allure.severity(allure.severity_level.NORMAL)
+@pytest.mark.parametrize("severity", list(SeverityLevel), ids=lambda s: s.value)
+def test_each_severity_serializes_to_value(client, admin_headers, db_session, severity):
+    title = f"Severity {severity.value}"
+    _seed_finding(db_session, title=title, severity=severity)
+    r = client.get("/api/v1/findings/", headers=admin_headers)
+    assert r.status_code == 200
+    item = next(i for i in r.json()["items"] if i["title"] == title)
+    assert item["severity"] == severity.value
+
+
+@allure.epic("API")
+@allure.feature("Findings API")
+@allure.story("Response Shape")
+@allure.title("Every FindingStatus serializes to its own value")
+@allure.severity(allure.severity_level.NORMAL)
+@pytest.mark.parametrize("status", list(FindingStatus), ids=lambda s: s.value)
+def test_each_status_serializes_to_value(client, admin_headers, db_session, status):
+    title = f"Status {status.value}"
+    _seed_finding(db_session, title=title, status=status)
+    r = client.get("/api/v1/findings/", headers=admin_headers)
+    assert r.status_code == 200
+    item = next(i for i in r.json()["items"] if i["title"] == title)
+    assert item["status"] == status.value
+
+
+@allure.epic("API")
+@allure.feature("Findings API")
+@allure.story("Response Shape")
+@allure.title("_plain_enum leaves None and plain strings untouched")
+@allure.severity(allure.severity_level.MINOR)
+def test_plain_enum_helper_passes_non_enums_through():
+    from app.api.v1.endpoints.findings import _plain_enum
+    assert _plain_enum(None) is None
+    assert _plain_enum("open") == "open"
+    assert _plain_enum(SeverityLevel.CRITICAL) == "critical"
