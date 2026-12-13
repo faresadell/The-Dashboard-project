@@ -723,7 +723,7 @@ const NetworkTopology = ({ refresh, compact = false }) => {
 
     const doFit = useCallback(() => {
         clearTimeout(fitTimer.current);
-        fitTimer.current = setTimeout(() => fgRef.current?.zoomToFit(400, 40), 300);
+        fitTimer.current = setTimeout(() => fgRef.current?.zoomToFit(400, 70), 300);
     }, []);
 
     // Measure graph area and keep dims in sync (handles fullscreen toggle too)
@@ -1285,7 +1285,13 @@ const NetworkTopology = ({ refresh, compact = false }) => {
 
         ctx.shadowBlur = 0;
 
-        // Label beneath node — always 8 canvas px font
+        // Label beneath node — always 8 canvas px font.
+        // Only hubs, at-risk devices and the selected node are labelled: at 40+
+        // nodes the labels used to overlap into an unreadable block, which is
+        // what made the canvas look broken.
+        const showLabel = isHub || isRisk || selectedNode?.id === node.id;
+        if (!showLabel) return;
+
         const label   = node.name || '';
         const labelFs = 8 * PX;
         ctx.font = `600 ${labelFs}px Inter, sans-serif`;
@@ -1426,15 +1432,17 @@ const NetworkTopology = ({ refresh, compact = false }) => {
                     </div>
                 </div>
 
+                {/* Legend strip — above the canvas so it never hides nodes */}
+                <div className="px-4 py-2 shrink-0" style={{ borderBottom: '1px solid rgba(34,211,238,0.08)' }}>
+                    <TopologyLegend counts={severityCounts} variant="bar" />
+                </div>
+
                 {/* Graph area */}
                 <div
                     ref={graphAreaRef}
                     className="relative overflow-hidden topology-stage"
                     style={{ flex: '1 1 0', minHeight: compact ? 260 : 400 }}
                 >
-                    <div className="absolute z-30" style={{ top: 10, left: 12 }}>
-                        <TopologyLegend counts={severityCounts} />
-                    </div>
 
                     {/* Loading overlay — shown while first fetch is in-flight */}
                     {dataLoading && (
@@ -1457,6 +1465,7 @@ const NetworkTopology = ({ refresh, compact = false }) => {
                         backgroundColor="rgba(0,0,0,0)"
                         nodeCanvasObject={drawNode}
                         nodeCanvasObjectMode={() => 'replace'}
+                        onEngineStop={() => doFit()}
                         nodeLabel={(node) => {
                             if (node.id === 'hub') return `<div style="padding:10px 12px;background:rgba(2,9,15,0.92);backdrop-filter:blur(10px);box-shadow:0 14px 36px rgba(0,0,0,0.6);border:1px solid rgba(34,211,238,0.2);border-radius:10px;font-family:Inter,sans-serif"><div style="font-size:11px;font-weight:800;color:#22d3ee;text-transform:uppercase">Gateway Hub</div><div style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:4px">Central network node</div></div>`;
                             if (node.isSubnet) return `<div style="padding:10px 12px;background:rgba(2,9,15,0.92);backdrop-filter:blur(10px);box-shadow:0 14px 36px rgba(0,0,0,0.6);border:1px solid rgba(34,211,238,0.25);border-radius:10px;font-family:Inter,sans-serif"><div style="font-size:13px;font-weight:800;color:#22d3ee;text-transform:uppercase">${node.icon || ''} ${node.name}</div><div style="font-size:10px;color:rgba(34,211,238,0.55);margin-top:3px;font-family:monospace">${node.cidr || ''}</div></div>`;

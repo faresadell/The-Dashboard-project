@@ -15,10 +15,41 @@ const LEGEND_ITEMS = [
     { tier: 'unknown',  color: '#7a8a9a', label: 'Unscanned',          shape: 'square' },
 ];
 
-const TopologyLegend = ({ className = '', counts = null }) => {
+const TopologyLegend = ({ className = '', counts = null, variant = 'panel' }) => {
     // Pinned and expanded by default — analysts asked for the legend to be
     // visible at all times rather than hidden behind a hover affordance.
     const [open, setOpen] = useState(true);
+
+    // Horizontal strip: same information, always visible, but it sits above the
+    // canvas instead of covering a quarter of the graph.
+    if (variant === 'bar') {
+        return (
+            <div className={`flex flex-wrap items-center gap-x-4 gap-y-1 ${className}`}>
+                {LEGEND_ITEMS.map(({ tier, color, label, shape, dashed }) => {
+                    const count = counts && counts[tier] != null ? counts[tier] : null;
+                    return (
+                        <span key={label} className="inline-flex items-center gap-1.5">
+                            <span
+                                style={{
+                                    width: 8, height: 8, flexShrink: 0,
+                                    borderRadius: shape === 'circle' ? '50%' : shape === 'badge' ? '50%' : 2,
+                                    background: dashed ? 'transparent' : color,
+                                    border: dashed ? `1px dashed ${color}` : 'none',
+                                    display: 'inline-block',
+                                }}
+                            />
+                            <span style={{ fontSize: 9.5, fontWeight: 800, color: '#9fb2c4', textTransform: 'uppercase', letterSpacing: '0.12em' }}>
+                                {label}
+                            </span>
+                            {count != null && count > 0 && (
+                                <span style={{ fontSize: 9.5, fontWeight: 900, color }}>{count}</span>
+                            )}
+                        </span>
+                    );
+                })}
+            </div>
+        );
+    }
 
     if (!open) {
         return (
