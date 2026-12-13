@@ -32,7 +32,7 @@ export default function AssetTimeline({ assetId }) {
     }, [assetId]);
 
     if (events === null) {
-        return <div style={{ color: '#8A94A3', padding: '0.5rem' }}>Loading…</div>;
+        return <div style={{ color: '#8FA3C4', padding: '0.5rem' }}>Loading…</div>;
     }
     if (events.length === 0) {
         return (
@@ -53,7 +53,7 @@ export default function AssetTimeline({ assetId }) {
                     bottom: 0,
                     left: 6,
                     width: 1,
-                    background: 'rgba(79,142,247,0.25)',
+                    background: 'rgba(232,176,75,0.25)',
                 }}
             />
             {events.map((ev, i) => (
@@ -72,14 +72,14 @@ export default function AssetTimeline({ assetId }) {
                             width: 12,
                             height: 12,
                             borderRadius: '50%',
-                            background: '#4F8EF7',
-                            boxShadow: '0 0 8px rgba(79,142,247,0.6)',
+                            background: '#E8B04B',
+                            boxShadow: '0 0 8px rgba(232,176,75,0.6)',
                         }}
                     />
-                    <time style={{ color: '#8A94A3', fontSize: 11 }}>
+                    <time style={{ color: '#8FA3C4', fontSize: 11 }}>
                         {ev.ts ? new Date(ev.ts).toLocaleString() : '—'}
                     </time>
-                    <p style={{ margin: '0.15rem 0 0 0', color: '#C5CDD9', fontSize: 13 }}>
+                    <p style={{ margin: '0.15rem 0 0 0', color: '#C9D6EC', fontSize: 13 }}>
                         <strong>{ev.action || ev.type || 'event'}</strong>
                         {ev.detail ? ` — ${ev.detail}` : ''}
                     </p>

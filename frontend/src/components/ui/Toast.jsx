@@ -13,7 +13,7 @@ const COLORS = {
     success: { bg:'rgba(46,182,125,0.1)',  border:'rgba(46,182,125,0.4)',  color:'#2EB67D' },
     warning: { bg:'rgba(245,165,36,0.1)',  border:'rgba(245,165,36,0.4)',  color:'#F5A524' },
     error:   { bg:'rgba(229,72,77,0.12)',  border:'rgba(229,72,77,0.45)',  color:'#E5484D' },
-    info:    { bg:'rgba(79,142,247,0.08)', border:'rgba(79,142,247,0.35)', color:'#4F8EF7' },
+    info:    { bg:'rgba(232,176,75,0.08)', border:'rgba(232,176,75,0.35)', color:'#E8B04B' },
 };
 
 /**

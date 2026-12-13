@@ -50,9 +50,9 @@ const Kbd = ({ children }) => (
     <span
         className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded text-[10px] font-mono font-bold border"
         style={{
-            background: 'rgba(79,142,247,0.06)',
-            borderColor: 'rgba(79,142,247,0.2)',
-            color: '#4F8EF7',
+            background: 'rgba(232,176,75,0.06)',
+            borderColor: 'rgba(232,176,75,0.2)',
+            color: '#E8B04B',
             boxShadow: 'inset 0 -1px 0 rgba(0,0,0,0.3)',
         }}
     >
@@ -108,9 +108,9 @@ export default function ShortcutCheatsheet() {
                 onClick={(e) => e.stopPropagation()}
                 className="w-full max-w-3xl max-h-[85vh] overflow-y-auto custom-scrollbar rounded-xl p-6"
                 style={{
-                    background: 'linear-gradient(135deg, rgba(21,26,33,0.96), rgba(11,14,19,0.98))',
-                    border: '1px solid rgba(79,142,247,0.15)',
-                    boxShadow: '0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(79,142,247,0.05)',
+                    background: 'linear-gradient(135deg, rgba(15,37,71,0.96), rgba(6,20,42,0.98))',
+                    border: '1px solid rgba(232,176,75,0.15)',
+                    boxShadow: '0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(232,176,75,0.05)',
                 }}
             >
                 {/* Header */}
@@ -118,15 +118,15 @@ export default function ShortcutCheatsheet() {
                     <div className="flex items-center gap-2.5">
                         <div
                             className="p-1.5 rounded-md"
-                            style={{ background: 'rgba(79,142,247,0.1)', border: '1px solid rgba(79,142,247,0.2)' }}
+                            style={{ background: 'rgba(232,176,75,0.1)', border: '1px solid rgba(232,176,75,0.2)' }}
                         >
-                            <Keyboard className="h-4 w-4" style={{ color: '#4F8EF7' }} />
+                            <Keyboard className="h-4 w-4" style={{ color: '#E8B04B' }} />
                         </div>
                         <h2
                             className="text-sm font-black text-white uppercase tracking-wider"
                             style={{ fontFamily: 'Inter, system-ui, sans-serif' }}
                         >
-                            Keyboard <span style={{ color: '#4F8EF7' }}>Shortcuts</span>
+                            Keyboard <span style={{ color: '#E8B04B' }}>Shortcuts</span>
                         </h2>
                     </div>
                     <button

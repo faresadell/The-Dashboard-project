@@ -59,17 +59,17 @@ export default function ConfirmDialog({
                         variants={modalBody}
                         style={{
                             background: '#0a0a0a',
-                            border: '1px solid rgba(79,142,247, 0.3)',
+                            border: '1px solid rgba(232,176,75, 0.3)',
                             borderRadius: 8,
                             padding: '1.5rem',
                             maxWidth: 460,
                             width: '90%',
-                            color: '#E6EAF0',
+                            color: '#EAF0FA',
                             fontFamily: 'inherit',
                         }}
                     >
-                        <h3 style={{ margin: 0, marginBottom: '0.5rem', color: '#4F8EF7' }}>{title}</h3>
-                        <div style={{ fontSize: 14, color: '#9AA5B5', marginBottom: '1.5rem' }}>{message}</div>
+                        <h3 style={{ margin: 0, marginBottom: '0.5rem', color: '#E8B04B' }}>{title}</h3>
+                        <div style={{ fontSize: 14, color: '#9DB0CF', marginBottom: '1.5rem' }}>{message}</div>
                         <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
                             <motion.button
                                 type="button"
@@ -80,7 +80,7 @@ export default function ConfirmDialog({
                                     padding: '0.5rem 1rem',
                                     background: 'transparent',
                                     border: '1px solid #555',
-                                    color: '#9AA5B5',
+                                    color: '#9DB0CF',
                                     cursor: 'pointer',
                                 }}
                             >

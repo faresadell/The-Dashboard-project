@@ -64,7 +64,7 @@ export default function DashboardPreview() {
 
                 {/* Outer glow */}
                 <div className="pointer-events-none absolute -inset-px rounded-2xl"
-                     style={{ boxShadow: '0 0 80px -10px rgba(79,142,247,0.18)' }} />
+                     style={{ boxShadow: '0 0 80px -10px rgba(232,176,75,0.18)' }} />
             </motion.div>
 
             {/* Callouts row */}
@@ -120,7 +120,7 @@ const SIDEBAR_SECTIONS = [
 
 function MockSidebar() {
     return (
-        <aside className="col-span-2 border-r border-white/5 bg-[rgba(11,14,19,0.6)] flex flex-col">
+        <aside className="col-span-2 border-r border-white/5 bg-[rgba(6,20,42,0.6)] flex flex-col">
             {/* Logo */}
             <div className="h-10 px-3 flex items-center gap-2 border-b border-white/5">
                 <div className="h-5 w-5 rounded bg-cyber-accent/10 ring-1 ring-cyber-accent/40 flex items-center justify-center">
@@ -263,7 +263,7 @@ function MockTabs() {
                 <div key={t} className={`relative py-2 text-[9px] font-bold uppercase tracking-widest ${i === 0 ? 'text-cyber-accent' : 'text-white/40'}`}>
                     {t}
                     {i === 0 && (
-                        <span className="absolute bottom-0 left-0 right-0 h-px bg-cyber-accent shadow-[0_0_6px_#4F8EF7]" />
+                        <span className="absolute bottom-0 left-0 right-0 h-px bg-cyber-accent shadow-[0_0_6px_#E8B04B]" />
                     )}
                 </div>
             ))}
@@ -313,7 +313,7 @@ const SEVERITY = [
     { label: 'Critical', n: 6,  pct: 13, color: '#E5484D' },
     { label: 'High',     n: 8,  pct: 18, color: '#F76B15' },
     { label: 'Medium',   n: 4,  pct: 9,  color: '#F5A524' },
-    { label: 'Low',      n: 1,  pct: 2,  color: '#4F8EF7' },
+    { label: 'Low',      n: 1,  pct: 2,  color: '#E8B04B' },
     { label: 'Info',     n: 26, pct: 58, color: '#7a8d99' },
 ];
 

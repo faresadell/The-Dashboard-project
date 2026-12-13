@@ -12,7 +12,7 @@ const SIZES = {
 
 const VARIANTS = {
     primary:
-        'text-[#0B0E13] bg-cyan-400 hover:bg-cyan-300',
+        'text-[#06142A] bg-cyan-400 hover:bg-cyan-300',
     secondary:
         'text-white/90 bg-white/[0.04] border border-white/15 hover:border-cyan-400/60 hover:text-cyan-300',
     ghost:

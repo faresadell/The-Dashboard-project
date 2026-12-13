@@ -43,7 +43,7 @@ const EnvSwitcher = () => {
                                 layoutId="env-switcher-active"
                                 transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                                 className="absolute inset-0 rounded-lg"
-                                style={{ background: 'rgba(79,142,247,0.12)', border: '1px solid rgba(79,142,247,0.3)' }}
+                                style={{ background: 'rgba(232,176,75,0.12)', border: '1px solid rgba(232,176,75,0.3)' }}
                             />
                         )}
                         <span className="relative z-10">{e.label}</span>
@@ -103,7 +103,7 @@ const TopBar = ({ onQuickScan, isScanning }) => {
     return (
         <div
             className="h-14 px-6 flex items-center gap-4 shrink-0 relative z-10"
-            style={{ background: 'rgba(11,14,19,0.85)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(255,255,255,0.07)' }}
+            style={{ background: 'rgba(6,20,42,0.85)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(255,255,255,0.07)' }}
         >
             {/* Command palette trigger — opens the real ⌘K palette */}
             <button

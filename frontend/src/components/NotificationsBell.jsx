@@ -6,17 +6,17 @@ import { useRealTime } from '../context/RealTimeContext';
 
 const LAST_SEEN_KEY = 'notif.lastSeenAt';
 
-const BG        = '#0E1116';
+const BG        = '#081A33';
 const BG_HOVER  = '#111e2d';
-const BORDER    = '#232B36';
-const TEXT_DIM  = '#5C6675';
-const TEXT_MID  = '#7A8493';
+const BORDER    = '#1B3358';
+const TEXT_DIM  = '#5F7499';
+const TEXT_MID  = '#7E92B5';
 
 const SEV_COLOR = {
     critical: '#E5484D',
     high:     '#F76B15',
     medium:   '#F5A524',
-    low:      '#4F8EF7',
+    low:      '#E8B04B',
     info:     '#94a3b8',
 };
 
@@ -193,7 +193,7 @@ export default function NotificationsBell() {
                                             <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
                                                 <div style={{ marginTop: 5, width: 8, height: 8, borderRadius: '50%', flexShrink: 0, background: dot }} />
                                                 <div style={{ flex: 1, minWidth: 0 }}>
-                                                    <p style={{ fontSize: 11, fontWeight: 600, color: isUnread ? '#E6EAF0' : '#8899aa', margin: 0, lineHeight: 1.4 }}>
+                                                    <p style={{ fontSize: 11, fontWeight: 600, color: isUnread ? '#EAF0FA' : '#8899aa', margin: 0, lineHeight: 1.4 }}>
                                                         {alert.title || alert.message || 'Security alert'}
                                                     </p>
                                                     {alert.message && alert.title && (

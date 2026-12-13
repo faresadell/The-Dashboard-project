@@ -10,7 +10,7 @@ const SEV_COLORS = {
     CRITICAL: '#E5484D',
     HIGH:     '#F76B15',
     MEDIUM:   '#F5A524',
-    LOW:      '#4F8EF7',
+    LOW:      '#E8B04B',
     INFO:     '#888888',
 };
 
@@ -25,7 +25,7 @@ const SLA_WINDOWS_HOURS = {
 };
 
 // "#rrggbb" -> "r,g,b" so the spotlight can tint itself per-card
-const hexToRgb = (hex = '#4F8EF7') => {
+const hexToRgb = (hex = '#E8B04B') => {
     const h = hex.replace('#', '');
     const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16);
     return Number.isNaN(n) ? '34,211,238' : `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
@@ -134,7 +134,7 @@ const StatCards = ({ latestScan, isScanning }) => {
 
     // Engine status
     let engineStatus = 'IDLE', engineColor = '#64748b';
-    if (isScanning)                                { engineStatus = 'RUN';  engineColor = '#4F8EF7'; }
+    if (isScanning)                                { engineStatus = 'RUN';  engineColor = '#E8B04B'; }
     else if (latestScan?.status === 'completed')   { engineStatus = 'OK';   engineColor = '#2EB67D'; }
     else if (latestScan?.status === 'failed')      { engineStatus = 'FAIL'; engineColor = '#E5484D'; }
 
@@ -187,7 +187,7 @@ const StatCards = ({ latestScan, isScanning }) => {
                 value={assetCount}
                 sub="Hosts"
                 icon={<Monitor />}
-                color="#4F8EF7"
+                color="#E8B04B"
                 bar={Math.min(assetCount * 5, 100)}
             />
             <KPICard

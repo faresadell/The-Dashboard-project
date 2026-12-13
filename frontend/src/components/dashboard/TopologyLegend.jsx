@@ -5,14 +5,14 @@ import { ChevronUp, Layers } from 'lucide-react';
 // (not import) to keep this presentational component free of topology
 // internals — if you add a tier there, mirror it here.
 const LEGEND_ITEMS = [
-    { tier: 'hub',      color: '#4F8EF7', label: 'Gateway / Subnet',   shape: 'circle' },
+    { tier: 'hub',      color: '#E8B04B', label: 'Gateway / Subnet',   shape: 'circle' },
     { tier: 'critical', color: '#E5484D', label: 'Critical',           shape: 'square', pulse: true },
     { tier: 'high',     color: '#F76B15', label: 'High',               shape: 'square', pulse: true },
     { tier: 'medium',   color: '#F5A524', label: 'Medium',             shape: 'square' },
-    { tier: 'low',      color: '#6AA3F8', label: 'Low',                shape: 'square' },
+    { tier: 'low',      color: '#F0C877', label: 'Low',                shape: 'square' },
     { tier: 'secure',   color: '#2EB67D', label: 'Secure',             shape: 'badge' },
     { tier: 'offline',  color: '#6b7280', label: 'Offline',            shape: 'square', dashed: true },
-    { tier: 'unknown',  color: '#8A94A3', label: 'Unscanned',          shape: 'square' },
+    { tier: 'unknown',  color: '#8FA3C4', label: 'Unscanned',          shape: 'square' },
 ];
 
 const TopologyLegend = ({ className = '', counts = null }) => {
@@ -30,9 +30,9 @@ const TopologyLegend = ({ className = '', counts = null }) => {
                 style={{
                     display: 'inline-flex', alignItems: 'center', gap: 6,
                     background: 'rgba(4,14,22,0.92)',
-                    border: '1px solid rgba(79,142,247,0.25)',
+                    border: '1px solid rgba(232,176,75,0.25)',
                     borderRadius: 8, padding: '4px 8px',
-                    color: '#4F8EF7', cursor: 'pointer',
+                    color: '#E8B04B', cursor: 'pointer',
                     fontSize: 9, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.18em',
                     boxShadow: '0 4px 16px rgba(0,0,0,0.55)',
                 }}
@@ -48,7 +48,7 @@ const TopologyLegend = ({ className = '', counts = null }) => {
             className={`topology-legend ${className}`}
             style={{
                 position: 'relative',
-                background: 'rgba(11,14,19,0.92)',
+                background: 'rgba(6,20,42,0.92)',
                 border: '1px solid rgba(255,255,255,0.1)',
                 borderRadius: 10,
                 backdropFilter: 'blur(8px)',
@@ -58,7 +58,7 @@ const TopologyLegend = ({ className = '', counts = null }) => {
             }}
         >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-                <span style={{ fontSize: 10.5, fontWeight: 900, color: '#4F8EF7', textTransform: 'uppercase', letterSpacing: '0.22em' }}>
+                <span style={{ fontSize: 10.5, fontWeight: 900, color: '#E8B04B', textTransform: 'uppercase', letterSpacing: '0.22em' }}>
                     Legend
                 </span>
                 <button
@@ -121,7 +121,7 @@ const TopologyLegend = ({ className = '', counts = null }) => {
                 })}
             </div>
 
-            <div style={{ marginTop: 10, paddingTop: 8, borderTop: '1px solid rgba(79,142,247,0.12)' }}>
+            <div style={{ marginTop: 10, paddingTop: 8, borderTop: '1px solid rgba(232,176,75,0.12)' }}>
                 <p style={{ fontSize: 10, color: '#8696aa', lineHeight: 1.6, margin: 0 }}>
                     Hover nodes for details<br />
                     Scroll to zoom · Drag to pan

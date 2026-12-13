@@ -164,7 +164,7 @@ const AgentLogViewer = ({ scanId, autoRefresh = true }) => {
             {/* Logs Container / Viewport */}
             <div className="max-h-[500px] overflow-y-auto p-4 font-mono text-xs space-y-2 relative bg-black/20 custom-scrollbar">
                 {/* Scanning Line Effect (Visual Only) */}
-                <div className="absolute top-0 left-0 w-full h-[1px] bg-cyber-neon/20 shadow-[0_0_10px_rgba(79,142,247,0.5)] animate-scan pointer-events-none"></div>
+                <div className="absolute top-0 left-0 w-full h-[1px] bg-cyber-neon/20 shadow-[0_0_10px_rgba(232,176,75,0.5)] animate-scan pointer-events-none"></div>
 
                 {loading && logs.length === 0 && (
                     <div className="flex flex-col items-center justify-center py-20 gap-4">

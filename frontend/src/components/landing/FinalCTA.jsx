@@ -17,7 +17,7 @@ export default function FinalCTA() {
                     className="relative rounded-2xl border border-white/10 overflow-hidden p-10 md:p-16 text-center"
                     style={{
                         background:
-                            '#0E1116',
+                            '#081A33',
                     }}
                 >
 

@@ -13,7 +13,7 @@ const SEV_ORDER = ['critical', 'high', 'medium', 'low'];
 //   critical → magenta-red   #E5484D
 //   high     → orange        #F76B15
 //   medium   → amber/yellow  #F5A524
-//   low      → cyan          #6AA3F8
+//   low      → cyan          #F0C877
 const SEV_META = {
     critical: {
         label: 'Critical',
@@ -41,18 +41,18 @@ const SEV_META = {
     },
     low: {
         label: 'Low',
-        color: '#6AA3F8',
-        glow:  'rgba(79,142,247,0.20)',
-        bg:    'rgba(79,142,247,0.07)',
-        border:'rgba(79,142,247,0.25)',
+        color: '#F0C877',
+        glow:  'rgba(232,176,75,0.20)',
+        bg:    'rgba(232,176,75,0.07)',
+        border:'rgba(232,176,75,0.25)',
         text:  '#44ddff',
     },
     info: {
         label: 'Info',
         color: '#6677aa',
-        glow:  'rgba(138,148,163,0.15)',
-        bg:    'rgba(138,148,163,0.05)',
-        border:'rgba(138,148,163,0.15)',
+        glow:  'rgba(143,163,196,0.15)',
+        bg:    'rgba(143,163,196,0.05)',
+        border:'rgba(143,163,196,0.15)',
         text:  '#9999bb',
     },
 };

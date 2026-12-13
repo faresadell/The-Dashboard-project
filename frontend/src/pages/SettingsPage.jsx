@@ -47,13 +47,13 @@ export default function SettingsPage() {
     };
 
     return (
-        <div style={{ padding: '1.5rem', color: '#E6EAF0', maxWidth: 720 }}>
-            <h2 style={{ color: '#4F8EF7', marginTop: 0 }}>Settings</h2>
+        <div style={{ padding: '1.5rem', color: '#EAF0FA', maxWidth: 720 }}>
+            <h2 style={{ color: '#E8B04B', marginTop: 0 }}>Settings</h2>
 
             <section style={{ marginBottom: '2rem' }}>
-                <h3 style={{ color: '#C5CDD9', fontSize: 16, marginBottom: '0.5rem' }}>Account</h3>
-                <p style={{ margin: 0, color: '#9AA5B5' }}>
-                    {user?.email} — <span style={{ color: '#4F8EF7' }}>{user?.role}</span>
+                <h3 style={{ color: '#C9D6EC', fontSize: 16, marginBottom: '0.5rem' }}>Account</h3>
+                <p style={{ margin: 0, color: '#9DB0CF' }}>
+                    {user?.email} — <span style={{ color: '#E8B04B' }}>{user?.role}</span>
                 </p>
                 <button
                     onClick={logout}
@@ -71,7 +71,7 @@ export default function SettingsPage() {
             </section>
 
             <section style={{ marginBottom: '2rem' }}>
-                <h3 style={{ color: '#C5CDD9', fontSize: 16, marginBottom: '0.5rem' }}>Change password</h3>
+                <h3 style={{ color: '#C9D6EC', fontSize: 16, marginBottom: '0.5rem' }}>Change password</h3>
                 <form onSubmit={submitPassword} style={{ maxWidth: 320 }}>
                     <input
                         type="password"
@@ -94,24 +94,24 @@ export default function SettingsPage() {
                         disabled={pwLoading}
                         style={{
                             padding: '0.5rem 1rem',
-                            background: 'rgba(79,142,247,0.1)',
-                            border: '1px solid #4F8EF7',
-                            color: '#4F8EF7',
+                            background: 'rgba(232,176,75,0.1)',
+                            border: '1px solid #E8B04B',
+                            color: '#E8B04B',
                             cursor: pwLoading ? 'wait' : 'pointer',
                         }}
                     >
                         {pwLoading ? 'Updating…' : 'Update password'}
                     </button>
                     {pwMsg && (
-                        <p style={{ marginTop: '0.5rem', color: '#9AA5B5', fontSize: 13 }}>{pwMsg}</p>
+                        <p style={{ marginTop: '0.5rem', color: '#9DB0CF', fontSize: 13 }}>{pwMsg}</p>
                     )}
                 </form>
             </section>
 
             <RoleGuard allow={['ADMIN']}>
                 <section>
-                    <h3 style={{ color: '#C5CDD9', fontSize: 16, marginBottom: '0.5rem' }}>Users</h3>
-                    {users === null && <p style={{ color: '#8A94A3' }}>Loading…</p>}
+                    <h3 style={{ color: '#C9D6EC', fontSize: 16, marginBottom: '0.5rem' }}>Users</h3>
+                    {users === null && <p style={{ color: '#8FA3C4' }}>Loading…</p>}
                     {users?.length === 0 && (
                         <EmptyState
                             title="No users found"
@@ -122,7 +122,7 @@ export default function SettingsPage() {
                     {users && users.length > 0 && (
                         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
                             <thead>
-                                <tr style={{ textAlign: 'left', color: '#8A94A3' }}>
+                                <tr style={{ textAlign: 'left', color: '#8FA3C4' }}>
                                     <th style={cellStyle}>Email</th>
                                     <th style={cellStyle}>Role</th>
                                     <th style={cellStyle}>Status</th>
@@ -157,8 +157,8 @@ const inputStyle = {
     marginBottom: '0.5rem',
     padding: '0.5rem',
     background: '#0a0a0a',
-    border: '1px solid #4F8EF7',
-    color: '#E6EAF0',
+    border: '1px solid #E8B04B',
+    color: '#EAF0FA',
     fontFamily: 'inherit',
 };
 

@@ -14,7 +14,7 @@ export default function NotFoundPage() {
     }, []);
 
     return (
-        <div className="relative min-h-screen grid place-items-center overflow-hidden text-white px-6" style={{ background: '#090B0F' }}>
+        <div className="relative min-h-screen grid place-items-center overflow-hidden text-white px-6" style={{ background: '#050F20' }}>
             <AuroraBackground />
             <motion.div
                 variants={stagger(0.05, 0.1)}

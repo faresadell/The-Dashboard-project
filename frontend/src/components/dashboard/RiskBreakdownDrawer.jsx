@@ -9,7 +9,7 @@ const SEV_COLOR = {
     critical: '#E5484D',
     high:     '#F76B15',
     medium:   '#F5A524',
-    low:      '#4F8EF7',
+    low:      '#E8B04B',
     info:     '#94a3b8',
 };
 
@@ -83,8 +83,8 @@ export default function RiskBreakdownDrawer({ scanId, vulnCount = null, onClose 
                 onDragEnd={(_, info) => { if (info.offset.x > 120 || info.velocity.x > 600) onClose?.(); }}
                 className="fixed right-0 top-0 bottom-0 z-50 flex flex-col w-full max-w-[480px]"
                 style={{
-                    background: 'linear-gradient(180deg, rgba(21,26,33,0.98), rgba(11,14,19,0.99))',
-                    borderLeft: '1px solid rgba(79,142,247,0.15)',
+                    background: 'linear-gradient(180deg, rgba(15,37,71,0.98), rgba(6,20,42,0.99))',
+                    borderLeft: '1px solid rgba(232,176,75,0.15)',
                     boxShadow: '-12px 0 40px rgba(0,0,0,0.6)',
                 }}
             >

@@ -25,14 +25,14 @@ const SubTabBar = ({ tabs = [], active, onChange, layoutGroup = 'subtab' }) => (
                     aria-selected={isActive}
                     onClick={() => onChange(tab.id)}
                     className={`relative shrink-0 px-3.5 py-2 text-[10px] font-semibold transition-colors rounded-md flex items-center gap-1.5 uppercase tracking-wide ${
-                        isActive ? 'text-[#0B0E13]' : 'text-gray-400 hover:text-white'
+                        isActive ? 'text-[#06142A]' : 'text-gray-400 hover:text-white'
                     }`}
                 >
                     {isActive && (
                         <motion.span
                             layoutId={`subtab-pill-${layoutGroup}`}
                             className="absolute inset-0 rounded-lg"
-                            style={{ background: '#4F8EF7' }}
+                            style={{ background: '#E8B04B' }}
                             transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
                         />
                     )}

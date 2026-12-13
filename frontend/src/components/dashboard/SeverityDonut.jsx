@@ -7,8 +7,8 @@ const COLORS = {
     CRITICAL: '#E5484D',
     HIGH:     '#F76B15',
     MEDIUM:   '#F5A524',
-    LOW:      '#4F8EF7',
-    INFO:     '#8A94A3',
+    LOW:      '#E8B04B',
+    INFO:     '#8FA3C4',
 };
 
 /**
@@ -60,11 +60,11 @@ export default function SeverityDonut() {
                     <Tooltip
                         contentStyle={{
                             background: '#0a0a0a',
-                            border: '1px solid rgba(79,142,247,0.4)',
-                            color: '#E6EAF0',
+                            border: '1px solid rgba(232,176,75,0.4)',
+                            color: '#EAF0FA',
                         }}
                     />
-                    <Legend wrapperStyle={{ color: '#9AA5B5', fontSize: 12 }} />
+                    <Legend wrapperStyle={{ color: '#9DB0CF', fontSize: 12 }} />
                 </PieChart>
             </ResponsiveContainer>
         </div>

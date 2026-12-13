@@ -17,7 +17,7 @@ export const CyberButton = ({
     ...props
 }) => {
     const variants = {
-        primary:   'bg-cyan-400 text-[#0B0E13] hover:bg-cyan-300',
+        primary:   'bg-cyan-400 text-[#06142A] hover:bg-cyan-300',
         secondary: 'border border-cyan-500/50 text-cyan-400 hover:bg-cyan-500/15 hover:border-cyan-400',
         danger:    'bg-rose-600 text-white hover:bg-rose-500',
         ghost:     'text-gray-400 hover:text-white hover:bg-white/8',
