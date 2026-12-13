@@ -1161,10 +1161,12 @@ const NetworkTopology = ({ refresh, compact = false }) => {
             ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
             ctx.font = `${12 * PX}px sans-serif`; ctx.fillStyle = c;
             ctx.fillText(node.icon || '🔷', node.x, node.y - 7 * PX);
-            ctx.font = `800 ${9 * PX}px Inter, monospace`;
-            ctx.fillText(node.name, node.x, node.y + 6 * PX);
-            ctx.font = `500 ${7 * PX}px Inter, monospace`; ctx.fillStyle = `${c}77`;
-            ctx.fillText(node.cidr || '', node.x, node.y + r + 9 * PX);
+            if (!compact || selectedNode?.id === node.id) {
+                ctx.font = `800 ${9 * PX}px Inter, monospace`;
+                ctx.fillText(node.name, node.x, node.y + 6 * PX);
+                ctx.font = `500 ${7 * PX}px Inter, monospace`; ctx.fillStyle = `${c}77`;
+                ctx.fillText(node.cidr || '', node.x, node.y + r + 9 * PX);
+            }
             return;
         }
 
@@ -1289,7 +1291,10 @@ const NetworkTopology = ({ refresh, compact = false }) => {
         // Only hubs, at-risk devices and the selected node are labelled: at 40+
         // nodes the labels used to overlap into an unreadable block, which is
         // what made the canvas look broken.
-        const showLabel = isHub || isRisk || selectedNode?.id === node.id;
+        // In the compact dashboard widget the canvas is small, so even the
+        // at-risk labels collide: only the hub and the selected node are named
+        // there. The full Topology tab keeps hub + at-risk + selection.
+        const showLabel = isHub || selectedNode?.id === node.id || (!compact && isRisk);
         if (!showLabel) return;
 
         const label   = node.name || '';
@@ -1309,7 +1314,7 @@ const NetworkTopology = ({ refresh, compact = false }) => {
 
         ctx.fillStyle = selectedNode?.id === node.id ? '#ffffff' : 'rgba(255,255,255,0.78)';
         ctx.fillText(label, node.x, labelY);
-    }, [selectedNode]);
+    }, [selectedNode, compact]);
 
     // Severity tier counts for the legend chip.
     //
