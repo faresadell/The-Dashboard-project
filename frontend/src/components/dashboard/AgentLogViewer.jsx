@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Brain, ChevronDown, Terminal, CheckCircle, XCircle, Loader2, Network, Cpu, BarChart2 } from 'lucide-react';
-import { pentesterService } from '../../services/api';
+import { pentesterService, scanService } from '../../services/api';
 
 const PIPELINE = [
     { id: 'recon_agent', label: 'Nmap', icon: <Network className="h-3 w-3" />, color: 'text-blue-400', borderColor: 'border-blue-400' },
@@ -14,19 +14,55 @@ const PIPELINE = [
  * AgentLogViewer Component
  * Real-time console-like view of AI agent actions and reasoning
  */
+/**
+ * Pick the scan whose agent log the console should show: the requested scan if
+ * it has logs, otherwise the newest recent scan that does.
+ */
+async function resolveScanWithLogs(preferredId) {
+    const { data } = await scanService.getScans({ page_size: 20 });
+    const items = data?.items || [];
+    const preferred = preferredId ? items.find(s => s.id === preferredId) : null;
+    const candidates = [preferred, ...items].filter(Boolean).slice(0, 6);
+    for (const s of candidates) {
+        const res = await pentesterService.getAgentLogs(s.id);
+        if ((res.data || []).length > 0) return { scans: items, activeId: s.id };
+    }
+    return { scans: items, activeId: preferredId || items[0]?.id || null };
+}
+
 const AgentLogViewer = ({ scanId, autoRefresh = true }) => {
     const [logs, setLogs] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [scans, setScans] = useState([]);
+    const [activeScanId, setActiveScanId] = useState(scanId || null);
     const [expanded, setExpanded] = useState({});
     const [autoScroll, setAutoScroll] = useState(true);
     const logsEndRef = useRef(null);
 
+    // The console used to read logs for the newest scan only, so after seeding
+    // demo data (which creates a scan with no agent logs) it sat on
+    // "waiting for uplink" forever. Load the recent scans, default to the
+    // newest one that actually has logs, and let the user pick another.
     useEffect(() => {
-        if (!scanId) return;
+        let cancelled = false;
+        resolveScanWithLogs(scanId)
+            .then(({ scans: items, activeId }) => {
+                if (cancelled) return;
+                setScans(items);
+                setActiveScanId(activeId);
+            })
+            .catch(() => {
+                if (!cancelled) setActiveScanId(scanId || null);
+            });
+        return () => { cancelled = true; };
+    }, [scanId]);
+
+    useEffect(() => {
+        if (!activeScanId) { setLoading(false); return; }
 
         const fetchLogs = async () => {
             try {
-                const response = await pentesterService.getAgentLogs(scanId);
+                const response = await pentesterService.getAgentLogs(activeScanId);
                 setLogs(response.data || []);
             } catch (error) {
                 console.error('Failed to fetch agent logs:', error);
@@ -46,7 +82,7 @@ const AgentLogViewer = ({ scanId, autoRefresh = true }) => {
         return () => {
             if (interval) clearInterval(interval);
         };
-    }, [scanId, autoRefresh]);
+    }, [activeScanId, autoRefresh]);
 
     useEffect(() => {
         if (autoScroll && logsEndRef.current) {
@@ -78,7 +114,7 @@ const AgentLogViewer = ({ scanId, autoRefresh = true }) => {
         }
     };
 
-    if (!scanId) {
+    if (!activeScanId) {
         return (
             <div className="glass-card p-12 text-center relative overflow-hidden group">
                 <div className="absolute inset-0 bg-cyber-accent/5 blur-3xl rounded-full scale-150 group-hover:bg-cyber-vibrant/5 transition-colors" />
@@ -87,7 +123,7 @@ const AgentLogViewer = ({ scanId, autoRefresh = true }) => {
                     INITIALIZING AI ADVISOR... <span className="animate-blink">_</span>
                 </p>
                 <p className="text-gray-600 text-xs mt-2 relative z-10 uppercase tracking-widest font-mono">
-                    Select a scan above to view the agent pipeline
+                    No scans yet — run a scan to see the agent pipeline
                 </p>
             </div>
         );
@@ -149,6 +185,23 @@ const AgentLogViewer = ({ scanId, autoRefresh = true }) => {
                     </div>
                 </div>
                 <div className="flex items-center gap-4">
+                    {scans.length > 0 && (
+                        <select
+                            value={activeScanId || ''}
+                            onChange={(e) => setActiveScanId(e.target.value)}
+                            title="Choose which scan's agent log to view"
+                            className="bg-black/40 border border-white/10 rounded-md px-2 py-1 text-[10px] font-mono text-gray-300 max-w-[280px] focus:outline-none focus:border-cyber-neon/50"
+                        >
+                            {scans.map((s) => (
+                                <option key={s.id} value={s.id}>
+                                    {(s.target_display || s.target_url || s.id).slice(0, 28)} · {String(s.status)} · {s.started_at ? new Date(s.started_at).toLocaleTimeString() : ''}
+                                </option>
+                            ))}
+                            {activeScanId && !scans.some((s) => s.id === activeScanId) && (
+                                <option value={activeScanId}>{activeScanId.slice(0, 8)}…</option>
+                            )}
+                        </select>
+                    )}
                     <label className="flex items-center gap-2 text-[10px] font-bold text-gray-400 cursor-pointer hover:text-white transition-colors uppercase tracking-tight">
                         <input
                             type="checkbox"
