@@ -30,4 +30,4 @@ python-multipart>=0.0.9
 # Test tooling: every test module imports `allure`, so the suite cannot even be
 # collected without it. Installed here because the backend CI job installs this
 # file and `docker compose exec backend pytest` is the documented test runner.
-allure-pytest>=2.13.0
+allure-pytest>=2.16.2
